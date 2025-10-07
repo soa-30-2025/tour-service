@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: tour-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tourdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    restart: always
+
+  tour-service:
+    build: .
+    container_name: tour-service
+    depends_on:
+      - postgres
+    ports:
+      - "50054:50054"
+    environment:
+      - DB_HOST=postgres
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - DB_NAME=tourdb
+      - DB_PORT=5432
+    restart: always
+
+volumes:
+  postgres_data:
