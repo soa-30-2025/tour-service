@@ -25,7 +25,7 @@ func main() {
 
 	pool, err := pgxpool.New(context.Background(), dbUrl)
 	if err != nil {
-		log.Fatalf("❌ Neuspešno povezivanje sa bazom: %v", err)
+		log.Fatalf("Neuspešno povezivanje sa bazom: %v", err)
 	}
 	defer pool.Close()
 

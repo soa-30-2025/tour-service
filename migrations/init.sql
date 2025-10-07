@@ -2,7 +2,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 CREATE TABLE IF NOT EXISTS tours (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    name VARCHAR(20) NOT NULL,
+    name VARCHAR(50) NOT NULL,
     description TEXT,
     difficulty VARCHAR(10),
     tags TEXT[],
