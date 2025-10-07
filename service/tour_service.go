@@ -19,3 +19,13 @@ func (s *TourService) CreateTour(ctx context.Context, tour *models.Tour) error {
 	tour.Price = 0
 	return s.Repo.CreateTour(ctx, tour)
 }
+
+func (s *TourService) GetToursByAuthor(ctx context.Context, authorID string) ([]*models.Tour, error) {
+    return s.Repo.GetToursByAuthor(ctx, authorID)
+}
+
+func (s *TourService) GetTourById(ctx context.Context, id string) (*models.Tour, error) {
+    return s.Repo.GetTourById(ctx, id)
+}
+
+

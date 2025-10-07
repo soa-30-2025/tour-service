@@ -9,6 +9,7 @@ package tour
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -31,7 +32,7 @@ type Tour struct {
 	Price         float64                `protobuf:"fixed64,6,opt,name=price,proto3" json:"price,omitempty"`
 	Status        string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
 	AuthorId      string                 `protobuf:"bytes,8,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
-	CreatedAt     string                 `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -122,11 +123,11 @@ func (x *Tour) GetAuthorId() string {
 	return ""
 }
 
-func (x *Tour) GetCreatedAt() string {
+func (x *Tour) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.CreatedAt
 	}
-	return ""
+	return nil
 }
 
 type CreateTourRequest struct {
@@ -249,11 +250,187 @@ func (x *CreateTourResponse) GetTour() *Tour {
 	return nil
 }
 
+type GetToursByAuthorRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AuthorId      string                 `protobuf:"bytes,1,opt,name=author_id,json=authorId,proto3" json:"author_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetToursByAuthorRequest) Reset() {
+	*x = GetToursByAuthorRequest{}
+	mi := &file_proto_tour_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetToursByAuthorRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetToursByAuthorRequest) ProtoMessage() {}
+
+func (x *GetToursByAuthorRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetToursByAuthorRequest.ProtoReflect.Descriptor instead.
+func (*GetToursByAuthorRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetToursByAuthorRequest) GetAuthorId() string {
+	if x != nil {
+		return x.AuthorId
+	}
+	return ""
+}
+
+type GetToursByAuthorResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tours         []*Tour                `protobuf:"bytes,1,rep,name=tours,proto3" json:"tours,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetToursByAuthorResponse) Reset() {
+	*x = GetToursByAuthorResponse{}
+	mi := &file_proto_tour_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetToursByAuthorResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetToursByAuthorResponse) ProtoMessage() {}
+
+func (x *GetToursByAuthorResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetToursByAuthorResponse.ProtoReflect.Descriptor instead.
+func (*GetToursByAuthorResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetToursByAuthorResponse) GetTours() []*Tour {
+	if x != nil {
+		return x.Tours
+	}
+	return nil
+}
+
+type GetTourByIdRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTourByIdRequest) Reset() {
+	*x = GetTourByIdRequest{}
+	mi := &file_proto_tour_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTourByIdRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTourByIdRequest) ProtoMessage() {}
+
+func (x *GetTourByIdRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTourByIdRequest.ProtoReflect.Descriptor instead.
+func (*GetTourByIdRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetTourByIdRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetTourByIdResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Tour          *Tour                  `protobuf:"bytes,1,opt,name=tour,proto3" json:"tour,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTourByIdResponse) Reset() {
+	*x = GetTourByIdResponse{}
+	mi := &file_proto_tour_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTourByIdResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTourByIdResponse) ProtoMessage() {}
+
+func (x *GetTourByIdResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTourByIdResponse.ProtoReflect.Descriptor instead.
+func (*GetTourByIdResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetTourByIdResponse) GetTour() *Tour {
+	if x != nil {
+		return x.Tour
+	}
+	return nil
+}
+
 var File_proto_tour_proto protoreflect.FileDescriptor
 
 const file_proto_tour_proto_rawDesc = "" +
 	"\n" +
-	"\x10proto/tour.proto\x12\x04tour\"\xea\x01\n" +
+	"\x10proto/tour.proto\x12\x04tour\x1a\x1fgoogle/protobuf/timestamp.proto\"\x86\x02\n" +
 	"\x04Tour\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -264,9 +441,9 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x04tags\x18\x05 \x03(\tR\x04tags\x12\x14\n" +
 	"\x05price\x18\x06 \x01(\x01R\x05price\x12\x16\n" +
 	"\x06status\x18\a \x01(\tR\x06status\x12\x1b\n" +
-	"\tauthor_id\x18\b \x01(\tR\bauthorId\x12\x1d\n" +
+	"\tauthor_id\x18\b \x01(\tR\bauthorId\x129\n" +
 	"\n" +
-	"created_at\x18\t \x01(\tR\tcreatedAt\"\x9a\x01\n" +
+	"created_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x9a\x01\n" +
 	"\x11CreateTourRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1e\n" +
@@ -277,10 +454,22 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\tauthor_id\x18\x05 \x01(\tR\bauthorId\"4\n" +
 	"\x12CreateTourResponse\x12\x1e\n" +
 	"\x04tour\x18\x01 \x01(\v2\n" +
-	".tour.TourR\x04tour2N\n" +
+	".tour.TourR\x04tour\"6\n" +
+	"\x17GetToursByAuthorRequest\x12\x1b\n" +
+	"\tauthor_id\x18\x01 \x01(\tR\bauthorId\"<\n" +
+	"\x18GetToursByAuthorResponse\x12 \n" +
+	"\x05tours\x18\x01 \x03(\v2\n" +
+	".tour.TourR\x05tours\"$\n" +
+	"\x12GetTourByIdRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"5\n" +
+	"\x13GetTourByIdResponse\x12\x1e\n" +
+	"\x04tour\x18\x01 \x01(\v2\n" +
+	".tour.TourR\x04tour2\xe5\x01\n" +
 	"\vTourService\x12?\n" +
 	"\n" +
-	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponseB\fZ\n" +
+	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponse\x12Q\n" +
+	"\x10GetToursByAuthor\x12\x1d.tour.GetToursByAuthorRequest\x1a\x1e.tour.GetToursByAuthorResponse\x12B\n" +
+	"\vGetTourById\x12\x18.tour.GetTourByIdRequest\x1a\x19.tour.GetTourByIdResponseB\fZ\n" +
 	"proto/tourb\x06proto3"
 
 var (
@@ -295,21 +484,33 @@ func file_proto_tour_proto_rawDescGZIP() []byte {
 	return file_proto_tour_proto_rawDescData
 }
 
-var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_proto_tour_proto_goTypes = []any{
-	(*Tour)(nil),               // 0: tour.Tour
-	(*CreateTourRequest)(nil),  // 1: tour.CreateTourRequest
-	(*CreateTourResponse)(nil), // 2: tour.CreateTourResponse
+	(*Tour)(nil),                     // 0: tour.Tour
+	(*CreateTourRequest)(nil),        // 1: tour.CreateTourRequest
+	(*CreateTourResponse)(nil),       // 2: tour.CreateTourResponse
+	(*GetToursByAuthorRequest)(nil),  // 3: tour.GetToursByAuthorRequest
+	(*GetToursByAuthorResponse)(nil), // 4: tour.GetToursByAuthorResponse
+	(*GetTourByIdRequest)(nil),       // 5: tour.GetTourByIdRequest
+	(*GetTourByIdResponse)(nil),      // 6: tour.GetTourByIdResponse
+	(*timestamppb.Timestamp)(nil),    // 7: google.protobuf.Timestamp
 }
 var file_proto_tour_proto_depIdxs = []int32{
-	0, // 0: tour.CreateTourResponse.tour:type_name -> tour.Tour
-	1, // 1: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
-	2, // 2: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	7, // 0: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
+	0, // 1: tour.CreateTourResponse.tour:type_name -> tour.Tour
+	0, // 2: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
+	0, // 3: tour.GetTourByIdResponse.tour:type_name -> tour.Tour
+	1, // 4: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
+	3, // 5: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
+	5, // 6: tour.TourService.GetTourById:input_type -> tour.GetTourByIdRequest
+	2, // 7: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	4, // 8: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	6, // 9: tour.TourService.GetTourById:output_type -> tour.GetTourByIdResponse
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_proto_tour_proto_init() }
@@ -323,7 +524,7 @@ func file_proto_tour_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tour_proto_rawDesc), len(file_proto_tour_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
