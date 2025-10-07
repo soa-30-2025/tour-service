@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package tour;
+option go_package = "proto/tour";
+
+message Tour {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    string difficulty = 4;
+    repeated string tags = 5;
+    double price = 6;
+    string status = 7;
+    string author_id = 8;
+    string created_at = 9;
+}
+
+message CreateTourRequest {
+    string name = 1;
+    string description = 2;
+    string difficulty = 3;
+    repeated string tags = 4;
+    string author_id = 5;
+}
+
+message CreateTourResponse {
+    Tour tour = 1;
+}
+
+service TourService {
+    rpc CreateTour(CreateTourRequest) returns (CreateTourResponse);
+}
