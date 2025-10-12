@@ -22,6 +22,7 @@ const (
 	TourService_CreateTour_FullMethodName       = "/tour.TourService/CreateTour"
 	TourService_GetToursByAuthor_FullMethodName = "/tour.TourService/GetToursByAuthor"
 	TourService_GetTourById_FullMethodName      = "/tour.TourService/GetTourById"
+	TourService_GetAllTours_FullMethodName      = "/tour.TourService/GetAllTours"
 )
 
 // TourServiceClient is the client API for TourService service.
@@ -31,6 +32,7 @@ type TourServiceClient interface {
 	CreateTour(ctx context.Context, in *CreateTourRequest, opts ...grpc.CallOption) (*CreateTourResponse, error)
 	GetToursByAuthor(ctx context.Context, in *GetToursByAuthorRequest, opts ...grpc.CallOption) (*GetToursByAuthorResponse, error)
 	GetTourById(ctx context.Context, in *GetTourByIdRequest, opts ...grpc.CallOption) (*GetTourByIdResponse, error)
+	GetAllTours(ctx context.Context, in *GetAllToursRequest, opts ...grpc.CallOption) (*GetAllToursResponse, error)
 }
 
 type tourServiceClient struct {
@@ -71,6 +73,16 @@ func (c *tourServiceClient) GetTourById(ctx context.Context, in *GetTourByIdRequ
 	return out, nil
 }
 
+func (c *tourServiceClient) GetAllTours(ctx context.Context, in *GetAllToursRequest, opts ...grpc.CallOption) (*GetAllToursResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetAllToursResponse)
+	err := c.cc.Invoke(ctx, TourService_GetAllTours_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TourServiceServer is the server API for TourService service.
 // All implementations must embed UnimplementedTourServiceServer
 // for forward compatibility.
@@ -78,6 +90,7 @@ type TourServiceServer interface {
 	CreateTour(context.Context, *CreateTourRequest) (*CreateTourResponse, error)
 	GetToursByAuthor(context.Context, *GetToursByAuthorRequest) (*GetToursByAuthorResponse, error)
 	GetTourById(context.Context, *GetTourByIdRequest) (*GetTourByIdResponse, error)
+	GetAllTours(context.Context, *GetAllToursRequest) (*GetAllToursResponse, error)
 	mustEmbedUnimplementedTourServiceServer()
 }
 
@@ -96,6 +109,9 @@ func (UnimplementedTourServiceServer) GetToursByAuthor(context.Context, *GetTour
 }
 func (UnimplementedTourServiceServer) GetTourById(context.Context, *GetTourByIdRequest) (*GetTourByIdResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTourById not implemented")
+}
+func (UnimplementedTourServiceServer) GetAllTours(context.Context, *GetAllToursRequest) (*GetAllToursResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAllTours not implemented")
 }
 func (UnimplementedTourServiceServer) mustEmbedUnimplementedTourServiceServer() {}
 func (UnimplementedTourServiceServer) testEmbeddedByValue()                     {}
@@ -172,6 +188,24 @@ func _TourService_GetTourById_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TourService_GetAllTours_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetAllToursRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).GetAllTours(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_GetAllTours_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).GetAllTours(ctx, req.(*GetAllToursRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TourService_ServiceDesc is the grpc.ServiceDesc for TourService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +224,10 @@ var TourService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTourById",
 			Handler:    _TourService_GetTourById_Handler,
+		},
+		{
+			MethodName: "GetAllTours",
+			Handler:    _TourService_GetAllTours_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

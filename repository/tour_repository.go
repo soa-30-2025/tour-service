@@ -63,4 +63,40 @@ func (r *TourRepository) GetTourById(ctx context.Context, id string) (*models.To
     return t, nil
 }
 
+func (r *TourRepository) GetAllTours(ctx context.Context) ([]*models.Tour, error) {
+
+	rows, err := r.DB.Query(ctx, `
+		SELECT id, name, description, difficulty, tags, price, status, author_id, created_at 
+		FROM tours 
+		ORDER BY created_at DESC
+	`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var tours []*models.Tour
+	for rows.Next() {
+		var t models.Tour
+		var tags []string
+		err := rows.Scan(
+			&t.ID,
+			&t.Name,
+			&t.Description,
+			&t.Difficulty,
+			&tags,
+			&t.Price,
+			&t.Status,
+			&t.AuthorID,
+			&t.CreatedAt,
+		)
+		if err != nil {
+			return nil, err
+		}
+		t.Tags = tags
+		tours = append(tours, &t)
+	}
+	return tours, nil
+}
+
 
