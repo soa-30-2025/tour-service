@@ -6,8 +6,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
       POSTGRES_DB: tourdb
-    ports:
-      - "5433:5432"
+    networks:
+      - soa-network
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d
@@ -18,8 +18,8 @@ services:
     container_name: tour-service
     depends_on:
       - postgres
-    ports:
-      - "50054:50054"
+    networks:
+      - soa-network
     environment:
       - DB_HOST=postgres
       - DB_USER=postgres
@@ -30,3 +30,7 @@ services:
 
 volumes:
   postgres_data:
+
+networks:
+  soa-network:
+    external: true
