@@ -36,7 +36,8 @@ func main() {
 	service := &services.TourService{Repo: repo}
 	handler := &handlers.TourHandler{Service: service}
 
-	lis, err := net.Listen("tcp", ":50054")
+	port:= os.Getenv("PORT")
+	lis, err := net.Listen("tcp", ":" + port)
 	if err != nil {
 		log.Fatalf("Failed to listen: %v", err)
 	}
@@ -44,7 +45,7 @@ func main() {
 	grpcServer := grpc.NewServer()
 	pb.RegisterTourServiceServer(grpcServer, handler)
 
-	fmt.Println("Tour service running on port 50054")
+	fmt.Println("Tour service running on port" + port)
 	if err := grpcServer.Serve(lis); err != nil {
 		log.Fatalf("Failed to serve: %v", err)
 	}
