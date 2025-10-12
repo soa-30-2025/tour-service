@@ -28,4 +28,8 @@ func (s *TourService) GetTourById(ctx context.Context, id string) (*models.Tour,
     return s.Repo.GetTourById(ctx, id)
 }
 
+func (s *TourService) GetAllTours(ctx context.Context) ([]*models.Tour, error) {
+	return s.Repo.GetAllTours(ctx)
+}
+
 

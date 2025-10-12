@@ -14,14 +14,17 @@ import (
 	"os"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/joho/godotenv"
 	"google.golang.org/grpc"
 )
 
 func main() {
+	err := godotenv.Load()
+    if err != nil {
+        log.Fatalln("Error while loading .env file")
+    }
+
 	dbUrl := os.Getenv("DATABASE_URL")
-	if dbUrl == "" {
-		dbUrl = "postgres://postgres:password@postgres:5432/tourdb?sslmode=disable"
-	}
 
 	pool, err := pgxpool.New(context.Background(), dbUrl)
 	if err != nil {

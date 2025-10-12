@@ -6,6 +6,7 @@ import (
 	"tour-service/models"
 	pb "tour-service/proto/tour"
 	services "tour-service/service"
+	"tour-service/utils"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -16,12 +17,15 @@ type TourHandler struct {
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *pb.CreateTourRequest) (*pb.CreateTourResponse, error) {
+    meta := utils.ExtractMetadata(ctx)
+    authorID := meta["x-user-id"]
+
 	tour := &models.Tour{
 		Name:        req.Name,
 		Description: req.Description,
 		Difficulty:  req.Difficulty,
 		Tags:        req.Tags,
-		AuthorID:    req.AuthorId,
+		AuthorID:    authorID,
 	}
 
 	if err := h.Service.CreateTour(ctx, tour); err != nil {
@@ -87,6 +91,30 @@ func (h *TourHandler) GetTourById(ctx context.Context, req *pb.GetTourByIdReques
             CreatedAt:   timestamppb.New(t.CreatedAt),
         },
     }, nil
+}
+
+func (h *TourHandler) GetAllTours(ctx context.Context, req *pb.GetAllToursRequest) (*pb.GetAllToursResponse, error) {
+	tours, err := h.Service.GetAllTours(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var pbTours []*pb.Tour
+	for _, t := range tours {
+		pbTours = append(pbTours, &pb.Tour{
+			Id:          t.ID,
+			Name:        t.Name,
+			Description: t.Description,
+			Difficulty:  t.Difficulty,
+			Tags:        t.Tags,
+			Price:       t.Price,
+			Status:      t.Status,
+			AuthorId:    t.AuthorID,
+			CreatedAt:   timestamppb.New(t.CreatedAt),
+		})
+	}
+
+	return &pb.GetAllToursResponse{Tours: pbTours}, nil
 }
 
 
