@@ -26,6 +26,8 @@ const (
 	TourService_UpdateTour_FullMethodName       = "/tour.TourService/UpdateTour"
 	TourService_AddKeypoint_FullMethodName      = "/tour.TourService/AddKeypoint"
 	TourService_GetKeypointImage_FullMethodName = "/tour.TourService/GetKeypointImage"
+	TourService_CreateReview_FullMethodName     = "/tour.TourService/CreateReview"
+	TourService_GetReviews_FullMethodName       = "/tour.TourService/GetReviews"
 )
 
 // TourServiceClient is the client API for TourService service.
@@ -39,6 +41,8 @@ type TourServiceClient interface {
 	UpdateTour(ctx context.Context, in *UpdateTourRequest, opts ...grpc.CallOption) (*UpdateTourResponse, error)
 	AddKeypoint(ctx context.Context, in *AddKeypointRequest, opts ...grpc.CallOption) (*AddKeypointResponse, error)
 	GetKeypointImage(ctx context.Context, in *GetKeypointImageRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[ImageChunk], error)
+	CreateReview(ctx context.Context, in *CreateReviewRequest, opts ...grpc.CallOption) (*CreateReviewResponse, error)
+	GetReviews(ctx context.Context, in *GetReviewsByTourRequest, opts ...grpc.CallOption) (*GetReviewsByTourResponse, error)
 }
 
 type tourServiceClient struct {
@@ -128,6 +132,26 @@ func (c *tourServiceClient) GetKeypointImage(ctx context.Context, in *GetKeypoin
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TourService_GetKeypointImageClient = grpc.ServerStreamingClient[ImageChunk]
 
+func (c *tourServiceClient) CreateReview(ctx context.Context, in *CreateReviewRequest, opts ...grpc.CallOption) (*CreateReviewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateReviewResponse)
+	err := c.cc.Invoke(ctx, TourService_CreateReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tourServiceClient) GetReviews(ctx context.Context, in *GetReviewsByTourRequest, opts ...grpc.CallOption) (*GetReviewsByTourResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetReviewsByTourResponse)
+	err := c.cc.Invoke(ctx, TourService_GetReviews_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TourServiceServer is the server API for TourService service.
 // All implementations must embed UnimplementedTourServiceServer
 // for forward compatibility.
@@ -139,6 +163,8 @@ type TourServiceServer interface {
 	UpdateTour(context.Context, *UpdateTourRequest) (*UpdateTourResponse, error)
 	AddKeypoint(context.Context, *AddKeypointRequest) (*AddKeypointResponse, error)
 	GetKeypointImage(*GetKeypointImageRequest, grpc.ServerStreamingServer[ImageChunk]) error
+	CreateReview(context.Context, *CreateReviewRequest) (*CreateReviewResponse, error)
+	GetReviews(context.Context, *GetReviewsByTourRequest) (*GetReviewsByTourResponse, error)
 	mustEmbedUnimplementedTourServiceServer()
 }
 
@@ -169,6 +195,12 @@ func (UnimplementedTourServiceServer) AddKeypoint(context.Context, *AddKeypointR
 }
 func (UnimplementedTourServiceServer) GetKeypointImage(*GetKeypointImageRequest, grpc.ServerStreamingServer[ImageChunk]) error {
 	return status.Errorf(codes.Unimplemented, "method GetKeypointImage not implemented")
+}
+func (UnimplementedTourServiceServer) CreateReview(context.Context, *CreateReviewRequest) (*CreateReviewResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateReview not implemented")
+}
+func (UnimplementedTourServiceServer) GetReviews(context.Context, *GetReviewsByTourRequest) (*GetReviewsByTourResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetReviews not implemented")
 }
 func (UnimplementedTourServiceServer) mustEmbedUnimplementedTourServiceServer() {}
 func (UnimplementedTourServiceServer) testEmbeddedByValue()                     {}
@@ -310,6 +342,42 @@ func _TourService_GetKeypointImage_Handler(srv interface{}, stream grpc.ServerSt
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TourService_GetKeypointImageServer = grpc.ServerStreamingServer[ImageChunk]
 
+func _TourService_CreateReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateReviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).CreateReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_CreateReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).CreateReview(ctx, req.(*CreateReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TourService_GetReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetReviewsByTourRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).GetReviews(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_GetReviews_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).GetReviews(ctx, req.(*GetReviewsByTourRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TourService_ServiceDesc is the grpc.ServiceDesc for TourService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -340,6 +408,14 @@ var TourService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddKeypoint",
 			Handler:    _TourService_AddKeypoint_Handler,
+		},
+		{
+			MethodName: "CreateReview",
+			Handler:    _TourService_CreateReview_Handler,
+		},
+		{
+			MethodName: "GetReviews",
+			Handler:    _TourService_GetReviews_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

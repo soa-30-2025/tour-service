@@ -34,6 +34,17 @@ message Keypoint {
   string updated_at = 10;
 }
 
+message Review { 
+  string id = 1;
+  string tourId = 2; 
+  string touristId = 3; 
+  int32 rating = 4; 
+  string comment = 5; 
+  google.protobuf.Timestamp visitDate = 6; 
+  google.protobuf.Timestamp createdAt = 7; 
+  repeated string images = 8; 
+} 
+
 message CreateTourRequest {
     string name = 1;
     string description = 2;
@@ -90,6 +101,24 @@ message AddKeypointResponse { Keypoint keypoint = 1; }
 message GetKeypointImageRequest { string keypoint_id = 1; }
 message ImageChunk { bytes data = 1; }
 
+message CreateReviewRequest { 
+  int32 rating = 1; 
+  string comment = 2; 
+  string visitDate = 3; 
+  repeated string images = 4; 
+}
+
+message CreateReviewResponse { 
+  Review review = 1; 
+} 
+
+message GetReviewsByTourRequest { 
+  string tourId = 1; 
+} 
+
+message GetReviewsByTourResponse { 
+  repeated Review reviews = 1; 
+}
 
 service TourService {
     rpc CreateTour(CreateTourRequest) returns (CreateTourResponse);
@@ -99,4 +128,6 @@ service TourService {
     rpc UpdateTour(UpdateTourRequest) returns (UpdateTourResponse);
     rpc AddKeypoint(AddKeypointRequest) returns (AddKeypointResponse);
     rpc GetKeypointImage(GetKeypointImageRequest) returns (stream ImageChunk);
+    rpc CreateReview(CreateReviewRequest) returns (CreateReviewResponse); 
+    rpc GetReviews(GetReviewsByTourRequest) returns (GetReviewsByTourResponse);
 }

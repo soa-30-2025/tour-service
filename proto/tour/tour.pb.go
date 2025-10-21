@@ -286,6 +286,106 @@ func (x *Keypoint) GetUpdatedAt() string {
 	return ""
 }
 
+type Review struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TourId        string                 `protobuf:"bytes,2,opt,name=tourId,proto3" json:"tourId,omitempty"`
+	TouristId     string                 `protobuf:"bytes,3,opt,name=touristId,proto3" json:"touristId,omitempty"`
+	Rating        int32                  `protobuf:"varint,4,opt,name=rating,proto3" json:"rating,omitempty"`
+	Comment       string                 `protobuf:"bytes,5,opt,name=comment,proto3" json:"comment,omitempty"`
+	VisitDate     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=visitDate,proto3" json:"visitDate,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	Images        []string               `protobuf:"bytes,8,rep,name=images,proto3" json:"images,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Review) Reset() {
+	*x = Review{}
+	mi := &file_proto_tour_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Review) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Review) ProtoMessage() {}
+
+func (x *Review) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Review.ProtoReflect.Descriptor instead.
+func (*Review) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Review) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Review) GetTourId() string {
+	if x != nil {
+		return x.TourId
+	}
+	return ""
+}
+
+func (x *Review) GetTouristId() string {
+	if x != nil {
+		return x.TouristId
+	}
+	return ""
+}
+
+func (x *Review) GetRating() int32 {
+	if x != nil {
+		return x.Rating
+	}
+	return 0
+}
+
+func (x *Review) GetComment() string {
+	if x != nil {
+		return x.Comment
+	}
+	return ""
+}
+
+func (x *Review) GetVisitDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.VisitDate
+	}
+	return nil
+}
+
+func (x *Review) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Review) GetImages() []string {
+	if x != nil {
+		return x.Images
+	}
+	return nil
+}
+
 type CreateTourRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -299,7 +399,7 @@ type CreateTourRequest struct {
 
 func (x *CreateTourRequest) Reset() {
 	*x = CreateTourRequest{}
-	mi := &file_proto_tour_proto_msgTypes[2]
+	mi := &file_proto_tour_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -311,7 +411,7 @@ func (x *CreateTourRequest) String() string {
 func (*CreateTourRequest) ProtoMessage() {}
 
 func (x *CreateTourRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[2]
+	mi := &file_proto_tour_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -324,7 +424,7 @@ func (x *CreateTourRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTourRequest.ProtoReflect.Descriptor instead.
 func (*CreateTourRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{2}
+	return file_proto_tour_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *CreateTourRequest) GetName() string {
@@ -371,7 +471,7 @@ type CreateTourResponse struct {
 
 func (x *CreateTourResponse) Reset() {
 	*x = CreateTourResponse{}
-	mi := &file_proto_tour_proto_msgTypes[3]
+	mi := &file_proto_tour_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -383,7 +483,7 @@ func (x *CreateTourResponse) String() string {
 func (*CreateTourResponse) ProtoMessage() {}
 
 func (x *CreateTourResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[3]
+	mi := &file_proto_tour_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -396,7 +496,7 @@ func (x *CreateTourResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTourResponse.ProtoReflect.Descriptor instead.
 func (*CreateTourResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{3}
+	return file_proto_tour_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreateTourResponse) GetTour() *Tour {
@@ -415,7 +515,7 @@ type GetToursByAuthorRequest struct {
 
 func (x *GetToursByAuthorRequest) Reset() {
 	*x = GetToursByAuthorRequest{}
-	mi := &file_proto_tour_proto_msgTypes[4]
+	mi := &file_proto_tour_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -427,7 +527,7 @@ func (x *GetToursByAuthorRequest) String() string {
 func (*GetToursByAuthorRequest) ProtoMessage() {}
 
 func (x *GetToursByAuthorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[4]
+	mi := &file_proto_tour_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -440,7 +540,7 @@ func (x *GetToursByAuthorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetToursByAuthorRequest.ProtoReflect.Descriptor instead.
 func (*GetToursByAuthorRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{4}
+	return file_proto_tour_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetToursByAuthorRequest) GetAuthorId() string {
@@ -459,7 +559,7 @@ type GetToursByAuthorResponse struct {
 
 func (x *GetToursByAuthorResponse) Reset() {
 	*x = GetToursByAuthorResponse{}
-	mi := &file_proto_tour_proto_msgTypes[5]
+	mi := &file_proto_tour_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -471,7 +571,7 @@ func (x *GetToursByAuthorResponse) String() string {
 func (*GetToursByAuthorResponse) ProtoMessage() {}
 
 func (x *GetToursByAuthorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[5]
+	mi := &file_proto_tour_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -484,7 +584,7 @@ func (x *GetToursByAuthorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetToursByAuthorResponse.ProtoReflect.Descriptor instead.
 func (*GetToursByAuthorResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{5}
+	return file_proto_tour_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetToursByAuthorResponse) GetTours() []*Tour {
@@ -503,7 +603,7 @@ type GetTourRequest struct {
 
 func (x *GetTourRequest) Reset() {
 	*x = GetTourRequest{}
-	mi := &file_proto_tour_proto_msgTypes[6]
+	mi := &file_proto_tour_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -515,7 +615,7 @@ func (x *GetTourRequest) String() string {
 func (*GetTourRequest) ProtoMessage() {}
 
 func (x *GetTourRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[6]
+	mi := &file_proto_tour_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -528,7 +628,7 @@ func (x *GetTourRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTourRequest.ProtoReflect.Descriptor instead.
 func (*GetTourRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{6}
+	return file_proto_tour_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetTourRequest) GetId() string {
@@ -548,7 +648,7 @@ type GetTourResponse struct {
 
 func (x *GetTourResponse) Reset() {
 	*x = GetTourResponse{}
-	mi := &file_proto_tour_proto_msgTypes[7]
+	mi := &file_proto_tour_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -560,7 +660,7 @@ func (x *GetTourResponse) String() string {
 func (*GetTourResponse) ProtoMessage() {}
 
 func (x *GetTourResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[7]
+	mi := &file_proto_tour_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -573,7 +673,7 @@ func (x *GetTourResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTourResponse.ProtoReflect.Descriptor instead.
 func (*GetTourResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{7}
+	return file_proto_tour_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetTourResponse) GetTour() *Tour {
@@ -598,7 +698,7 @@ type GetAllToursRequest struct {
 
 func (x *GetAllToursRequest) Reset() {
 	*x = GetAllToursRequest{}
-	mi := &file_proto_tour_proto_msgTypes[8]
+	mi := &file_proto_tour_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -610,7 +710,7 @@ func (x *GetAllToursRequest) String() string {
 func (*GetAllToursRequest) ProtoMessage() {}
 
 func (x *GetAllToursRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[8]
+	mi := &file_proto_tour_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -623,7 +723,7 @@ func (x *GetAllToursRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllToursRequest.ProtoReflect.Descriptor instead.
 func (*GetAllToursRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{8}
+	return file_proto_tour_proto_rawDescGZIP(), []int{9}
 }
 
 type GetAllToursResponse struct {
@@ -635,7 +735,7 @@ type GetAllToursResponse struct {
 
 func (x *GetAllToursResponse) Reset() {
 	*x = GetAllToursResponse{}
-	mi := &file_proto_tour_proto_msgTypes[9]
+	mi := &file_proto_tour_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -647,7 +747,7 @@ func (x *GetAllToursResponse) String() string {
 func (*GetAllToursResponse) ProtoMessage() {}
 
 func (x *GetAllToursResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[9]
+	mi := &file_proto_tour_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -660,7 +760,7 @@ func (x *GetAllToursResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAllToursResponse.ProtoReflect.Descriptor instead.
 func (*GetAllToursResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{9}
+	return file_proto_tour_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetAllToursResponse) GetTours() []*Tour {
@@ -686,7 +786,7 @@ type UpdateTourRequest struct {
 
 func (x *UpdateTourRequest) Reset() {
 	*x = UpdateTourRequest{}
-	mi := &file_proto_tour_proto_msgTypes[10]
+	mi := &file_proto_tour_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -698,7 +798,7 @@ func (x *UpdateTourRequest) String() string {
 func (*UpdateTourRequest) ProtoMessage() {}
 
 func (x *UpdateTourRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[10]
+	mi := &file_proto_tour_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -711,7 +811,7 @@ func (x *UpdateTourRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTourRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTourRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{10}
+	return file_proto_tour_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateTourRequest) GetId() string {
@@ -779,7 +879,7 @@ type UpdateTourResponse struct {
 
 func (x *UpdateTourResponse) Reset() {
 	*x = UpdateTourResponse{}
-	mi := &file_proto_tour_proto_msgTypes[11]
+	mi := &file_proto_tour_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -791,7 +891,7 @@ func (x *UpdateTourResponse) String() string {
 func (*UpdateTourResponse) ProtoMessage() {}
 
 func (x *UpdateTourResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[11]
+	mi := &file_proto_tour_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -804,7 +904,7 @@ func (x *UpdateTourResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTourResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTourResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{11}
+	return file_proto_tour_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdateTourResponse) GetTour() *Tour {
@@ -831,7 +931,7 @@ type AddKeypointRequest struct {
 
 func (x *AddKeypointRequest) Reset() {
 	*x = AddKeypointRequest{}
-	mi := &file_proto_tour_proto_msgTypes[12]
+	mi := &file_proto_tour_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -843,7 +943,7 @@ func (x *AddKeypointRequest) String() string {
 func (*AddKeypointRequest) ProtoMessage() {}
 
 func (x *AddKeypointRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[12]
+	mi := &file_proto_tour_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -856,7 +956,7 @@ func (x *AddKeypointRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddKeypointRequest.ProtoReflect.Descriptor instead.
 func (*AddKeypointRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{12}
+	return file_proto_tour_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AddKeypointRequest) GetTourId() string {
@@ -931,7 +1031,7 @@ type AddKeypointResponse struct {
 
 func (x *AddKeypointResponse) Reset() {
 	*x = AddKeypointResponse{}
-	mi := &file_proto_tour_proto_msgTypes[13]
+	mi := &file_proto_tour_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -943,7 +1043,7 @@ func (x *AddKeypointResponse) String() string {
 func (*AddKeypointResponse) ProtoMessage() {}
 
 func (x *AddKeypointResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[13]
+	mi := &file_proto_tour_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -956,7 +1056,7 @@ func (x *AddKeypointResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddKeypointResponse.ProtoReflect.Descriptor instead.
 func (*AddKeypointResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{13}
+	return file_proto_tour_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AddKeypointResponse) GetKeypoint() *Keypoint {
@@ -975,7 +1075,7 @@ type GetKeypointImageRequest struct {
 
 func (x *GetKeypointImageRequest) Reset() {
 	*x = GetKeypointImageRequest{}
-	mi := &file_proto_tour_proto_msgTypes[14]
+	mi := &file_proto_tour_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -987,7 +1087,7 @@ func (x *GetKeypointImageRequest) String() string {
 func (*GetKeypointImageRequest) ProtoMessage() {}
 
 func (x *GetKeypointImageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[14]
+	mi := &file_proto_tour_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1000,7 +1100,7 @@ func (x *GetKeypointImageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetKeypointImageRequest.ProtoReflect.Descriptor instead.
 func (*GetKeypointImageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{14}
+	return file_proto_tour_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetKeypointImageRequest) GetKeypointId() string {
@@ -1019,7 +1119,7 @@ type ImageChunk struct {
 
 func (x *ImageChunk) Reset() {
 	*x = ImageChunk{}
-	mi := &file_proto_tour_proto_msgTypes[15]
+	mi := &file_proto_tour_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1031,7 +1131,7 @@ func (x *ImageChunk) String() string {
 func (*ImageChunk) ProtoMessage() {}
 
 func (x *ImageChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[15]
+	mi := &file_proto_tour_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1044,12 +1144,212 @@ func (x *ImageChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImageChunk.ProtoReflect.Descriptor instead.
 func (*ImageChunk) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{15}
+	return file_proto_tour_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ImageChunk) GetData() []byte {
 	if x != nil {
 		return x.Data
+	}
+	return nil
+}
+
+type CreateReviewRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Rating        int32                  `protobuf:"varint,1,opt,name=rating,proto3" json:"rating,omitempty"`
+	Comment       string                 `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
+	VisitDate     string                 `protobuf:"bytes,3,opt,name=visitDate,proto3" json:"visitDate,omitempty"`
+	Images        []string               `protobuf:"bytes,4,rep,name=images,proto3" json:"images,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateReviewRequest) Reset() {
+	*x = CreateReviewRequest{}
+	mi := &file_proto_tour_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateReviewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateReviewRequest) ProtoMessage() {}
+
+func (x *CreateReviewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateReviewRequest.ProtoReflect.Descriptor instead.
+func (*CreateReviewRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *CreateReviewRequest) GetRating() int32 {
+	if x != nil {
+		return x.Rating
+	}
+	return 0
+}
+
+func (x *CreateReviewRequest) GetComment() string {
+	if x != nil {
+		return x.Comment
+	}
+	return ""
+}
+
+func (x *CreateReviewRequest) GetVisitDate() string {
+	if x != nil {
+		return x.VisitDate
+	}
+	return ""
+}
+
+func (x *CreateReviewRequest) GetImages() []string {
+	if x != nil {
+		return x.Images
+	}
+	return nil
+}
+
+type CreateReviewResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Review        *Review                `protobuf:"bytes,1,opt,name=review,proto3" json:"review,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateReviewResponse) Reset() {
+	*x = CreateReviewResponse{}
+	mi := &file_proto_tour_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateReviewResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateReviewResponse) ProtoMessage() {}
+
+func (x *CreateReviewResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateReviewResponse.ProtoReflect.Descriptor instead.
+func (*CreateReviewResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *CreateReviewResponse) GetReview() *Review {
+	if x != nil {
+		return x.Review
+	}
+	return nil
+}
+
+type GetReviewsByTourRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TourId        string                 `protobuf:"bytes,1,opt,name=tourId,proto3" json:"tourId,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReviewsByTourRequest) Reset() {
+	*x = GetReviewsByTourRequest{}
+	mi := &file_proto_tour_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReviewsByTourRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReviewsByTourRequest) ProtoMessage() {}
+
+func (x *GetReviewsByTourRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReviewsByTourRequest.ProtoReflect.Descriptor instead.
+func (*GetReviewsByTourRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GetReviewsByTourRequest) GetTourId() string {
+	if x != nil {
+		return x.TourId
+	}
+	return ""
+}
+
+type GetReviewsByTourResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Reviews       []*Review              `protobuf:"bytes,1,rep,name=reviews,proto3" json:"reviews,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReviewsByTourResponse) Reset() {
+	*x = GetReviewsByTourResponse{}
+	mi := &file_proto_tour_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReviewsByTourResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReviewsByTourResponse) ProtoMessage() {}
+
+func (x *GetReviewsByTourResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReviewsByTourResponse.ProtoReflect.Descriptor instead.
+func (*GetReviewsByTourResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GetReviewsByTourResponse) GetReviews() []*Review {
+	if x != nil {
+		return x.Reviews
 	}
 	return nil
 }
@@ -1097,7 +1397,16 @@ const file_proto_tour_proto_rawDesc = "" +
 	"created_at\x18\t \x01(\tR\tcreatedAt\x12\x1d\n" +
 	"\n" +
 	"updated_at\x18\n" +
-	" \x01(\tR\tupdatedAt\"\x8a\x02\n" +
+	" \x01(\tR\tupdatedAt\"\x8c\x02\n" +
+	"\x06Review\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06tourId\x18\x02 \x01(\tR\x06tourId\x12\x1c\n" +
+	"\ttouristId\x18\x03 \x01(\tR\ttouristId\x12\x16\n" +
+	"\x06rating\x18\x04 \x01(\x05R\x06rating\x12\x18\n" +
+	"\acomment\x18\x05 \x01(\tR\acomment\x128\n" +
+	"\tvisitDate\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tvisitDate\x128\n" +
+	"\tcreatedAt\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x16\n" +
+	"\x06images\x18\b \x03(\tR\x06images\"\x8a\x02\n" +
 	"\x11CreateTourRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1e\n" +
@@ -1161,7 +1470,18 @@ const file_proto_tour_proto_rawDesc = "" +
 	"keypointId\" \n" +
 	"\n" +
 	"ImageChunk\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\fR\x04data2\xe9\x03\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\"}\n" +
+	"\x13CreateReviewRequest\x12\x16\n" +
+	"\x06rating\x18\x01 \x01(\x05R\x06rating\x12\x18\n" +
+	"\acomment\x18\x02 \x01(\tR\acomment\x12\x1c\n" +
+	"\tvisitDate\x18\x03 \x01(\tR\tvisitDate\x12\x16\n" +
+	"\x06images\x18\x04 \x03(\tR\x06images\"<\n" +
+	"\x14CreateReviewResponse\x12$\n" +
+	"\x06review\x18\x01 \x01(\v2\f.tour.ReviewR\x06review\"1\n" +
+	"\x17GetReviewsByTourRequest\x12\x16\n" +
+	"\x06tourId\x18\x01 \x01(\tR\x06tourId\"B\n" +
+	"\x18GetReviewsByTourResponse\x12&\n" +
+	"\areviews\x18\x01 \x03(\v2\f.tour.ReviewR\areviews2\xfd\x04\n" +
 	"\vTourService\x12?\n" +
 	"\n" +
 	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponse\x12Q\n" +
@@ -1171,7 +1491,10 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\n" +
 	"UpdateTour\x12\x17.tour.UpdateTourRequest\x1a\x18.tour.UpdateTourResponse\x12B\n" +
 	"\vAddKeypoint\x12\x18.tour.AddKeypointRequest\x1a\x19.tour.AddKeypointResponse\x12E\n" +
-	"\x10GetKeypointImage\x12\x1d.tour.GetKeypointImageRequest\x1a\x10.tour.ImageChunk0\x01B\fZ\n" +
+	"\x10GetKeypointImage\x12\x1d.tour.GetKeypointImageRequest\x1a\x10.tour.ImageChunk0\x01\x12E\n" +
+	"\fCreateReview\x12\x19.tour.CreateReviewRequest\x1a\x1a.tour.CreateReviewResponse\x12K\n" +
+	"\n" +
+	"GetReviews\x12\x1d.tour.GetReviewsByTourRequest\x1a\x1e.tour.GetReviewsByTourResponseB\fZ\n" +
 	"proto/tourb\x06proto3"
 
 var (
@@ -1186,60 +1509,73 @@ func file_proto_tour_proto_rawDescGZIP() []byte {
 	return file_proto_tour_proto_rawDescData
 }
 
-var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_proto_tour_proto_goTypes = []any{
 	(*Tour)(nil),                     // 0: tour.Tour
 	(*Keypoint)(nil),                 // 1: tour.Keypoint
-	(*CreateTourRequest)(nil),        // 2: tour.CreateTourRequest
-	(*CreateTourResponse)(nil),       // 3: tour.CreateTourResponse
-	(*GetToursByAuthorRequest)(nil),  // 4: tour.GetToursByAuthorRequest
-	(*GetToursByAuthorResponse)(nil), // 5: tour.GetToursByAuthorResponse
-	(*GetTourRequest)(nil),           // 6: tour.GetTourRequest
-	(*GetTourResponse)(nil),          // 7: tour.GetTourResponse
-	(*GetAllToursRequest)(nil),       // 8: tour.GetAllToursRequest
-	(*GetAllToursResponse)(nil),      // 9: tour.GetAllToursResponse
-	(*UpdateTourRequest)(nil),        // 10: tour.UpdateTourRequest
-	(*UpdateTourResponse)(nil),       // 11: tour.UpdateTourResponse
-	(*AddKeypointRequest)(nil),       // 12: tour.AddKeypointRequest
-	(*AddKeypointResponse)(nil),      // 13: tour.AddKeypointResponse
-	(*GetKeypointImageRequest)(nil),  // 14: tour.GetKeypointImageRequest
-	(*ImageChunk)(nil),               // 15: tour.ImageChunk
-	nil,                              // 16: tour.Tour.TravelTimesEntry
-	nil,                              // 17: tour.CreateTourRequest.TravelTimesEntry
-	nil,                              // 18: tour.UpdateTourRequest.TravelTimesEntry
-	(*timestamppb.Timestamp)(nil),    // 19: google.protobuf.Timestamp
+	(*Review)(nil),                   // 2: tour.Review
+	(*CreateTourRequest)(nil),        // 3: tour.CreateTourRequest
+	(*CreateTourResponse)(nil),       // 4: tour.CreateTourResponse
+	(*GetToursByAuthorRequest)(nil),  // 5: tour.GetToursByAuthorRequest
+	(*GetToursByAuthorResponse)(nil), // 6: tour.GetToursByAuthorResponse
+	(*GetTourRequest)(nil),           // 7: tour.GetTourRequest
+	(*GetTourResponse)(nil),          // 8: tour.GetTourResponse
+	(*GetAllToursRequest)(nil),       // 9: tour.GetAllToursRequest
+	(*GetAllToursResponse)(nil),      // 10: tour.GetAllToursResponse
+	(*UpdateTourRequest)(nil),        // 11: tour.UpdateTourRequest
+	(*UpdateTourResponse)(nil),       // 12: tour.UpdateTourResponse
+	(*AddKeypointRequest)(nil),       // 13: tour.AddKeypointRequest
+	(*AddKeypointResponse)(nil),      // 14: tour.AddKeypointResponse
+	(*GetKeypointImageRequest)(nil),  // 15: tour.GetKeypointImageRequest
+	(*ImageChunk)(nil),               // 16: tour.ImageChunk
+	(*CreateReviewRequest)(nil),      // 17: tour.CreateReviewRequest
+	(*CreateReviewResponse)(nil),     // 18: tour.CreateReviewResponse
+	(*GetReviewsByTourRequest)(nil),  // 19: tour.GetReviewsByTourRequest
+	(*GetReviewsByTourResponse)(nil), // 20: tour.GetReviewsByTourResponse
+	nil,                              // 21: tour.Tour.TravelTimesEntry
+	nil,                              // 22: tour.CreateTourRequest.TravelTimesEntry
+	nil,                              // 23: tour.UpdateTourRequest.TravelTimesEntry
+	(*timestamppb.Timestamp)(nil),    // 24: google.protobuf.Timestamp
 }
 var file_proto_tour_proto_depIdxs = []int32{
-	16, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
-	19, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
-	17, // 2: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
-	0,  // 3: tour.CreateTourResponse.tour:type_name -> tour.Tour
-	0,  // 4: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
-	0,  // 5: tour.GetTourResponse.tour:type_name -> tour.Tour
-	1,  // 6: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
-	0,  // 7: tour.GetAllToursResponse.tours:type_name -> tour.Tour
-	18, // 8: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
-	0,  // 9: tour.UpdateTourResponse.tour:type_name -> tour.Tour
-	1,  // 10: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
-	2,  // 11: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
-	4,  // 12: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
-	6,  // 13: tour.TourService.GetTour:input_type -> tour.GetTourRequest
-	8,  // 14: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
-	10, // 15: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
-	12, // 16: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
-	14, // 17: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
-	3,  // 18: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	5,  // 19: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
-	7,  // 20: tour.TourService.GetTour:output_type -> tour.GetTourResponse
-	9,  // 21: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
-	11, // 22: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
-	13, // 23: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
-	15, // 24: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
-	18, // [18:25] is the sub-list for method output_type
-	11, // [11:18] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	21, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
+	24, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
+	24, // 2: tour.Review.visitDate:type_name -> google.protobuf.Timestamp
+	24, // 3: tour.Review.createdAt:type_name -> google.protobuf.Timestamp
+	22, // 4: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
+	0,  // 5: tour.CreateTourResponse.tour:type_name -> tour.Tour
+	0,  // 6: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
+	0,  // 7: tour.GetTourResponse.tour:type_name -> tour.Tour
+	1,  // 8: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
+	0,  // 9: tour.GetAllToursResponse.tours:type_name -> tour.Tour
+	23, // 10: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
+	0,  // 11: tour.UpdateTourResponse.tour:type_name -> tour.Tour
+	1,  // 12: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
+	2,  // 13: tour.CreateReviewResponse.review:type_name -> tour.Review
+	2,  // 14: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
+	3,  // 15: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
+	5,  // 16: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
+	7,  // 17: tour.TourService.GetTour:input_type -> tour.GetTourRequest
+	9,  // 18: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
+	11, // 19: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
+	13, // 20: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
+	15, // 21: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
+	17, // 22: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
+	19, // 23: tour.TourService.GetReviews:input_type -> tour.GetReviewsByTourRequest
+	4,  // 24: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	6,  // 25: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	8,  // 26: tour.TourService.GetTour:output_type -> tour.GetTourResponse
+	10, // 27: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
+	12, // 28: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
+	14, // 29: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
+	16, // 30: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
+	18, // 31: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
+	20, // 32: tour.TourService.GetReviews:output_type -> tour.GetReviewsByTourResponse
+	24, // [24:33] is the sub-list for method output_type
+	15, // [15:24] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_proto_tour_proto_init() }
@@ -1253,7 +1589,7 @@ func file_proto_tour_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tour_proto_rawDesc), len(file_proto_tour_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
