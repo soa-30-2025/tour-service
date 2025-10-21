@@ -11,7 +11,6 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d
-    restart: always
 
   tour-service:
     build: .
@@ -26,7 +25,8 @@ services:
       - DB_PASSWORD=password
       - DB_NAME=tourdb
       - DB_PORT=5432
-    restart: always
+    ports:
+      - "50052:50052"
 
 volumes:
   postgres_data:

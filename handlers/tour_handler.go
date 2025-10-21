@@ -2,119 +2,198 @@ package handlers
 
 import (
 	"context"
+
 	"time"
 	"tour-service/models"
-	pb "tour-service/proto/tour"
+	tourpb "tour-service/proto/tour"
 	services "tour-service/service"
-	"tour-service/utils"
 
-	"google.golang.org/protobuf/types/known/timestamppb"
+	//"tour-service/utils"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"github.com/google/uuid" //POSLE OVO OBRISI
 )
 
 type TourHandler struct {
-	pb.UnimplementedTourServiceServer
+	tourpb.UnimplementedTourServiceServer
 	Service *services.TourService
 }
 
-func (h *TourHandler) CreateTour(ctx context.Context, req *pb.CreateTourRequest) (*pb.CreateTourResponse, error) {
-    meta := utils.ExtractMetadata(ctx)
-    authorID := meta["x-user-id"]
+func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
+	//meta := utils.ExtractMetadata(ctx)
+	//authorID := meta["x-user-id"]
 
 	tour := &models.Tour{
 		Name:        req.Name,
 		Description: req.Description,
 		Difficulty:  req.Difficulty,
 		Tags:        req.Tags,
-		AuthorID:    authorID,
+		AuthorID:    uuid.New().String(),
+		TravelTimes: req.TravelTimes,
 	}
 
-	if err := h.Service.CreateTour(ctx, tour); err != nil {
-		return nil, err
-	}
-
-	return &pb.CreateTourResponse{
-		Tour: &pb.Tour{
-			Id:          tour.ID,
-			Name:        tour.Name,
-			Description: tour.Description,
-			Difficulty:  tour.Difficulty,
-			Tags:        tour.Tags,
-			Price:       tour.Price,
-			Status:      tour.Status,
-			AuthorId:    tour.AuthorID,
-			CreatedAt:   timestamppb.New(time.Now()),
-		},
-	}, nil
-}
-
-func (h *TourHandler) GetToursByAuthor(ctx context.Context, req *pb.GetToursByAuthorRequest) (*pb.GetToursByAuthorResponse, error) {
-    tours, err := h.Service.GetToursByAuthor(ctx, req.AuthorId)
-    if err != nil {
-        return nil, err
-    }
-
-    var pbTours []*pb.Tour
-    for _, t := range tours {
-        pbTours = append(pbTours, &pb.Tour{
-            Id: t.ID,
-            Name: t.Name,
-            Description: t.Description,
-            Difficulty: t.Difficulty,
-            Tags: t.Tags,
-            Price: t.Price,
-            Status: t.Status,
-            AuthorId: t.AuthorID,
-            CreatedAt: timestamppb.New(t.CreatedAt),
-        })
-    }
-
-    return &pb.GetToursByAuthorResponse{
-        Tours: pbTours,
-    }, nil
-}
-
-func (h *TourHandler) GetTourById(ctx context.Context, req *pb.GetTourByIdRequest) (*pb.GetTourByIdResponse, error) {
-    t, err := h.Service.GetTourById(ctx, req.Id)
-    if err != nil {
-        return nil, err
-    }
-    return &pb.GetTourByIdResponse{
-        Tour: &pb.Tour{
-            Id:          t.ID,
-            Name:        t.Name,
-            Description: t.Description,
-            Difficulty:  t.Difficulty,
-            Tags:        t.Tags,
-            Price:       t.Price,
-            Status:      t.Status,
-            AuthorId:    t.AuthorID,
-            CreatedAt:   timestamppb.New(t.CreatedAt),
-        },
-    }, nil
-}
-
-func (h *TourHandler) GetAllTours(ctx context.Context, req *pb.GetAllToursRequest) (*pb.GetAllToursResponse, error) {
-	tours, err := h.Service.GetAllTours(ctx)
+	id, err := h.Service.CreateTour(ctx, tour)
 	if err != nil {
 		return nil, err
 	}
-
-	var pbTours []*pb.Tour
-	for _, t := range tours {
-		pbTours = append(pbTours, &pb.Tour{
-			Id:          t.ID,
-			Name:        t.Name,
-			Description: t.Description,
-			Difficulty:  t.Difficulty,
-			Tags:        t.Tags,
-			Price:       t.Price,
-			Status:      t.Status,
-			AuthorId:    t.AuthorID,
-			CreatedAt:   timestamppb.New(t.CreatedAt),
-		})
-	}
-
-	return &pb.GetAllToursResponse{Tours: pbTours}, nil
+	t := &tourpb.Tour{Id: id, Name: req.Name, Description: req.Description, Difficulty: req.Difficulty, Tags: req.Tags}
+	return &tourpb.CreateTourResponse{Tour: t}, nil
 }
 
+func (h *TourHandler) ListToursByAuthor(ctx context.Context, req *tourpb.GetToursByAuthorRequest) (*tourpb.GetToursByAuthorResponse, error) {
+	authorID := req.GetAuthorId()
+	tours, err := h.Service.GetToursByAuthor(ctx, authorID)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "get tours by author: %v", err)
+	}
 
+	var pbTours []*tourpb.Tour
+	for _, t := range tours {
+		pbt := modelTourToPb(t)
+		pbTours = append(pbTours, pbt)
+	}
+	return &tourpb.GetToursByAuthorResponse{Tours: pbTours}, nil
+}
+
+func (h *TourHandler) GetTour(ctx context.Context, req *tourpb.GetTourRequest) (*tourpb.GetTourResponse, error) {
+	t, kps, err := h.Service.GetTourWithKeypoints(ctx, req.GetId())
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, "tour not found: %v", err)
+	}
+	pbTour := modelTourToPb(t)
+	var pbKps []*tourpb.Keypoint
+	for _, kp := range kps {
+		pbk := &tourpb.Keypoint{
+			Id:          kp.ID,
+			TourId:      kp.TourID,
+			Order:       int32(kp.Order),
+			Name:        kp.Name,
+			Description: kp.Description,
+			Lat:         kp.Lat,
+			Lon:         kp.Lon,
+			ImagePath:   kp.ImagePath,
+		}
+		if !kp.CreatedAt.IsZero() {
+			pbk.CreatedAt = kp.CreatedAt.Format(time.RFC3339)
+		}
+		if !kp.UpdatedAt.IsZero() {
+			pbk.UpdatedAt = kp.UpdatedAt.Format(time.RFC3339)
+		}
+		pbKps = append(pbKps, pbk)
+	}
+	return &tourpb.GetTourResponse{Tour: pbTour, Keypoints: pbKps}, nil
+}
+
+// ListAllTours handler
+func (h *TourHandler) ListTours(ctx context.Context, req *tourpb.GetAllToursRequest) (*tourpb.GetAllToursResponse, error) {
+	// req može imati filtere (status, limit, offset). Ovaj primer ignorise filter i vraća sve.
+	tours, err := h.Service.GetAllTours(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "get all tours: %v", err)
+	}
+	var pbTours []*tourpb.Tour
+	for _, t := range tours {
+		pbTours = append(pbTours, modelTourToPb(t))
+	}
+	return &tourpb.GetAllToursResponse{Tours: pbTours}, nil
+}
+
+func (h *TourHandler) AddKeypoint(ctx context.Context, req *tourpb.AddKeypointRequest) (*tourpb.AddKeypointResponse, error) {
+	kp, err := h.Service.AddKeypoint(ctx, req.TourId, int(req.Order), req.Name, req.Description, req.Lat, req.Lon, req.Image, req.ImageFilename)
+	if err != nil {
+		return nil, err
+	}
+	pbk := &tourpb.Keypoint{
+		Id: kp.ID, TourId: kp.TourID, Order: int32(kp.Order), Name: kp.Name, Description: kp.Description,
+		Lat: kp.Lat, Lon: kp.Lon, ImagePath: kp.ImagePath, CreatedAt: time.Now().Format(time.RFC3339),
+	}
+	return &tourpb.AddKeypointResponse{Keypoint: pbk}, nil
+}
+
+func (h *TourHandler) UpdateTour(ctx context.Context, req *tourpb.UpdateTourRequest) (*tourpb.UpdateTourResponse, error) {
+	// convert pb map to go map if needed (pb.TravelTimes is map<string,int32> -> map[string]int)
+	var travelTimes map[string]int
+	if req.TravelTimes != nil {
+		travelTimes = make(map[string]int, len(req.TravelTimes))
+		for k, v := range req.TravelTimes {
+			travelTimes[k] = int(v)
+		}
+	}
+
+	// convert tags []string already match
+
+	t, err := h.Service.UpdateTour(ctx, req.GetId(), req.GetName(), req.GetDescription(), req.GetDifficulty(), req.GetTags(), travelTimes, req.GetLengthKm(), req.GetStatus())
+	if err != nil {
+		// map service repo errors to gRPC status codes
+		if err == services.ErrInvalidStatus {
+			return nil, status.Errorf(codes.InvalidArgument, "invalid status: %v", err)
+		}
+		return nil, status.Errorf(codes.Internal, "update tour: %v", err)
+	}
+
+	// map models.Tour -> pb.Tour
+	pbt := &tourpb.Tour{
+		Id:          t.ID,
+		AuthorId:    t.AuthorID,
+		Name:        t.Name,
+		Description: t.Description,
+		Difficulty:  t.Difficulty,
+		Tags:        t.Tags,
+		LengthKm:    t.LengthKm,
+		Status:      t.Status,
+	}
+
+	if t.TravelTimes != nil {
+		pbt.TravelTimes = make(map[string]int32, len(t.TravelTimes))
+		for k, v := range t.TravelTimes {
+			pbt.TravelTimes[k] = int32(v)
+		}
+	}
+	// optional: set created/updated/published/archived as strings if pb has them
+
+	// if t.UpdatedAt.IsZero() == false {
+	// 	pbt.UpdatedAt = t.UpdatedAt.Format(time.RFC3339)
+	// }
+	// if t.PublishedAt != nil {
+	// 	pbt.PublishedAt = t.PublishedAt.Format(time.RFC3339)
+	// }
+	// if t.ArchivedAt != nil {
+	// 	pbt.ArchivedAt = t.ArchivedAt.Format(time.RFC3339)
+	// }
+
+	return &tourpb.UpdateTourResponse{Tour: pbt}, nil
+}
+
+func modelTourToPb(t *models.Tour) *tourpb.Tour {
+	pbt := &tourpb.Tour{
+		Id:          t.ID,
+		AuthorId:    t.AuthorID,
+		Name:        t.Name,
+		Description: t.Description,
+		Difficulty:  t.Difficulty,
+		Tags:        t.Tags,
+		LengthKm:    t.LengthKm,
+		Status:      t.Status,
+	}
+	if t.TravelTimes != nil {
+		pbt.TravelTimes = make(map[string]int32, len(t.TravelTimes))
+		for k, v := range t.TravelTimes {
+			pbt.TravelTimes[k] = int32(v)
+		}
+	}
+	// if !t.CreatedAt.IsZero() {
+	// 	pbt.CreatedAt = t.CreatedAt.Format(time.RFC3339)
+	// }
+	if !t.UpdatedAt.IsZero() {
+		pbt.UpdatedAt = t.UpdatedAt.Format(time.RFC3339)
+	}
+	if t.PublishedAt != nil {
+		pbt.PublishedAt = t.PublishedAt.Format(time.RFC3339)
+	}
+	if t.ArchivedAt != nil {
+		pbt.ArchivedAt = t.ArchivedAt.Format(time.RFC3339)
+	}
+	return pbt
+}
