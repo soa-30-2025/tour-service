@@ -289,13 +289,13 @@ func (x *Keypoint) GetUpdatedAt() string {
 type Review struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TourId        string                 `protobuf:"bytes,2,opt,name=tourId,proto3" json:"tourId,omitempty"`
-	TouristId     string                 `protobuf:"bytes,3,opt,name=touristId,proto3" json:"touristId,omitempty"`
+	TourId        string                 `protobuf:"bytes,2,opt,name=tour_id,json=tourId,proto3" json:"tour_id,omitempty"`
+	TouristId     string                 `protobuf:"bytes,3,opt,name=tourist_id,json=touristId,proto3" json:"tourist_id,omitempty"`
 	Rating        int32                  `protobuf:"varint,4,opt,name=rating,proto3" json:"rating,omitempty"`
 	Comment       string                 `protobuf:"bytes,5,opt,name=comment,proto3" json:"comment,omitempty"`
-	VisitDate     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=visitDate,proto3" json:"visitDate,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
-	Images        []string               `protobuf:"bytes,8,rep,name=images,proto3" json:"images,omitempty"`
+	VisitDate     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=visit_date,json=visitDate,proto3" json:"visit_date,omitempty"`
+	ImageUrls     []string               `protobuf:"bytes,7,rep,name=image_urls,json=imageUrls,proto3" json:"image_urls,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -372,16 +372,16 @@ func (x *Review) GetVisitDate() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *Review) GetCreatedAt() *timestamppb.Timestamp {
+func (x *Review) GetImageUrls() []string {
 	if x != nil {
-		return x.CreatedAt
+		return x.ImageUrls
 	}
 	return nil
 }
 
-func (x *Review) GetImages() []string {
+func (x *Review) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
-		return x.Images
+		return x.CreatedAt
 	}
 	return nil
 }
@@ -1156,10 +1156,11 @@ func (x *ImageChunk) GetData() []byte {
 
 type CreateReviewRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Rating        int32                  `protobuf:"varint,1,opt,name=rating,proto3" json:"rating,omitempty"`
-	Comment       string                 `protobuf:"bytes,2,opt,name=comment,proto3" json:"comment,omitempty"`
-	VisitDate     string                 `protobuf:"bytes,3,opt,name=visitDate,proto3" json:"visitDate,omitempty"`
-	Images        []string               `protobuf:"bytes,4,rep,name=images,proto3" json:"images,omitempty"`
+	TourId        string                 `protobuf:"bytes,1,opt,name=tour_id,json=tourId,proto3" json:"tour_id,omitempty"`
+	Rating        int32                  `protobuf:"varint,2,opt,name=rating,proto3" json:"rating,omitempty"`
+	Comment       string                 `protobuf:"bytes,3,opt,name=comment,proto3" json:"comment,omitempty"`
+	VisitDate     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=visit_date,json=visitDate,proto3" json:"visit_date,omitempty"`
+	Images        []*Image               `protobuf:"bytes,5,rep,name=images,proto3" json:"images,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1194,6 +1195,13 @@ func (*CreateReviewRequest) Descriptor() ([]byte, []int) {
 	return file_proto_tour_proto_rawDescGZIP(), []int{17}
 }
 
+func (x *CreateReviewRequest) GetTourId() string {
+	if x != nil {
+		return x.TourId
+	}
+	return ""
+}
+
 func (x *CreateReviewRequest) GetRating() int32 {
 	if x != nil {
 		return x.Rating
@@ -1208,18 +1216,78 @@ func (x *CreateReviewRequest) GetComment() string {
 	return ""
 }
 
-func (x *CreateReviewRequest) GetVisitDate() string {
+func (x *CreateReviewRequest) GetVisitDate() *timestamppb.Timestamp {
 	if x != nil {
 		return x.VisitDate
 	}
-	return ""
+	return nil
 }
 
-func (x *CreateReviewRequest) GetImages() []string {
+func (x *CreateReviewRequest) GetImages() []*Image {
 	if x != nil {
 		return x.Images
 	}
 	return nil
+}
+
+type Image struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []byte                 `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Filename      string                 `protobuf:"bytes,2,opt,name=filename,proto3" json:"filename,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Image) Reset() {
+	*x = Image{}
+	mi := &file_proto_tour_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Image) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Image) ProtoMessage() {}
+
+func (x *Image) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Image.ProtoReflect.Descriptor instead.
+func (*Image) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *Image) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *Image) GetFilename() string {
+	if x != nil {
+		return x.Filename
+	}
+	return ""
+}
+
+func (x *Image) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
 }
 
 type CreateReviewResponse struct {
@@ -1231,7 +1299,7 @@ type CreateReviewResponse struct {
 
 func (x *CreateReviewResponse) Reset() {
 	*x = CreateReviewResponse{}
-	mi := &file_proto_tour_proto_msgTypes[18]
+	mi := &file_proto_tour_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1243,7 +1311,7 @@ func (x *CreateReviewResponse) String() string {
 func (*CreateReviewResponse) ProtoMessage() {}
 
 func (x *CreateReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[18]
+	mi := &file_proto_tour_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1256,7 +1324,7 @@ func (x *CreateReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateReviewResponse.ProtoReflect.Descriptor instead.
 func (*CreateReviewResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{18}
+	return file_proto_tour_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateReviewResponse) GetReview() *Review {
@@ -1275,7 +1343,7 @@ type GetReviewsByTourRequest struct {
 
 func (x *GetReviewsByTourRequest) Reset() {
 	*x = GetReviewsByTourRequest{}
-	mi := &file_proto_tour_proto_msgTypes[19]
+	mi := &file_proto_tour_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1287,7 +1355,7 @@ func (x *GetReviewsByTourRequest) String() string {
 func (*GetReviewsByTourRequest) ProtoMessage() {}
 
 func (x *GetReviewsByTourRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[19]
+	mi := &file_proto_tour_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1300,7 +1368,7 @@ func (x *GetReviewsByTourRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReviewsByTourRequest.ProtoReflect.Descriptor instead.
 func (*GetReviewsByTourRequest) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{19}
+	return file_proto_tour_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetReviewsByTourRequest) GetTourId() string {
@@ -1319,7 +1387,7 @@ type GetReviewsByTourResponse struct {
 
 func (x *GetReviewsByTourResponse) Reset() {
 	*x = GetReviewsByTourResponse{}
-	mi := &file_proto_tour_proto_msgTypes[20]
+	mi := &file_proto_tour_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1331,7 +1399,7 @@ func (x *GetReviewsByTourResponse) String() string {
 func (*GetReviewsByTourResponse) ProtoMessage() {}
 
 func (x *GetReviewsByTourResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_tour_proto_msgTypes[20]
+	mi := &file_proto_tour_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1344,7 +1412,7 @@ func (x *GetReviewsByTourResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReviewsByTourResponse.ProtoReflect.Descriptor instead.
 func (*GetReviewsByTourResponse) Descriptor() ([]byte, []int) {
-	return file_proto_tour_proto_rawDescGZIP(), []int{20}
+	return file_proto_tour_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetReviewsByTourResponse) GetReviews() []*Review {
@@ -1397,16 +1465,20 @@ const file_proto_tour_proto_rawDesc = "" +
 	"created_at\x18\t \x01(\tR\tcreatedAt\x12\x1d\n" +
 	"\n" +
 	"updated_at\x18\n" +
-	" \x01(\tR\tupdatedAt\"\x8c\x02\n" +
+	" \x01(\tR\tupdatedAt\"\x97\x02\n" +
 	"\x06Review\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06tourId\x18\x02 \x01(\tR\x06tourId\x12\x1c\n" +
-	"\ttouristId\x18\x03 \x01(\tR\ttouristId\x12\x16\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
+	"\atour_id\x18\x02 \x01(\tR\x06tourId\x12\x1d\n" +
+	"\n" +
+	"tourist_id\x18\x03 \x01(\tR\ttouristId\x12\x16\n" +
 	"\x06rating\x18\x04 \x01(\x05R\x06rating\x12\x18\n" +
-	"\acomment\x18\x05 \x01(\tR\acomment\x128\n" +
-	"\tvisitDate\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tvisitDate\x128\n" +
-	"\tcreatedAt\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x16\n" +
-	"\x06images\x18\b \x03(\tR\x06images\"\x8a\x02\n" +
+	"\acomment\x18\x05 \x01(\tR\acomment\x129\n" +
+	"\n" +
+	"visit_date\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tvisitDate\x12\x1d\n" +
+	"\n" +
+	"image_urls\x18\a \x03(\tR\timageUrls\x129\n" +
+	"\n" +
+	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x8a\x02\n" +
 	"\x11CreateTourRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1e\n" +
@@ -1470,12 +1542,18 @@ const file_proto_tour_proto_rawDesc = "" +
 	"keypointId\" \n" +
 	"\n" +
 	"ImageChunk\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\fR\x04data\"}\n" +
-	"\x13CreateReviewRequest\x12\x16\n" +
-	"\x06rating\x18\x01 \x01(\x05R\x06rating\x12\x18\n" +
-	"\acomment\x18\x02 \x01(\tR\acomment\x12\x1c\n" +
-	"\tvisitDate\x18\x03 \x01(\tR\tvisitDate\x12\x16\n" +
-	"\x06images\x18\x04 \x03(\tR\x06images\"<\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\"\xc0\x01\n" +
+	"\x13CreateReviewRequest\x12\x17\n" +
+	"\atour_id\x18\x01 \x01(\tR\x06tourId\x12\x16\n" +
+	"\x06rating\x18\x02 \x01(\x05R\x06rating\x12\x18\n" +
+	"\acomment\x18\x03 \x01(\tR\acomment\x129\n" +
+	"\n" +
+	"visit_date\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tvisitDate\x12#\n" +
+	"\x06images\x18\x05 \x03(\v2\v.tour.ImageR\x06images\"Z\n" +
+	"\x05Image\x12\x12\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\x12\x1a\n" +
+	"\bfilename\x18\x02 \x01(\tR\bfilename\x12!\n" +
+	"\fcontent_type\x18\x03 \x01(\tR\vcontentType\"<\n" +
 	"\x14CreateReviewResponse\x12$\n" +
 	"\x06review\x18\x01 \x01(\v2\f.tour.ReviewR\x06review\"1\n" +
 	"\x17GetReviewsByTourRequest\x12\x16\n" +
@@ -1509,7 +1587,7 @@ func file_proto_tour_proto_rawDescGZIP() []byte {
 	return file_proto_tour_proto_rawDescData
 }
 
-var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_proto_tour_proto_goTypes = []any{
 	(*Tour)(nil),                     // 0: tour.Tour
 	(*Keypoint)(nil),                 // 1: tour.Keypoint
@@ -1529,53 +1607,56 @@ var file_proto_tour_proto_goTypes = []any{
 	(*GetKeypointImageRequest)(nil),  // 15: tour.GetKeypointImageRequest
 	(*ImageChunk)(nil),               // 16: tour.ImageChunk
 	(*CreateReviewRequest)(nil),      // 17: tour.CreateReviewRequest
-	(*CreateReviewResponse)(nil),     // 18: tour.CreateReviewResponse
-	(*GetReviewsByTourRequest)(nil),  // 19: tour.GetReviewsByTourRequest
-	(*GetReviewsByTourResponse)(nil), // 20: tour.GetReviewsByTourResponse
-	nil,                              // 21: tour.Tour.TravelTimesEntry
-	nil,                              // 22: tour.CreateTourRequest.TravelTimesEntry
-	nil,                              // 23: tour.UpdateTourRequest.TravelTimesEntry
-	(*timestamppb.Timestamp)(nil),    // 24: google.protobuf.Timestamp
+	(*Image)(nil),                    // 18: tour.Image
+	(*CreateReviewResponse)(nil),     // 19: tour.CreateReviewResponse
+	(*GetReviewsByTourRequest)(nil),  // 20: tour.GetReviewsByTourRequest
+	(*GetReviewsByTourResponse)(nil), // 21: tour.GetReviewsByTourResponse
+	nil,                              // 22: tour.Tour.TravelTimesEntry
+	nil,                              // 23: tour.CreateTourRequest.TravelTimesEntry
+	nil,                              // 24: tour.UpdateTourRequest.TravelTimesEntry
+	(*timestamppb.Timestamp)(nil),    // 25: google.protobuf.Timestamp
 }
 var file_proto_tour_proto_depIdxs = []int32{
-	21, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
-	24, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
-	24, // 2: tour.Review.visitDate:type_name -> google.protobuf.Timestamp
-	24, // 3: tour.Review.createdAt:type_name -> google.protobuf.Timestamp
-	22, // 4: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
+	22, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
+	25, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
+	25, // 2: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
+	25, // 3: tour.Review.created_at:type_name -> google.protobuf.Timestamp
+	23, // 4: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
 	0,  // 5: tour.CreateTourResponse.tour:type_name -> tour.Tour
 	0,  // 6: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
 	0,  // 7: tour.GetTourResponse.tour:type_name -> tour.Tour
 	1,  // 8: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
 	0,  // 9: tour.GetAllToursResponse.tours:type_name -> tour.Tour
-	23, // 10: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
+	24, // 10: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
 	0,  // 11: tour.UpdateTourResponse.tour:type_name -> tour.Tour
 	1,  // 12: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
-	2,  // 13: tour.CreateReviewResponse.review:type_name -> tour.Review
-	2,  // 14: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
-	3,  // 15: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
-	5,  // 16: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
-	7,  // 17: tour.TourService.GetTour:input_type -> tour.GetTourRequest
-	9,  // 18: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
-	11, // 19: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
-	13, // 20: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
-	15, // 21: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
-	17, // 22: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
-	19, // 23: tour.TourService.GetReviews:input_type -> tour.GetReviewsByTourRequest
-	4,  // 24: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	6,  // 25: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
-	8,  // 26: tour.TourService.GetTour:output_type -> tour.GetTourResponse
-	10, // 27: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
-	12, // 28: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
-	14, // 29: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
-	16, // 30: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
-	18, // 31: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
-	20, // 32: tour.TourService.GetReviews:output_type -> tour.GetReviewsByTourResponse
-	24, // [24:33] is the sub-list for method output_type
-	15, // [15:24] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	25, // 13: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
+	18, // 14: tour.CreateReviewRequest.images:type_name -> tour.Image
+	2,  // 15: tour.CreateReviewResponse.review:type_name -> tour.Review
+	2,  // 16: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
+	3,  // 17: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
+	5,  // 18: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
+	7,  // 19: tour.TourService.GetTour:input_type -> tour.GetTourRequest
+	9,  // 20: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
+	11, // 21: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
+	13, // 22: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
+	15, // 23: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
+	17, // 24: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
+	20, // 25: tour.TourService.GetReviews:input_type -> tour.GetReviewsByTourRequest
+	4,  // 26: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	6,  // 27: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	8,  // 28: tour.TourService.GetTour:output_type -> tour.GetTourResponse
+	10, // 29: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
+	12, // 30: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
+	14, // 31: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
+	16, // 32: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
+	19, // 33: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
+	21, // 34: tour.TourService.GetReviews:output_type -> tour.GetReviewsByTourResponse
+	26, // [26:35] is the sub-list for method output_type
+	17, // [17:26] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_proto_tour_proto_init() }
@@ -1589,7 +1670,7 @@ func file_proto_tour_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tour_proto_rawDesc), len(file_proto_tour_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

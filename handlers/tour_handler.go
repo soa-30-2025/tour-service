@@ -12,6 +12,7 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/google/uuid" //POSLE OVO OBRISI
 )
@@ -19,6 +20,7 @@ import (
 type TourHandler struct {
 	tourpb.UnimplementedTourServiceServer
 	Service *services.TourService
+	ReviewService *services.ReviewService
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
@@ -197,3 +199,45 @@ func modelTourToPb(t *models.Tour) *tourpb.Tour {
 	}
 	return pbt
 }
+
+func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReviewRequest) (*tourpb.CreateReviewResponse, error) {
+    var images []*models.ReviewImage
+    for _, img := range req.Images {
+        if img != nil {
+            images = append(images, &models.ReviewImage{
+                Data:        img.Data,
+                Filename:    img.Filename,
+                ContentType: img.ContentType,
+            })
+        }
+    }
+
+    review := &models.Review{
+        TourID:     req.TourId,
+        TouristID:  uuid.New().String(), // Zamijeni sa pravim ID iz auth
+        Rating:     int(req.Rating),
+        Comment:    req.Comment,
+        VisitDate:  req.VisitDate.AsTime(),
+        CreatedAt:  time.Now(),
+        // Images će biti postavljen u service layer nakon što se slike sačuvaju
+    }
+
+    createdReview, err := h.ReviewService.CreateReview(ctx, review, images)
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to create review: %v", err)
+    }
+
+    pbReview := &tourpb.Review{
+        Id:         createdReview.ID,
+        TourId:     createdReview.TourID,
+        TouristId:  createdReview.TouristID,
+        Rating:     int32(createdReview.Rating),
+        Comment:    createdReview.Comment,
+        VisitDate:  timestamppb.New(createdReview.VisitDate),
+        CreatedAt:  timestamppb.New(createdReview.CreatedAt),
+        ImageUrls:  createdReview.Images, // Ovo su sada sačuvane putanje slika
+    }
+
+    return &tourpb.CreateReviewResponse{Review: pbReview}, nil
+}
+

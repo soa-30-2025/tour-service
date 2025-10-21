@@ -2,54 +2,46 @@ package repository
 
 import (
 	"context"
-	"database/sql"
 	"tour-service/models"
 
-	"github.com/lib/pq"
+	"github.com/jackc/pgx/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
+
 type ReviewRepository struct {
-	DB *sql.DB
+	DB *pgxpool.Pool
 }
 
-func NewReviewRepository(db *sql.DB) *ReviewRepository {
+func NewReviewRepository(db *pgxpool.Pool) *ReviewRepository {
 	return &ReviewRepository{DB: db}
 }
 
-func (r *ReviewRepository) CreateReview(ctx context.Context, review *models.Review) (*models.Review, error) {
-	query := `
-		INSERT INTO reviews (tour_id, tourist_id, rating, comment, visit_date, images)
-		VALUES ($1, $2, $3, $4, $5, $6)
-		RETURNING id, tour_id, tourist_id, rating, comment, visit_date, created_at, images;
-	`
-
-	row := r.DB.QueryRowContext(ctx, query,
-		review.TourID,
-		review.TouristID,
-		review.Rating,
-		review.Comment,
-		review.VisitDate,
-		pq.Array(review.Images),
-	)
-
-	var newReview models.Review
-	err := row.Scan(
-		&newReview.ID,
-		&newReview.TourID,
-		&newReview.TouristID,
-		&newReview.Rating,
-		&newReview.Comment,
-		&newReview.VisitDate,
-		&newReview.CreatedAt,
-		pq.Array(&newReview.Images),
-	)
-	if err != nil {
-		return nil, err
-	}
-
-	return &newReview, nil
+func (r *ReviewRepository) CreateReview(ctx context.Context, review *models.Review) error {
+    query := `
+        INSERT INTO reviews (tour_id, tourist_id, rating, comment, visit_date, images, created_at)
+        VALUES ($1, $2, $3, $4, $5, $6, $7) 
+        RETURNING id`
+    
+    var imagesArray pgtype.TextArray
+    if err := imagesArray.Set(review.Images); err != nil {
+        return err
+    }
+    
+    err := r.DB.QueryRow(ctx, query, 
+        review.TourID, 
+        review.TouristID,
+        review.Rating,
+        review.Comment,
+        review.VisitDate,
+        &imagesArray,
+        review.CreatedAt,
+    ).Scan(&review.ID)
+    
+    return err
 }
 
+/*
 func (r *ReviewRepository) GetReviewsByTour(ctx context.Context, tourID string) ([]*models.Review, error) {
 	query := `
 		SELECT id, tour_id, tourist_id, rating, comment, visit_date, created_at, images
@@ -84,3 +76,4 @@ func (r *ReviewRepository) GetReviewsByTour(ctx context.Context, tourID string) 
 	}
 	return reviews, nil
 }
+	*/

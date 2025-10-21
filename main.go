@@ -10,6 +10,7 @@ import (
 	pb "tour-service/proto/tour"
 	"tour-service/repository"
 	services "tour-service/service"
+	"tour-service/storage"
 
 	"os"
 
@@ -34,7 +35,19 @@ func main() {
 
 	repo := &repository.TourRepository{DB: pool}
 	service := &services.TourService{Repo: repo}
-	handler := &handlers.TourHandler{Service: service}
+	
+	diskStore := storage.NewDiskStore("./uploads")
+
+	reviewRepo := &repository.ReviewRepository{DB: pool}
+	    reviewService := &services.ReviewService{
+        Repo:  reviewRepo,
+        Store: diskStore, // Isti storage kao za keypoints
+    }
+
+	handler := &handlers.TourHandler{
+		Service:       service,
+		ReviewService: reviewService, 
+	}
 
 	port:= os.Getenv("PORT")
 	lis, err := net.Listen("tcp", ":" + port)

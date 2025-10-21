@@ -31,3 +31,14 @@ CREATE TABLE IF NOT EXISTS keypoints (
 );
 
 CREATE INDEX IF NOT EXISTS idx_keypoints_tour_order ON keypoints (tour_id, "order");
+
+CREATE TABLE IF NOT EXISTS reviews (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    tour_id UUID REFERENCES tours(id) ON DELETE CASCADE,
+    tourist_id UUID NOT NULL,
+    rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+    comment TEXT,
+    visit_date TIMESTAMP NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    images TEXT[] DEFAULT '{}'
+);
