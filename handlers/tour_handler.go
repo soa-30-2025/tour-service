@@ -7,6 +7,7 @@ import (
 	"tour-service/models"
 	tourpb "tour-service/proto/tour"
 	services "tour-service/service"
+	"tour-service/utils"
 
 	//"tour-service/utils"
 
@@ -201,25 +202,27 @@ func modelTourToPb(t *models.Tour) *tourpb.Tour {
 }
 
 func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReviewRequest) (*tourpb.CreateReviewResponse, error) {
+	meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
+
     var images []*models.ReviewImage
     for _, img := range req.Images {
         if img != nil {
             images = append(images, &models.ReviewImage{
-                Data:        img.Data,        // bytes data
-                Filename:    img.Filename,    // string filename
-                ContentType: img.ContentType, // string content_type
+                Data:        img.Data,        
+                Filename:    img.Filename,    
+                ContentType: img.ContentType, 
             })
         }
     }
 
     review := &models.Review{
         TourID:     req.TourId,
-        TouristID:  uuid.New().String(), // Zamijeni sa pravim ID iz auth
+        TouristID:  touristID, 
         Rating:     int(req.Rating),
         Comment:    req.Comment,
         VisitDate:  req.VisitDate.AsTime(),
         CreatedAt:  time.Now(),
-        // Images će biti postavljen u service layer nakon što se slike sačuvaju
     }
 
     createdReview, err := h.ReviewService.CreateReview(ctx, review, images)
@@ -235,7 +238,7 @@ func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReview
         Comment:    createdReview.Comment,
         VisitDate:  timestamppb.New(createdReview.VisitDate),
         CreatedAt:  timestamppb.New(createdReview.CreatedAt),
-        ImageUrls:  createdReview.Images, // Ovo su sada sačuvane putanje slika
+        ImageUrls:  createdReview.Images, 
     }
 
     return &tourpb.CreateReviewResponse{Review: pbReview}, nil
@@ -246,13 +249,11 @@ func (h *TourHandler) GetReviewsByTour(ctx context.Context, req *tourpb.GetRevie
         return nil, status.Errorf(codes.Internal, "review service not initialized")
     }
 
-    // Pozovi service da dobiješ reviews za tour
     reviews, err := h.ReviewService.GetReviewsByTour(ctx, req.TourId)
     if err != nil {
         return nil, status.Errorf(codes.Internal, "failed to get reviews: %v", err)
     }
 
-    // Konvertuj models.Review u tourpb.Review
     var pbReviews []*tourpb.Review
     for _, review := range reviews {
         pbReview := &tourpb.Review{
@@ -263,7 +264,7 @@ func (h *TourHandler) GetReviewsByTour(ctx context.Context, req *tourpb.GetRevie
             Comment:    review.Comment,
             VisitDate:  timestamppb.New(review.VisitDate),
             CreatedAt:  timestamppb.New(review.CreatedAt),
-            ImageUrls:  review.Images, // Koristi Images polje iz modela
+            ImageUrls:  review.Images, 
         }
         pbReviews = append(pbReviews, pbReview)
     }
