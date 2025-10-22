@@ -205,9 +205,9 @@ func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReview
     for _, img := range req.Images {
         if img != nil {
             images = append(images, &models.ReviewImage{
-                Data:        img.Data,
-                Filename:    img.Filename,
-                ContentType: img.ContentType,
+                Data:        img.Data,        // bytes data
+                Filename:    img.Filename,    // string filename
+                ContentType: img.ContentType, // string content_type
             })
         }
     }
@@ -239,5 +239,35 @@ func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReview
     }
 
     return &tourpb.CreateReviewResponse{Review: pbReview}, nil
+}
+
+func (h *TourHandler) GetReviewsByTour(ctx context.Context, req *tourpb.GetReviewsByTourRequest) (*tourpb.GetReviewsByTourResponse, error) {
+    if h.ReviewService == nil {
+        return nil, status.Errorf(codes.Internal, "review service not initialized")
+    }
+
+    // Pozovi service da dobiješ reviews za tour
+    reviews, err := h.ReviewService.GetReviewsByTour(ctx, req.TourId)
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to get reviews: %v", err)
+    }
+
+    // Konvertuj models.Review u tourpb.Review
+    var pbReviews []*tourpb.Review
+    for _, review := range reviews {
+        pbReview := &tourpb.Review{
+            Id:         review.ID,
+            TourId:     review.TourID,
+            TouristId:  review.TouristID,
+            Rating:     int32(review.Rating),
+            Comment:    review.Comment,
+            VisitDate:  timestamppb.New(review.VisitDate),
+            CreatedAt:  timestamppb.New(review.CreatedAt),
+            ImageUrls:  review.Images, // Koristi Images polje iz modela
+        }
+        pbReviews = append(pbReviews, pbReview)
+    }
+
+    return &tourpb.GetReviewsByTourResponse{Reviews: pbReviews}, nil
 }
 

@@ -1559,7 +1559,7 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x17GetReviewsByTourRequest\x12\x16\n" +
 	"\x06tourId\x18\x01 \x01(\tR\x06tourId\"B\n" +
 	"\x18GetReviewsByTourResponse\x12&\n" +
-	"\areviews\x18\x01 \x03(\v2\f.tour.ReviewR\areviews2\xfd\x04\n" +
+	"\areviews\x18\x01 \x03(\v2\f.tour.ReviewR\areviews2\x83\x05\n" +
 	"\vTourService\x12?\n" +
 	"\n" +
 	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponse\x12Q\n" +
@@ -1570,9 +1570,8 @@ const file_proto_tour_proto_rawDesc = "" +
 	"UpdateTour\x12\x17.tour.UpdateTourRequest\x1a\x18.tour.UpdateTourResponse\x12B\n" +
 	"\vAddKeypoint\x12\x18.tour.AddKeypointRequest\x1a\x19.tour.AddKeypointResponse\x12E\n" +
 	"\x10GetKeypointImage\x12\x1d.tour.GetKeypointImageRequest\x1a\x10.tour.ImageChunk0\x01\x12E\n" +
-	"\fCreateReview\x12\x19.tour.CreateReviewRequest\x1a\x1a.tour.CreateReviewResponse\x12K\n" +
-	"\n" +
-	"GetReviews\x12\x1d.tour.GetReviewsByTourRequest\x1a\x1e.tour.GetReviewsByTourResponseB\fZ\n" +
+	"\fCreateReview\x12\x19.tour.CreateReviewRequest\x1a\x1a.tour.CreateReviewResponse\x12Q\n" +
+	"\x10GetReviewsByTour\x12\x1d.tour.GetReviewsByTourRequest\x1a\x1e.tour.GetReviewsByTourResponseB\fZ\n" +
 	"proto/tourb\x06proto3"
 
 var (
@@ -1642,7 +1641,7 @@ var file_proto_tour_proto_depIdxs = []int32{
 	13, // 22: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
 	15, // 23: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
 	17, // 24: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
-	20, // 25: tour.TourService.GetReviews:input_type -> tour.GetReviewsByTourRequest
+	20, // 25: tour.TourService.GetReviewsByTour:input_type -> tour.GetReviewsByTourRequest
 	4,  // 26: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
 	6,  // 27: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
 	8,  // 28: tour.TourService.GetTour:output_type -> tour.GetTourResponse
@@ -1651,7 +1650,7 @@ var file_proto_tour_proto_depIdxs = []int32{
 	14, // 31: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
 	16, // 32: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
 	19, // 33: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
-	21, // 34: tour.TourService.GetReviews:output_type -> tour.GetReviewsByTourResponse
+	21, // 34: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
 	26, // [26:35] is the sub-list for method output_type
 	17, // [17:26] is the sub-list for method input_type
 	17, // [17:17] is the sub-list for extension type_name

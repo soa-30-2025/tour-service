@@ -136,5 +136,5 @@ service TourService {
     rpc AddKeypoint(AddKeypointRequest) returns (AddKeypointResponse);
     rpc GetKeypointImage(GetKeypointImageRequest) returns (stream ImageChunk);
     rpc CreateReview(CreateReviewRequest) returns (CreateReviewResponse); 
-    rpc GetReviews(GetReviewsByTourRequest) returns (GetReviewsByTourResponse);
+    rpc GetReviewsByTour(GetReviewsByTourRequest) returns (GetReviewsByTourResponse);
 }

@@ -42,8 +42,6 @@ func (s *ReviewService) CreateReview(ctx context.Context, review *models.Review,
 }
 
 
-/*
 func (s *ReviewService) GetReviewsByTour(ctx context.Context, tourID string) ([]*models.Review, error) {
-	return s.Repo.GetReviewsByTour(ctx, tourID)
+    return s.Repo.GetReviewsByTour(ctx, tourID)
 }
-*/
