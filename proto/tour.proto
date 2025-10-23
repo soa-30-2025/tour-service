@@ -125,6 +125,35 @@ message GetReviewsByTourRequest {
 
 message GetReviewsByTourResponse { 
   repeated Review reviews = 1; 
+}   
+
+message ReorderKeypointsRequest {
+  string tour_id = 1;
+  repeated string ordered_ids = 2;
+}
+
+message ReorderKeypointsResponse {
+  bool ok = 1;
+}
+
+message UpdateKeypointRequest {
+  string keypoint_id = 1;
+  string name = 2;
+  string description = 3;
+  double lat = 4;
+  double lon = 5;
+}
+
+message UpdateKeypointResponse {
+  Keypoint keypoint = 1;
+}
+
+message DeleteKeypointRequest {
+  string keypoint_id = 1;
+}
+
+message DeleteKeypointResponse {
+  bool ok = 1;
 }
 
 service TourService {
@@ -137,4 +166,7 @@ service TourService {
     rpc GetKeypointImage(GetKeypointImageRequest) returns (stream ImageChunk);
     rpc CreateReview(CreateReviewRequest) returns (CreateReviewResponse); 
     rpc GetReviewsByTour(GetReviewsByTourRequest) returns (GetReviewsByTourResponse);
+    rpc ReorderKeypoints(ReorderKeypointsRequest) returns (ReorderKeypointsResponse);
+    rpc UpdateKeypoint(UpdateKeypointRequest) returns (UpdateKeypointResponse);
+    rpc DeleteKeypoint(DeleteKeypointRequest) returns (DeleteKeypointResponse);
 }
