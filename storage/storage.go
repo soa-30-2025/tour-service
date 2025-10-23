@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/google/uuid"
 )
@@ -47,9 +48,15 @@ func (d *DiskStore) SaveReader(ctx context.Context, tourID, filename string, r i
 	if err != nil {
 		return "", err
 	}
-	return "/uploads/" + filepath.ToSlash(rel), nil
+	return filepath.ToSlash(rel), nil
 }
 
 func (d *DiskStore) SaveBytes(ctx context.Context, tourID, filename string, b []byte) (string, error) {
 	return d.SaveReader(ctx, tourID, filename, bytes.NewReader(b))
+}
+
+func (d *DiskStore) ResolvePath(rel string) string {
+	// remove leading slash
+	p := strings.TrimPrefix(rel, "/")
+	return filepath.Join(d.BaseDir, p)
 }

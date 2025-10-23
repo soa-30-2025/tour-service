@@ -30,4 +30,50 @@ CREATE TABLE IF NOT EXISTS keypoints (
   updated_at TIMESTAMPTZ DEFAULT now()
 );
 
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+   NEW.updated_at = now();
+   RETURN NEW;
+END;
+$$ language 'plpgsql';
+
+CREATE TRIGGER trg_keypoints_updated_at
+BEFORE UPDATE ON keypoints
+FOR EACH ROW EXECUTE PROCEDURE update_updated_at_column();
+
+CREATE OR REPLACE FUNCTION trg_update_archived_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.status = 'archived' AND (OLD.status IS DISTINCT FROM 'archived') THEN
+        NEW.archived_at = now();
+    ELSIF NEW.status <> 'archived' THEN
+        NEW.archived_at = NULL;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_tours_archived_at
+BEFORE UPDATE ON tours
+FOR EACH ROW
+EXECUTE PROCEDURE trg_update_archived_at();
+
+CREATE OR REPLACE FUNCTION trg_update_published_at()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.status = 'published' AND (OLD.status IS DISTINCT FROM 'published') THEN
+        NEW.published_at = now();
+    ELSIF NEW.status <> 'published' THEN
+        NEW.published_at = NULL;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_tours_published_at
+BEFORE UPDATE ON tours
+FOR EACH ROW
+EXECUTE PROCEDURE trg_update_published_at();
+
 CREATE INDEX IF NOT EXISTS idx_keypoints_tour_order ON keypoints (tour_id, "order");

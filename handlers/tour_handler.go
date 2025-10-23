@@ -2,19 +2,21 @@ package handlers
 
 import (
 	"context"
+	"io"
 
 	"time"
 	"tour-service/models"
 	tourpb "tour-service/proto/tour"
 	services "tour-service/service"
 
-	//"tour-service/utils"
+	"tour-service/utils"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-
-	"github.com/google/uuid" //POSLE OVO OBRISI
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
+
+const imageChunkSize = 64 * 1024
 
 type TourHandler struct {
 	tourpb.UnimplementedTourServiceServer
@@ -22,27 +24,40 @@ type TourHandler struct {
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
-	//meta := utils.ExtractMetadata(ctx)
-	//authorID := meta["x-user-id"]
+	meta := utils.ExtractMetadata(ctx)
+	authorID := meta["x-user-id"]
 
 	tour := &models.Tour{
 		Name:        req.Name,
 		Description: req.Description,
 		Difficulty:  req.Difficulty,
 		Tags:        req.Tags,
-		AuthorID:    uuid.New().String(),
+		AuthorID:    authorID,
 		TravelTimes: req.TravelTimes,
 	}
 
-	id, err := h.Service.CreateTour(ctx, tour)
+	createdTour, err := h.Service.CreateTour(ctx, tour)
 	if err != nil {
 		return nil, err
 	}
-	t := &tourpb.Tour{Id: id, Name: req.Name, Description: req.Description, Difficulty: req.Difficulty, Tags: req.Tags}
+
+	t := &tourpb.Tour{
+		Id:          createdTour.ID,
+		Name:        createdTour.Name,
+		Description: createdTour.Description,
+		Difficulty:  createdTour.Difficulty,
+		Tags:        createdTour.Tags,
+		Status:      createdTour.Status,
+		Price:       createdTour.Price,
+		TravelTimes: createdTour.TravelTimes,
+		CreatedAt:   timestamppb.New(createdTour.CreatedAt),
+		UpdatedAt:   createdTour.UpdatedAt.Format(time.RFC3339),
+	}
+
 	return &tourpb.CreateTourResponse{Tour: t}, nil
 }
 
-func (h *TourHandler) ListToursByAuthor(ctx context.Context, req *tourpb.GetToursByAuthorRequest) (*tourpb.GetToursByAuthorResponse, error) {
+func (h *TourHandler) GetToursByAuthor(ctx context.Context, req *tourpb.GetToursByAuthorRequest) (*tourpb.GetToursByAuthorResponse, error) {
 	authorID := req.GetAuthorId()
 	tours, err := h.Service.GetToursByAuthor(ctx, authorID)
 	if err != nil {
@@ -87,7 +102,7 @@ func (h *TourHandler) GetTour(ctx context.Context, req *tourpb.GetTourRequest) (
 }
 
 // ListAllTours handler
-func (h *TourHandler) ListTours(ctx context.Context, req *tourpb.GetAllToursRequest) (*tourpb.GetAllToursResponse, error) {
+func (h *TourHandler) GetAllTours(ctx context.Context, req *tourpb.GetAllToursRequest) (*tourpb.GetAllToursResponse, error) {
 	// req može imati filtere (status, limit, offset). Ovaj primer ignorise filter i vraća sve.
 	tours, err := h.Service.GetAllTours(ctx)
 	if err != nil {
@@ -196,4 +211,88 @@ func modelTourToPb(t *models.Tour) *tourpb.Tour {
 		pbt.ArchivedAt = t.ArchivedAt.Format(time.RFC3339)
 	}
 	return pbt
+}
+
+func (h *TourHandler) GetKeypointImage(req *tourpb.GetKeypointImageRequest, stream tourpb.TourService_GetKeypointImageServer) error {
+	ctx := stream.Context()
+	rc, err := h.Service.OpenKeypointImage(ctx, req.GetKeypointId())
+	if err != nil {
+		return status.Errorf(codes.NotFound, "image not found: %v", err)
+	}
+	defer rc.Close()
+
+	buf := make([]byte, imageChunkSize)
+	for {
+		n, readErr := rc.Read(buf)
+		if n > 0 {
+			chunk := &tourpb.ImageChunk{Data: buf[:n]}
+			if err := stream.Send(chunk); err != nil {
+				return status.Errorf(codes.Internal, "send chunk error: %v", err)
+			}
+		}
+		if readErr != nil {
+			if readErr == io.EOF {
+				break
+			}
+
+			return status.Errorf(codes.Internal, "read file error: %v", readErr)
+		}
+	}
+	return nil
+}
+
+func (h *TourHandler) ReorderKeypoints(ctx context.Context, req *tourpb.ReorderKeypointsRequest) (*tourpb.ReorderKeypointsResponse, error) {
+	err := h.Service.ReorderKeypoints(ctx, req.TourId, req.OrderedIds)
+	if err != nil {
+		return nil, err
+	}
+
+	return &tourpb.ReorderKeypointsResponse{Ok: true}, nil
+}
+
+func (h *TourHandler) UpdateKeypoint(ctx context.Context, req *tourpb.UpdateKeypointRequest) (*tourpb.UpdateKeypointResponse, error) {
+	var namePtr, descPtr *string
+	var latPtr, lonPtr *float64
+
+	if req.GetName() != "" {
+		n := req.GetName()
+		namePtr = &n
+	}
+	if req.GetDescription() != "" {
+		d := req.GetDescription()
+		descPtr = &d
+	}
+
+	if req.Lat != 0 || req.Lon != 0 {
+		lat := req.Lat
+		lon := req.Lon
+		latPtr = &lat
+		lonPtr = &lon
+	}
+	kp, err := h.Service.UpdateKeypoint(ctx, req.KeypointId, namePtr, descPtr, latPtr, lonPtr)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "update failed: %v", err)
+	}
+
+	return &tourpb.UpdateKeypointResponse{
+		Keypoint: &tourpb.Keypoint{
+			Id:          kp.ID,
+			TourId:      kp.TourID,
+			Order:       int32(kp.Order),
+			Name:        kp.Name,
+			Description: kp.Description,
+			Lat:         kp.Lat,
+			Lon:         kp.Lon,
+			ImagePath:   kp.ImagePath,
+			CreatedAt:   kp.CreatedAt.Format(time.RFC3339),
+			UpdatedAt:   kp.UpdatedAt.Format(time.RFC3339),
+		},
+	}, nil
+}
+
+func (h *TourHandler) DeleteKeypoint(ctx context.Context, req *tourpb.DeleteKeypointRequest) (*tourpb.DeleteKeypointResponse, error) {
+	if err := h.Service.DeleteKeypoint(ctx, req.KeypointId); err != nil {
+		return nil, status.Errorf(codes.Internal, "delete failed: %v", err)
+	}
+	return &tourpb.DeleteKeypointResponse{Ok: true}, nil
 }

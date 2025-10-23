@@ -3,6 +3,8 @@ package services
 import (
 	"context"
 	"fmt"
+	"io"
+	"os"
 
 	"tour-service/models"
 	"tour-service/repository"
@@ -20,7 +22,7 @@ func NewTourService(repo *repository.TourRepository, s *storage.DiskStore) *Tour
 	return &TourService{Repo: repo, store: s}
 }
 
-func (s *TourService) CreateTour(ctx context.Context, tour *models.Tour) (string, error) {
+func (s *TourService) CreateTour(ctx context.Context, tour *models.Tour) (*models.Tour, error) {
 	tour.Status = "draft"
 	tour.Price = 0
 	return s.Repo.CreateTour(ctx, tour)
@@ -66,12 +68,6 @@ func (s *TourService) AddKeypoint(ctx context.Context, tourID string, order int,
 }
 
 func (s *TourService) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string) (*models.Tour, error) {
-	// here you can add business validation, e.g.:
-	// - check that status is one of allowed values
-	// - if publishing, validate business rules: >=2 keypoints, etc.
-	// For now, we simply forward to repo.
-
-	// example validation (optional)
 	allowed := map[string]bool{"draft": true, "published": true, "archived": true}
 	if status != "" && !allowed[status] {
 		return nil, ErrInvalidStatus
@@ -81,19 +77,46 @@ func (s *TourService) UpdateTour(ctx context.Context, id string, name, descripti
 }
 
 func (s *TourService) GetTourWithKeypoints(ctx context.Context, id string) (*models.Tour, []*models.Keypoint, error) {
-	// ovde repo može da ima jednu metodu koja vraća tour + keypoints,
-	// ili mi ovde pozovemo repo.GetTourById i repo.GetKeypointsByTour
-	// Pretpostavimo da repo ima GetTourById (napravljeno gore) i GetKeypointsByTour (implementiraj ako nema)
 	tour, err := s.Repo.GetTourById(ctx, id)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	// pokušaj da iskoristimo repo metodu za keypoints: GetKeypointsByTour
 	kps, err := s.Repo.GetKeypointsByTour(ctx, id)
 	if err != nil {
 		return tour, nil, err
 	}
 
 	return tour, kps, nil
+}
+
+func (s *TourService) OpenKeypointImage(ctx context.Context, keypointID string) (io.ReadCloser, error) {
+
+	imgPath, err := s.Repo.GetKeypointImagePath(ctx, keypointID)
+	if err != nil {
+		return nil, err
+	}
+	if imgPath == "" {
+		return nil, fmt.Errorf("no image for keypoint")
+	}
+
+	abs := s.store.ResolvePath(imgPath)
+	f, err := os.Open(abs)
+	if err != nil {
+		return nil, err
+	}
+
+	return f, nil
+}
+
+func (s *TourService) ReorderKeypoints(ctx context.Context, tourID string, orderedIDs []string) error {
+	return s.Repo.ReorderKeypoints(ctx, tourID, orderedIDs)
+}
+
+func (s *TourService) UpdateKeypoint(ctx context.Context, keypointID string, name, description *string, lat, lon *float64) (*models.Keypoint, error) {
+	return s.Repo.UpdateKeypoint(ctx, keypointID, name, description, lat, lon)
+}
+
+func (s *TourService) DeleteKeypoint(ctx context.Context, keypointID string) error {
+	return s.Repo.DeleteKeypoint(ctx, keypointID)
 }

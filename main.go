@@ -10,6 +10,7 @@ import (
 	pb "tour-service/proto/tour"
 	"tour-service/repository"
 	services "tour-service/service"
+	"tour-service/storage"
 
 	"os"
 
@@ -20,9 +21,9 @@ import (
 
 func main() {
 	err := godotenv.Load()
-    if err != nil {
-        log.Fatalln("Error while loading .env file")
-    }
+	if err != nil {
+		log.Fatalln("Error while loading .env file")
+	}
 
 	dbUrl := os.Getenv("DATABASE_URL")
 
@@ -33,11 +34,12 @@ func main() {
 	defer pool.Close()
 
 	repo := &repository.TourRepository{DB: pool}
-	service := &services.TourService{Repo: repo}
+	storage := &storage.DiskStore{BaseDir: "./uploads"}
+	service := services.NewTourService(repo, storage)
 	handler := &handlers.TourHandler{Service: service}
 
-	port:= os.Getenv("PORT")
-	lis, err := net.Listen("tcp", ":" + port)
+	port := os.Getenv("PORT")
+	lis, err := net.Listen("tcp", ":"+port)
 	if err != nil {
 		log.Fatalf("Failed to listen: %v", err)
 	}

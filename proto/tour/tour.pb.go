@@ -1054,6 +1054,310 @@ func (x *ImageChunk) GetData() []byte {
 	return nil
 }
 
+type ReorderKeypointsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TourId        string                 `protobuf:"bytes,1,opt,name=tour_id,json=tourId,proto3" json:"tour_id,omitempty"`
+	OrderedIds    []string               `protobuf:"bytes,2,rep,name=ordered_ids,json=orderedIds,proto3" json:"ordered_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReorderKeypointsRequest) Reset() {
+	*x = ReorderKeypointsRequest{}
+	mi := &file_proto_tour_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReorderKeypointsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReorderKeypointsRequest) ProtoMessage() {}
+
+func (x *ReorderKeypointsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReorderKeypointsRequest.ProtoReflect.Descriptor instead.
+func (*ReorderKeypointsRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ReorderKeypointsRequest) GetTourId() string {
+	if x != nil {
+		return x.TourId
+	}
+	return ""
+}
+
+func (x *ReorderKeypointsRequest) GetOrderedIds() []string {
+	if x != nil {
+		return x.OrderedIds
+	}
+	return nil
+}
+
+type ReorderKeypointsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReorderKeypointsResponse) Reset() {
+	*x = ReorderKeypointsResponse{}
+	mi := &file_proto_tour_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReorderKeypointsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReorderKeypointsResponse) ProtoMessage() {}
+
+func (x *ReorderKeypointsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReorderKeypointsResponse.ProtoReflect.Descriptor instead.
+func (*ReorderKeypointsResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ReorderKeypointsResponse) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
+type UpdateKeypointRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	KeypointId    string                 `protobuf:"bytes,1,opt,name=keypoint_id,json=keypointId,proto3" json:"keypoint_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Lat           float64                `protobuf:"fixed64,4,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lon           float64                `protobuf:"fixed64,5,opt,name=lon,proto3" json:"lon,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateKeypointRequest) Reset() {
+	*x = UpdateKeypointRequest{}
+	mi := &file_proto_tour_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateKeypointRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateKeypointRequest) ProtoMessage() {}
+
+func (x *UpdateKeypointRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateKeypointRequest.ProtoReflect.Descriptor instead.
+func (*UpdateKeypointRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *UpdateKeypointRequest) GetKeypointId() string {
+	if x != nil {
+		return x.KeypointId
+	}
+	return ""
+}
+
+func (x *UpdateKeypointRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UpdateKeypointRequest) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *UpdateKeypointRequest) GetLat() float64 {
+	if x != nil {
+		return x.Lat
+	}
+	return 0
+}
+
+func (x *UpdateKeypointRequest) GetLon() float64 {
+	if x != nil {
+		return x.Lon
+	}
+	return 0
+}
+
+type UpdateKeypointResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Keypoint      *Keypoint              `protobuf:"bytes,1,opt,name=keypoint,proto3" json:"keypoint,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateKeypointResponse) Reset() {
+	*x = UpdateKeypointResponse{}
+	mi := &file_proto_tour_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateKeypointResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateKeypointResponse) ProtoMessage() {}
+
+func (x *UpdateKeypointResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateKeypointResponse.ProtoReflect.Descriptor instead.
+func (*UpdateKeypointResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *UpdateKeypointResponse) GetKeypoint() *Keypoint {
+	if x != nil {
+		return x.Keypoint
+	}
+	return nil
+}
+
+type DeleteKeypointRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	KeypointId    string                 `protobuf:"bytes,1,opt,name=keypoint_id,json=keypointId,proto3" json:"keypoint_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteKeypointRequest) Reset() {
+	*x = DeleteKeypointRequest{}
+	mi := &file_proto_tour_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteKeypointRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteKeypointRequest) ProtoMessage() {}
+
+func (x *DeleteKeypointRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteKeypointRequest.ProtoReflect.Descriptor instead.
+func (*DeleteKeypointRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *DeleteKeypointRequest) GetKeypointId() string {
+	if x != nil {
+		return x.KeypointId
+	}
+	return ""
+}
+
+type DeleteKeypointResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteKeypointResponse) Reset() {
+	*x = DeleteKeypointResponse{}
+	mi := &file_proto_tour_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteKeypointResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteKeypointResponse) ProtoMessage() {}
+
+func (x *DeleteKeypointResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteKeypointResponse.ProtoReflect.Descriptor instead.
+func (*DeleteKeypointResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *DeleteKeypointResponse) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
 var File_proto_tour_proto protoreflect.FileDescriptor
 
 const file_proto_tour_proto_rawDesc = "" +
@@ -1161,7 +1465,27 @@ const file_proto_tour_proto_rawDesc = "" +
 	"keypointId\" \n" +
 	"\n" +
 	"ImageChunk\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\fR\x04data2\xe9\x03\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\"S\n" +
+	"\x17ReorderKeypointsRequest\x12\x17\n" +
+	"\atour_id\x18\x01 \x01(\tR\x06tourId\x12\x1f\n" +
+	"\vordered_ids\x18\x02 \x03(\tR\n" +
+	"orderedIds\"*\n" +
+	"\x18ReorderKeypointsResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\"\x92\x01\n" +
+	"\x15UpdateKeypointRequest\x12\x1f\n" +
+	"\vkeypoint_id\x18\x01 \x01(\tR\n" +
+	"keypointId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x10\n" +
+	"\x03lat\x18\x04 \x01(\x01R\x03lat\x12\x10\n" +
+	"\x03lon\x18\x05 \x01(\x01R\x03lon\"D\n" +
+	"\x16UpdateKeypointResponse\x12*\n" +
+	"\bkeypoint\x18\x01 \x01(\v2\x0e.tour.KeypointR\bkeypoint\"8\n" +
+	"\x15DeleteKeypointRequest\x12\x1f\n" +
+	"\vkeypoint_id\x18\x01 \x01(\tR\n" +
+	"keypointId\"(\n" +
+	"\x16DeleteKeypointResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok2\xd6\x05\n" +
 	"\vTourService\x12?\n" +
 	"\n" +
 	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponse\x12Q\n" +
@@ -1171,7 +1495,10 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\n" +
 	"UpdateTour\x12\x17.tour.UpdateTourRequest\x1a\x18.tour.UpdateTourResponse\x12B\n" +
 	"\vAddKeypoint\x12\x18.tour.AddKeypointRequest\x1a\x19.tour.AddKeypointResponse\x12E\n" +
-	"\x10GetKeypointImage\x12\x1d.tour.GetKeypointImageRequest\x1a\x10.tour.ImageChunk0\x01B\fZ\n" +
+	"\x10GetKeypointImage\x12\x1d.tour.GetKeypointImageRequest\x1a\x10.tour.ImageChunk0\x01\x12Q\n" +
+	"\x10ReorderKeypoints\x12\x1d.tour.ReorderKeypointsRequest\x1a\x1e.tour.ReorderKeypointsResponse\x12K\n" +
+	"\x0eUpdateKeypoint\x12\x1b.tour.UpdateKeypointRequest\x1a\x1c.tour.UpdateKeypointResponse\x12K\n" +
+	"\x0eDeleteKeypoint\x12\x1b.tour.DeleteKeypointRequest\x1a\x1c.tour.DeleteKeypointResponseB\fZ\n" +
 	"proto/tourb\x06proto3"
 
 var (
@@ -1186,7 +1513,7 @@ func file_proto_tour_proto_rawDescGZIP() []byte {
 	return file_proto_tour_proto_rawDescData
 }
 
-var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_proto_tour_proto_goTypes = []any{
 	(*Tour)(nil),                     // 0: tour.Tour
 	(*Keypoint)(nil),                 // 1: tour.Keypoint
@@ -1204,42 +1531,55 @@ var file_proto_tour_proto_goTypes = []any{
 	(*AddKeypointResponse)(nil),      // 13: tour.AddKeypointResponse
 	(*GetKeypointImageRequest)(nil),  // 14: tour.GetKeypointImageRequest
 	(*ImageChunk)(nil),               // 15: tour.ImageChunk
-	nil,                              // 16: tour.Tour.TravelTimesEntry
-	nil,                              // 17: tour.CreateTourRequest.TravelTimesEntry
-	nil,                              // 18: tour.UpdateTourRequest.TravelTimesEntry
-	(*timestamppb.Timestamp)(nil),    // 19: google.protobuf.Timestamp
+	(*ReorderKeypointsRequest)(nil),  // 16: tour.ReorderKeypointsRequest
+	(*ReorderKeypointsResponse)(nil), // 17: tour.ReorderKeypointsResponse
+	(*UpdateKeypointRequest)(nil),    // 18: tour.UpdateKeypointRequest
+	(*UpdateKeypointResponse)(nil),   // 19: tour.UpdateKeypointResponse
+	(*DeleteKeypointRequest)(nil),    // 20: tour.DeleteKeypointRequest
+	(*DeleteKeypointResponse)(nil),   // 21: tour.DeleteKeypointResponse
+	nil,                              // 22: tour.Tour.TravelTimesEntry
+	nil,                              // 23: tour.CreateTourRequest.TravelTimesEntry
+	nil,                              // 24: tour.UpdateTourRequest.TravelTimesEntry
+	(*timestamppb.Timestamp)(nil),    // 25: google.protobuf.Timestamp
 }
 var file_proto_tour_proto_depIdxs = []int32{
-	16, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
-	19, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
-	17, // 2: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
+	22, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
+	25, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
+	23, // 2: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
 	0,  // 3: tour.CreateTourResponse.tour:type_name -> tour.Tour
 	0,  // 4: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
 	0,  // 5: tour.GetTourResponse.tour:type_name -> tour.Tour
 	1,  // 6: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
 	0,  // 7: tour.GetAllToursResponse.tours:type_name -> tour.Tour
-	18, // 8: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
+	24, // 8: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
 	0,  // 9: tour.UpdateTourResponse.tour:type_name -> tour.Tour
 	1,  // 10: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
-	2,  // 11: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
-	4,  // 12: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
-	6,  // 13: tour.TourService.GetTour:input_type -> tour.GetTourRequest
-	8,  // 14: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
-	10, // 15: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
-	12, // 16: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
-	14, // 17: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
-	3,  // 18: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	5,  // 19: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
-	7,  // 20: tour.TourService.GetTour:output_type -> tour.GetTourResponse
-	9,  // 21: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
-	11, // 22: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
-	13, // 23: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
-	15, // 24: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
-	18, // [18:25] is the sub-list for method output_type
-	11, // [11:18] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	1,  // 11: tour.UpdateKeypointResponse.keypoint:type_name -> tour.Keypoint
+	2,  // 12: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
+	4,  // 13: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
+	6,  // 14: tour.TourService.GetTour:input_type -> tour.GetTourRequest
+	8,  // 15: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
+	10, // 16: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
+	12, // 17: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
+	14, // 18: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
+	16, // 19: tour.TourService.ReorderKeypoints:input_type -> tour.ReorderKeypointsRequest
+	18, // 20: tour.TourService.UpdateKeypoint:input_type -> tour.UpdateKeypointRequest
+	20, // 21: tour.TourService.DeleteKeypoint:input_type -> tour.DeleteKeypointRequest
+	3,  // 22: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	5,  // 23: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	7,  // 24: tour.TourService.GetTour:output_type -> tour.GetTourResponse
+	9,  // 25: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
+	11, // 26: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
+	13, // 27: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
+	15, // 28: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
+	17, // 29: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
+	19, // 30: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
+	21, // 31: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
+	22, // [22:32] is the sub-list for method output_type
+	12, // [12:22] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_proto_tour_proto_init() }
@@ -1253,7 +1593,7 @@ func file_proto_tour_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tour_proto_rawDesc), len(file_proto_tour_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
