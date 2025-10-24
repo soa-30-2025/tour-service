@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"log"
 	"tour-service/models"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -16,22 +17,27 @@ func NewReviewRepository(db *pgxpool.Pool) *ReviewRepository {
 }
 
 func (r *ReviewRepository) CreateReview(ctx context.Context, review *models.Review) error {
-	query := `
-		INSERT INTO reviews (tour_id, tourist_id, rating, comment, visit_date, images, created_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7) 
-		RETURNING id`
-	
-	err := r.DB.QueryRow(ctx, query, 
-		review.TourID, 
-		review.TouristID,
-		review.Rating,
-		review.Comment,
-		review.VisitDate,
-		review.Images, 
-		review.CreatedAt,
-	).Scan(&review.ID)
-	
-	return err
+    query := `
+        INSERT INTO reviews (tour_id, tourist_id, rating, comment, visit_date, images, created_at)
+        VALUES ($1, $2, $3, $4, $5, $6, $7) 
+        RETURNING id`
+    
+    err := r.DB.QueryRow(ctx, query, 
+        review.TourID, 
+        review.TouristID,
+        review.Rating,
+        review.Comment,
+        review.VisitDate,
+        review.Images, 
+        review.CreatedAt,
+    ).Scan(&review.ID)
+    
+    if err != nil {
+        log.Printf("ERROR in database insert: %v", err)
+    } else {
+        log.Printf("Review inserted successfully with ID: %s", review.ID)
+    }
+    return err
 }
 
 func (r *ReviewRepository) GetReviewsByTour(ctx context.Context, tourID string) ([]*models.Review, error) {

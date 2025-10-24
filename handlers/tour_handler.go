@@ -3,6 +3,7 @@ package handlers
 import (
 	"context"
 	"io"
+	"log"
 
 	"time"
 	"tour-service/models"
@@ -213,13 +214,15 @@ func modelTourToPb(t *models.Tour) *tourpb.Tour {
 	return pbt
 }
 
-func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReviewRequest) (*tourpb.CreateReviewResponse, error) {
-	meta := utils.ExtractMetadata(ctx)
+func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReviewRequest) (*tourpb.CreateReviewResponse, error) {    
+    meta := utils.ExtractMetadata(ctx)
     touristID := meta["x-user-id"]
 
     var images []*models.ReviewImage
-    for _, img := range req.Images {
+    log.Printf("Number of images: %d", len(req.Images))
+    for i, img := range req.Images {
         if img != nil {
+            log.Printf("Image %d: %s (%s, %d bytes)", i, img.Filename, img.ContentType, len(img.Data))
             images = append(images, &models.ReviewImage{
                 Data:        img.Data,        
                 Filename:    img.Filename,    

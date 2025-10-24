@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"log"
 
 	"tour-service/models"
 	"tour-service/repository"
@@ -20,12 +21,14 @@ func NewReviewService(repo *repository.ReviewRepository, store *storage.DiskStor
     }
 }
 
-func (s *ReviewService) CreateReview(ctx context.Context, review *models.Review, images []*models.ReviewImage) (*models.Review, error) {
+func (s *ReviewService) CreateReview(ctx context.Context, review *models.Review, images []*models.ReviewImage) (*models.Review, error) {    
     var savedImageURLs []string
-    for _, img := range images {
+    for i, img := range images {
         if img != nil && len(img.Data) > 0 {
+            log.Printf("Processing image %d: %s", i, img.Filename)
             imagePath, err := s.Store.SaveBytes(ctx, review.TourID, img.Filename, img.Data)
             if err != nil {
+                log.Printf("ERROR saving image %d: %v", i, err)
                 return nil, err
             }
             savedImageURLs = append(savedImageURLs, imagePath)
