@@ -556,3 +556,20 @@ func (r *TourRepository) DeleteKeypoint(ctx context.Context, id string) error {
 	}
 	return nil
 }
+
+func (r *TourRepository) ValidateSingleTour(ctx context.Context, item models.CartItemEvent) (bool, string) {
+	tour, err := r.GetTourById(ctx, item.TourID)
+	if err != nil {
+		return false, fmt.Sprintf("Tour %s not found.", item.TourID)
+	}
+
+	if tour.Status != "published" {
+		return false, fmt.Sprintf("Tour %s is expired or sold out.", item.TourID)
+	}
+
+	if tour.Price != item.Price {
+		return false, fmt.Sprintf("Tour %s price is not valid.", item.TourID)
+	}
+
+	return true, ""
+}

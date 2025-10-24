@@ -2,24 +2,84 @@ package services
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"os"
 
 	"tour-service/models"
 	"tour-service/repository"
+	"tour-service/saga"
 	"tour-service/storage"
 )
 
 type TourService struct {
 	Repo  *repository.TourRepository
 	store *storage.DiskStore
+	pub   *saga.Publisher
+	sub   *saga.Subscriber
 }
 
 var ErrInvalidStatus = fmt.Errorf("invalid tour status")
 
-func NewTourService(repo *repository.TourRepository, s *storage.DiskStore) *TourService {
-	return &TourService{Repo: repo, store: s}
+func NewTourService(repo *repository.TourRepository, s *storage.DiskStore, pub *saga.Publisher, sub *saga.Subscriber) *TourService {
+	t := &TourService{
+		Repo:  repo,
+		store: s,
+		pub:   pub,
+		sub:   sub,
+	}
+	t.setupSubscribers()
+	return t
+}
+
+func (t *TourService) setupSubscribers() {
+	err := t.sub.Subscribe("purchase.command", func(msgData []byte) {
+		t.handleCheckoutCommand(msgData)
+	})
+	if err != nil {
+		log.Fatalf("Failed to subscribe to purchase.command: %v", err)
+	}
+}
+
+func (t *TourService) handleCheckoutCommand(data []byte) {
+	var cmd models.CheckoutCommand
+	if err := json.Unmarshal(data, &cmd); err != nil {
+		log.Printf("[PURCHASE SERVICE] Invalid reply received: %v", err)
+		return
+	}
+
+	ctx := context.Background()
+
+	var failedReason string
+	allToursValid := true
+
+	for _, item := range cmd.Items {
+		isValid, reason := t.Repo.ValidateSingleTour(ctx, item)
+
+		if !isValid {
+			allToursValid = false
+			failedReason = reason
+			break
+		}
+	}
+
+	reply := models.PurchaseReply{
+		SagaID: cmd.SagaID,
+		UserID: cmd.UserID,
+	}
+
+	if allToursValid {
+		reply.Type = models.ToursValidated
+	} else {
+		reply.Type = models.ToursInvalid
+		reply.Reason = failedReason
+	}
+
+	if err := t.pub.Publish("purchase.reply", reply); err != nil {
+		log.Printf("[TOUR SERVICE] Failed to publish reply for Saga %s: %v", cmd.SagaID, err)
+	}
 }
 
 func (s *TourService) CreateTour(ctx context.Context, tour *models.Tour) (*models.Tour, error) {

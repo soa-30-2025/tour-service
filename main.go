@@ -9,6 +9,7 @@ import (
 	"tour-service/handlers"
 	pb "tour-service/proto/tour"
 	"tour-service/repository"
+	"tour-service/saga"
 	services "tour-service/service"
 	"tour-service/storage"
 
@@ -16,6 +17,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
+	"github.com/nats-io/nats.go"
 	"google.golang.org/grpc"
 )
 
@@ -25,6 +27,7 @@ func main() {
 		log.Fatalln("Error while loading .env file")
 	}
 
+	natsURL := os.Getenv("NATS_URL")
 	dbUrl := os.Getenv("DATABASE_URL")
 
 	pool, err := pgxpool.New(context.Background(), dbUrl)
@@ -34,12 +37,11 @@ func main() {
 	defer pool.Close()
 
 	repo := &repository.TourRepository{DB: pool}
-
-
-
 	store := &storage.DiskStore{BaseDir: "./uploads"}
-	service := services.NewTourService(repo, store)
-	
+	nc, _ := nats.Connect(natsURL)
+	pub := saga.NewPublisher(nc)
+	sub := saga.NewSubscriber(nc)
+	service := services.NewTourService(repo, store, pub, sub)
 	diskStore := storage.NewDiskStore("./uploads")
 
 	reviewRepo := &repository.ReviewRepository{DB: pool}
@@ -52,6 +54,7 @@ func main() {
 		Service:       service,
 		ReviewService: reviewService, 
 	}
+
 
 	port := os.Getenv("PORT")
 	lis, err := net.Listen("tcp", ":"+port)
