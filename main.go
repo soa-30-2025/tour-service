@@ -34,9 +34,24 @@ func main() {
 	defer pool.Close()
 
 	repo := &repository.TourRepository{DB: pool}
-	storage := &storage.DiskStore{BaseDir: "./uploads"}
-	service := services.NewTourService(repo, storage)
-	handler := &handlers.TourHandler{Service: service}
+
+
+
+	store := &storage.DiskStore{BaseDir: "./uploads"}
+	service := services.NewTourService(repo, store)
+	
+	diskStore := storage.NewDiskStore("./uploads")
+
+	reviewRepo := &repository.ReviewRepository{DB: pool}
+	    reviewService := &services.ReviewService{
+        Repo:  reviewRepo,
+        Store: diskStore, 
+    }
+
+	handler := &handlers.TourHandler{
+		Service:       service,
+		ReviewService: reviewService, 
+	}
 
 	port := os.Getenv("PORT")
 	lis, err := net.Listen("tcp", ":"+port)

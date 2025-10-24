@@ -34,6 +34,17 @@ message Keypoint {
   string updated_at = 10;
 }
 
+message Review {
+  string id = 1;
+  string tour_id = 2;
+  string tourist_id = 3;
+  int32 rating = 4;
+  string comment = 5;
+  google.protobuf.Timestamp visit_date = 6;
+  repeated string image_urls = 7; 
+  google.protobuf.Timestamp created_at = 8;
+}
+
 message CreateTourRequest {
     string name = 1;
     string description = 2;
@@ -90,6 +101,32 @@ message AddKeypointResponse { Keypoint keypoint = 1; }
 message GetKeypointImageRequest { string keypoint_id = 1; }
 message ImageChunk { bytes data = 1; }
 
+message CreateReviewRequest {
+  string tour_id = 1;
+  int32 rating = 2;
+  string comment = 3;
+  google.protobuf.Timestamp visit_date = 4;
+  repeated Image images = 5;
+}
+
+message Image {
+  bytes data = 1;
+  string filename = 2;
+  string content_type = 3;
+}
+
+message CreateReviewResponse {
+  Review review = 1;
+}
+
+message GetReviewsByTourRequest { 
+  string tourId = 1; 
+} 
+
+message GetReviewsByTourResponse { 
+  repeated Review reviews = 1; 
+}   
+
 message ReorderKeypointsRequest {
   string tour_id = 1;
   repeated string ordered_ids = 2;
@@ -127,6 +164,8 @@ service TourService {
     rpc UpdateTour(UpdateTourRequest) returns (UpdateTourResponse);
     rpc AddKeypoint(AddKeypointRequest) returns (AddKeypointResponse);
     rpc GetKeypointImage(GetKeypointImageRequest) returns (stream ImageChunk);
+    rpc CreateReview(CreateReviewRequest) returns (CreateReviewResponse); 
+    rpc GetReviewsByTour(GetReviewsByTourRequest) returns (GetReviewsByTourResponse);
     rpc ReorderKeypoints(ReorderKeypointsRequest) returns (ReorderKeypointsResponse);
     rpc UpdateKeypoint(UpdateKeypointRequest) returns (UpdateKeypointResponse);
     rpc DeleteKeypoint(DeleteKeypointRequest) returns (DeleteKeypointResponse);
