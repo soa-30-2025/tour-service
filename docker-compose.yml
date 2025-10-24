@@ -25,6 +25,7 @@ services:
       - DB_PASSWORD=password
       - DB_NAME=tourdb
       - DB_PORT=5432
+      - NATS_URL=nats://nats-server:4222
 
 volumes:
   postgres_data:
