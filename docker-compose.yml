@@ -26,9 +26,13 @@ services:
       - DB_NAME=tourdb
       - DB_PORT=5432
       - NATS_URL=nats://nats-server:4222
+    volumes:
+      - shared_uploads:/app/uploads
 
 volumes:
   postgres_data:
+  shared_uploads:  
+    external: true  
 
 networks:
   soa-network:

@@ -3,12 +3,12 @@ package handlers
 import (
 	"context"
 	"io"
+	"log"
 
 	"time"
 	"tour-service/models"
 	tourpb "tour-service/proto/tour"
 	services "tour-service/service"
-
 	"tour-service/utils"
 
 	"google.golang.org/grpc/codes"
@@ -21,6 +21,7 @@ const imageChunkSize = 64 * 1024
 type TourHandler struct {
 	tourpb.UnimplementedTourServiceServer
 	Service *services.TourService
+	ReviewService *services.ReviewService
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
@@ -211,6 +212,79 @@ func modelTourToPb(t *models.Tour) *tourpb.Tour {
 		pbt.ArchivedAt = t.ArchivedAt.Format(time.RFC3339)
 	}
 	return pbt
+}
+
+func (h *TourHandler) CreateReview(ctx context.Context, req *tourpb.CreateReviewRequest) (*tourpb.CreateReviewResponse, error) {    
+    meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
+
+    var images []*models.ReviewImage
+    log.Printf("Number of images: %d", len(req.Images))
+    for i, img := range req.Images {
+        if img != nil {
+            log.Printf("Image %d: %s (%s, %d bytes)", i, img.Filename, img.ContentType, len(img.Data))
+            images = append(images, &models.ReviewImage{
+                Data:        img.Data,        
+                Filename:    img.Filename,    
+                ContentType: img.ContentType, 
+            })
+        }
+    }
+
+    review := &models.Review{
+        TourID:     req.TourId,
+        TouristID:  touristID, 
+        Rating:     int(req.Rating),
+        Comment:    req.Comment,
+        VisitDate:  req.VisitDate.AsTime(),
+        CreatedAt:  time.Now(),
+    }
+
+    createdReview, err := h.ReviewService.CreateReview(ctx, review, images)
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to create review: %v", err)
+    }
+
+    pbReview := &tourpb.Review{
+        Id:         createdReview.ID,
+        TourId:     createdReview.TourID,
+        TouristId:  createdReview.TouristID,
+        Rating:     int32(createdReview.Rating),
+        Comment:    createdReview.Comment,
+        VisitDate:  timestamppb.New(createdReview.VisitDate),
+        CreatedAt:  timestamppb.New(createdReview.CreatedAt),
+        ImageUrls:  createdReview.Images, 
+    }
+
+    return &tourpb.CreateReviewResponse{Review: pbReview}, nil
+}
+
+func (h *TourHandler) GetReviewsByTour(ctx context.Context, req *tourpb.GetReviewsByTourRequest) (*tourpb.GetReviewsByTourResponse, error) {
+    if h.ReviewService == nil {
+        return nil, status.Errorf(codes.Internal, "review service not initialized")
+    }
+
+    reviews, err := h.ReviewService.GetReviewsByTour(ctx, req.TourId)
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to get reviews: %v", err)
+    }
+
+    var pbReviews []*tourpb.Review
+    for _, review := range reviews {
+        pbReview := &tourpb.Review{
+            Id:         review.ID,
+            TourId:     review.TourID,
+            TouristId:  review.TouristID,
+            Rating:     int32(review.Rating),
+            Comment:    review.Comment,
+            VisitDate:  timestamppb.New(review.VisitDate),
+            CreatedAt:  timestamppb.New(review.CreatedAt),
+            ImageUrls:  review.Images, 
+        }
+        pbReviews = append(pbReviews, pbReview)
+    }
+
+    return &tourpb.GetReviewsByTourResponse{Reviews: pbReviews}, nil
 }
 
 func (h *TourHandler) GetKeypointImage(req *tourpb.GetKeypointImageRequest, stream tourpb.TourService_GetKeypointImageServer) error {

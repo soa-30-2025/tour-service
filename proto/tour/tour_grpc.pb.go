@@ -26,6 +26,8 @@ const (
 	TourService_UpdateTour_FullMethodName       = "/tour.TourService/UpdateTour"
 	TourService_AddKeypoint_FullMethodName      = "/tour.TourService/AddKeypoint"
 	TourService_GetKeypointImage_FullMethodName = "/tour.TourService/GetKeypointImage"
+	TourService_CreateReview_FullMethodName     = "/tour.TourService/CreateReview"
+	TourService_GetReviewsByTour_FullMethodName = "/tour.TourService/GetReviewsByTour"
 	TourService_ReorderKeypoints_FullMethodName = "/tour.TourService/ReorderKeypoints"
 	TourService_UpdateKeypoint_FullMethodName   = "/tour.TourService/UpdateKeypoint"
 	TourService_DeleteKeypoint_FullMethodName   = "/tour.TourService/DeleteKeypoint"
@@ -42,6 +44,8 @@ type TourServiceClient interface {
 	UpdateTour(ctx context.Context, in *UpdateTourRequest, opts ...grpc.CallOption) (*UpdateTourResponse, error)
 	AddKeypoint(ctx context.Context, in *AddKeypointRequest, opts ...grpc.CallOption) (*AddKeypointResponse, error)
 	GetKeypointImage(ctx context.Context, in *GetKeypointImageRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[ImageChunk], error)
+	CreateReview(ctx context.Context, in *CreateReviewRequest, opts ...grpc.CallOption) (*CreateReviewResponse, error)
+	GetReviewsByTour(ctx context.Context, in *GetReviewsByTourRequest, opts ...grpc.CallOption) (*GetReviewsByTourResponse, error)
 	ReorderKeypoints(ctx context.Context, in *ReorderKeypointsRequest, opts ...grpc.CallOption) (*ReorderKeypointsResponse, error)
 	UpdateKeypoint(ctx context.Context, in *UpdateKeypointRequest, opts ...grpc.CallOption) (*UpdateKeypointResponse, error)
 	DeleteKeypoint(ctx context.Context, in *DeleteKeypointRequest, opts ...grpc.CallOption) (*DeleteKeypointResponse, error)
@@ -134,6 +138,26 @@ func (c *tourServiceClient) GetKeypointImage(ctx context.Context, in *GetKeypoin
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TourService_GetKeypointImageClient = grpc.ServerStreamingClient[ImageChunk]
 
+func (c *tourServiceClient) CreateReview(ctx context.Context, in *CreateReviewRequest, opts ...grpc.CallOption) (*CreateReviewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateReviewResponse)
+	err := c.cc.Invoke(ctx, TourService_CreateReview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tourServiceClient) GetReviewsByTour(ctx context.Context, in *GetReviewsByTourRequest, opts ...grpc.CallOption) (*GetReviewsByTourResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetReviewsByTourResponse)
+	err := c.cc.Invoke(ctx, TourService_GetReviewsByTour_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *tourServiceClient) ReorderKeypoints(ctx context.Context, in *ReorderKeypointsRequest, opts ...grpc.CallOption) (*ReorderKeypointsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ReorderKeypointsResponse)
@@ -175,6 +199,8 @@ type TourServiceServer interface {
 	UpdateTour(context.Context, *UpdateTourRequest) (*UpdateTourResponse, error)
 	AddKeypoint(context.Context, *AddKeypointRequest) (*AddKeypointResponse, error)
 	GetKeypointImage(*GetKeypointImageRequest, grpc.ServerStreamingServer[ImageChunk]) error
+	CreateReview(context.Context, *CreateReviewRequest) (*CreateReviewResponse, error)
+	GetReviewsByTour(context.Context, *GetReviewsByTourRequest) (*GetReviewsByTourResponse, error)
 	ReorderKeypoints(context.Context, *ReorderKeypointsRequest) (*ReorderKeypointsResponse, error)
 	UpdateKeypoint(context.Context, *UpdateKeypointRequest) (*UpdateKeypointResponse, error)
 	DeleteKeypoint(context.Context, *DeleteKeypointRequest) (*DeleteKeypointResponse, error)
@@ -208,6 +234,12 @@ func (UnimplementedTourServiceServer) AddKeypoint(context.Context, *AddKeypointR
 }
 func (UnimplementedTourServiceServer) GetKeypointImage(*GetKeypointImageRequest, grpc.ServerStreamingServer[ImageChunk]) error {
 	return status.Errorf(codes.Unimplemented, "method GetKeypointImage not implemented")
+}
+func (UnimplementedTourServiceServer) CreateReview(context.Context, *CreateReviewRequest) (*CreateReviewResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateReview not implemented")
+}
+func (UnimplementedTourServiceServer) GetReviewsByTour(context.Context, *GetReviewsByTourRequest) (*GetReviewsByTourResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetReviewsByTour not implemented")
 }
 func (UnimplementedTourServiceServer) ReorderKeypoints(context.Context, *ReorderKeypointsRequest) (*ReorderKeypointsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReorderKeypoints not implemented")
@@ -358,6 +390,42 @@ func _TourService_GetKeypointImage_Handler(srv interface{}, stream grpc.ServerSt
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type TourService_GetKeypointImageServer = grpc.ServerStreamingServer[ImageChunk]
 
+func _TourService_CreateReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateReviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).CreateReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_CreateReview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).CreateReview(ctx, req.(*CreateReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TourService_GetReviewsByTour_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetReviewsByTourRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).GetReviewsByTour(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_GetReviewsByTour_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).GetReviewsByTour(ctx, req.(*GetReviewsByTourRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _TourService_ReorderKeypoints_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ReorderKeypointsRequest)
 	if err := dec(in); err != nil {
@@ -442,6 +510,14 @@ var TourService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddKeypoint",
 			Handler:    _TourService_AddKeypoint_Handler,
+		},
+		{
+			MethodName: "CreateReview",
+			Handler:    _TourService_CreateReview_Handler,
+		},
+		{
+			MethodName: "GetReviewsByTour",
+			Handler:    _TourService_GetReviewsByTour_Handler,
 		},
 		{
 			MethodName: "ReorderKeypoints",

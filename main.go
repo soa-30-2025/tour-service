@@ -37,12 +37,24 @@ func main() {
 	defer pool.Close()
 
 	repo := &repository.TourRepository{DB: pool}
-	storage := &storage.DiskStore{BaseDir: "./uploads"}
+	store := &storage.DiskStore{BaseDir: "./uploads"}
 	nc, _ := nats.Connect(natsURL)
 	pub := saga.NewPublisher(nc)
 	sub := saga.NewSubscriber(nc)
-	service := services.NewTourService(repo, storage, pub, sub)
-	handler := &handlers.TourHandler{Service: service}
+	service := services.NewTourService(repo, store, pub, sub)
+	diskStore := storage.NewDiskStore("./uploads")
+
+	reviewRepo := &repository.ReviewRepository{DB: pool}
+	    reviewService := &services.ReviewService{
+        Repo:  reviewRepo,
+        Store: diskStore, 
+    }
+
+	handler := &handlers.TourHandler{
+		Service:       service,
+		ReviewService: reviewService, 
+	}
+
 
 	port := os.Getenv("PORT")
 	lis, err := net.Listen("tcp", ":"+port)
