@@ -2,29 +2,89 @@ package services
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"os"
+	"time"
 
 	"tour-service/models"
 	"tour-service/repository"
+	"tour-service/saga"
 	"tour-service/storage"
 )
 
 type TourService struct {
 	Repo  *repository.TourRepository
 	store *storage.DiskStore
+	pub   *saga.Publisher
+	sub   *saga.Subscriber
 }
 
 var ErrInvalidStatus = fmt.Errorf("invalid tour status")
 
-func NewTourService(repo *repository.TourRepository, s *storage.DiskStore) *TourService {
-	return &TourService{Repo: repo, store: s}
+func NewTourService(repo *repository.TourRepository, s *storage.DiskStore, pub *saga.Publisher, sub *saga.Subscriber) *TourService {
+	t := &TourService{
+		Repo:  repo,
+		store: s,
+		pub:   pub,
+		sub:   sub,
+	}
+	t.setupSubscribers()
+	return t
+}
+
+func (t *TourService) setupSubscribers() {
+	err := t.sub.Subscribe("purchase.command", func(msgData []byte) {
+		t.handleCheckoutCommand(msgData)
+	})
+	if err != nil {
+		log.Fatalf("Failed to subscribe to purchase.command: %v", err)
+	}
+}
+
+func (t *TourService) handleCheckoutCommand(data []byte) {
+	var cmd models.CheckoutCommand
+	if err := json.Unmarshal(data, &cmd); err != nil {
+		log.Printf("[PURCHASE SERVICE] Invalid reply received: %v", err)
+		return
+	}
+
+	ctx := context.Background()
+
+	var failedReason string
+	allToursValid := true
+
+	for _, item := range cmd.Items {
+		isValid, reason := t.Repo.ValidateSingleTour(ctx, item)
+
+		if !isValid {
+			allToursValid = false
+			failedReason = reason
+			break
+		}
+	}
+
+	reply := models.PurchaseReply{
+		SagaID: cmd.SagaID,
+		UserID: cmd.UserID,
+	}
+
+	if allToursValid {
+		reply.Type = models.ToursValidated
+	} else {
+		reply.Type = models.ToursInvalid
+		reply.Reason = failedReason
+	}
+
+	if err := t.pub.Publish("purchase.reply", reply); err != nil {
+		log.Printf("[TOUR SERVICE] Failed to publish reply for Saga %s: %v", cmd.SagaID, err)
+	}
 }
 
 func (s *TourService) CreateTour(ctx context.Context, tour *models.Tour) (*models.Tour, error) {
 	tour.Status = "draft"
-	tour.Price = 0
 	return s.Repo.CreateTour(ctx, tour)
 }
 
@@ -67,13 +127,13 @@ func (s *TourService) AddKeypoint(ctx context.Context, tourID string, order int,
 	return kp, nil
 }
 
-func (s *TourService) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string) (*models.Tour, error) {
+func (s *TourService) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string, price float64, departure_date time.Time) (*models.Tour, error) {
 	allowed := map[string]bool{"draft": true, "published": true, "archived": true}
 	if status != "" && !allowed[status] {
 		return nil, ErrInvalidStatus
 	}
 
-	return s.Repo.UpdateTour(ctx, id, name, description, difficulty, tags, travelTimes, lengthKm, status)
+	return s.Repo.UpdateTour(ctx, id, name, description, difficulty, tags, travelTimes, lengthKm, status, price, departure_date)
 }
 
 func (s *TourService) GetTourWithKeypoints(ctx context.Context, id string) (*models.Tour, []*models.Keypoint, error) {
