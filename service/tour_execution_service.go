@@ -2,7 +2,7 @@ package services
 
 import (
 	"context"
-
+	"time"
 	"tour-service/models"
 	"tour-service/proto/stakeholder"
 	"tour-service/proto/tour"
@@ -66,25 +66,6 @@ func (s *TourExecutionService) StartTour(ctx context.Context, touristID, tourID 
 	return s.toProtoExecution(execution), nil
 }
 
-/*
-// UpdateTourExecution - ažurira tour execution (status i lokaciju)
-func (s *TourExecutionService) UpdateTourExecution(ctx context.Context, executionID, status string, lat, lng float64) (*tour.TourExecution, error) {
-	// Proveri da li execution postoji
-	existingExecution, err := s.executionRepo.GetByID(ctx, executionID)
-	if err != nil {
-		return nil, status.Errorf(codes.NotFound, "tour execution not found")
-	}
-
-	// Ažuriraj execution
-	execution, err := s.executionRepo.Update(ctx, executionID, status, lat, lng)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to update tour execution: %v", err)
-	}
-
-	return s.toProtoExecution(execution), nil
-}
-	*/
-
 // toProtoExecution - konvertuje model u proto message
 func (s *TourExecutionService) toProtoExecution(execution *models.TourExecution) *tour.TourExecution {
 	protoExecution := &tour.TourExecution{
@@ -104,4 +85,35 @@ func (s *TourExecutionService) toProtoExecution(execution *models.TourExecution)
 	}
 	
 	return protoExecution
+}
+
+func (s *TourExecutionService) UpdateTourExecution(ctx context.Context, touristID, executionID, newStatus string, lat, lng float64) (*tour.TourExecution, error) {
+    execution, err := s.executionRepo.GetByID(ctx, executionID)
+    if err != nil {
+        return nil, status.Errorf(codes.NotFound, "tour execution not found")
+    }
+    
+    if execution.TouristID != touristID {
+        return nil, status.Errorf(codes.PermissionDenied, "tour execution does not belong to this tourist")
+    }
+    
+    var endTime *time.Time
+    if newStatus == "completed" || newStatus == "abandoned" {
+        if execution.Status != "completed" && execution.Status != "abandoned" {
+            now := time.Now()
+            endTime = &now
+        }
+    }
+    
+    updateLatLng := false
+    if lat != 0 && lng != 0 && (lat != execution.Lat || lng != execution.Lng) {
+        updateLatLng = true
+    }
+    
+    updatedExecution, err := s.executionRepo.Update(ctx, executionID, newStatus, lat, lng, endTime, updateLatLng)
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to update tour execution: %v", err)
+    }
+    
+    return s.toProtoExecution(updatedExecution), nil
 }

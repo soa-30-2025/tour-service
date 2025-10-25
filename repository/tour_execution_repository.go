@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"tour-service/models"
@@ -45,42 +46,54 @@ func (r *TourExecutionRepo) Create(ctx context.Context, tourID, touristID string
 	return &execution, nil
 }
 
-// Update - ažurira status i lokaciju tour execution
-func (r *TourExecutionRepo) Update(ctx context.Context, executionID, status string, lat, lng float64) (*models.TourExecution, error) {
-	var execution models.TourExecution
-	
-	query := `
-		UPDATE tour_executions 
-		SET status = $1, 
-		    lat = $2, 
-		    lng = $3, 
-		    last_activity = NOW(),
-		    end_time = CASE WHEN $1 != 'active' THEN NOW() ELSE end_time END
-		WHERE id = $4
-		RETURNING id, tour_id, tourist_id, status, lat, lng, start_time, end_time, last_activity
-	`
-	
-	row := r.DB.QueryRow(ctx, query, status, lat, lng, executionID)
-	err := row.Scan(
-		&execution.ID,
-		&execution.TourID,
-		&execution.TouristID,
-		&execution.Status,
-		&execution.Lat,
-		&execution.Lng,
-		&execution.StartTime,
-		&execution.EndTime,
-		&execution.LastActivity,
-	)
-	
-	if err != nil {
-		return nil, err
-	}
-	
-	return &execution, nil
+func (r *TourExecutionRepo) Update(ctx context.Context, executionID, newStatus string, lat, lng float64, endTime *time.Time, updateLatLng bool) (*models.TourExecution, error) {
+    var execution models.TourExecution
+    var updatedEndTime *time.Time
+    
+    query := `
+        UPDATE tour_executions 
+        SET 
+            status = COALESCE(NULLIF($2, ''), status),
+            end_time = COALESCE($3, end_time),
+            updated_at = now()
+    `
+    
+    args := []interface{}{executionID, newStatus, endTime}
+    argCount := 3
+    
+    if updateLatLng {
+        argCount++
+        query += fmt.Sprintf(`, lat = $%d, lng = $%d, last_activity = now()`, argCount, argCount+1)
+        args = append(args, lat, lng)
+        argCount += 2
+    }
+    
+    query += `
+        WHERE id = $1
+        RETURNING id, tour_id, tourist_id, status, lat, lng, start_time, end_time, last_activity
+    `
+    
+    row := r.DB.QueryRow(ctx, query, args...)
+    err := row.Scan(
+        &execution.ID,
+        &execution.TourID,
+        &execution.TouristID,
+        &execution.Status,
+        &execution.Lat,
+        &execution.Lng,
+        &execution.StartTime,
+        &updatedEndTime,
+        &execution.LastActivity,
+    )
+    
+    if err != nil {
+        return nil, err
+    }
+    
+    execution.EndTime = updatedEndTime
+    return &execution, nil
 }
 
-// GetByID - dobija tour execution po ID-u (za validaciju)
 func (r *TourExecutionRepo) GetByID(ctx context.Context, id string) (*models.TourExecution, error) {
 	var execution models.TourExecution
 	
@@ -110,7 +123,6 @@ func (r *TourExecutionRepo) GetByID(ctx context.Context, id string) (*models.Tou
 	return &execution, nil
 }
 
-// GetActiveByTouristID - proverava da li turista već ima aktivnu turu
 func (r *TourExecutionRepo) GetActiveByTouristID(ctx context.Context, touristID string) (*models.TourExecution, error) {
 	var execution models.TourExecution
 	
@@ -136,7 +148,7 @@ func (r *TourExecutionRepo) GetActiveByTouristID(ctx context.Context, touristID 
 	)
 	
 	if err != nil {
-		return nil, err // No active execution found
+		return nil, err 
 	}
 	
 	return &execution, nil

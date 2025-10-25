@@ -386,3 +386,17 @@ func (h *TourHandler) StartTour(ctx context.Context, req *tourpb.StartTourReques
 		Execution: execution,
 	}, nil
 }
+
+func (h *TourHandler) UpdateTourExecution(ctx context.Context, req *tourpb.UpdateTourExecutionRequest) (*tourpb.UpdateTourExecutionResponse, error) {
+    // Extract tourist ID from metadata (za sada hardcode)
+    touristID := "60cd7ce9-2d1b-44af-a186-5c27b5a3f15f"
+    
+    execution, err := h.ExecutionService.UpdateTourExecution(ctx, touristID, req.GetExecutionId(), req.GetStatus(), req.GetLat(), req.GetLng())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to update tour execution: %v", err)
+    }
+
+    return &tourpb.UpdateTourExecutionResponse{
+        Execution: execution,
+    }, nil
+}
