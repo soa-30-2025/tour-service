@@ -153,3 +153,41 @@ func (r *TourExecutionRepo) GetActiveByTouristID(ctx context.Context, touristID 
 	
 	return &execution, nil
 }
+
+func (r *TourExecutionRepo) GetCompletedKeypoints(ctx context.Context, executionID string) ([]*models.CompletedKeyPoint, error) {
+    query := `
+        SELECT keypoint_id, completed_time 
+        FROM completed_keypoints 
+        WHERE tour_execution_id = $1
+        ORDER BY completed_time
+    `
+    
+    rows, err := r.DB.Query(ctx, query, executionID)
+    if err != nil {
+        return nil, err
+    }
+    defer rows.Close()
+    
+    var completedKeypoints []*models.CompletedKeyPoint
+    for rows.Next() {
+        var ckp models.CompletedKeyPoint
+        err := rows.Scan(&ckp.KeyPointID, &ckp.CompletedTime)
+        if err != nil {
+            return nil, err
+        }
+        completedKeypoints = append(completedKeypoints, &ckp)
+    }
+    
+    return completedKeypoints, nil
+}
+
+func (r *TourExecutionRepo) CompleteKeypoint(ctx context.Context, executionID, keypointID string) error {
+    query := `
+        INSERT INTO completed_keypoints (tour_execution_id, keypoint_id, completed_time)
+        VALUES ($1, $2, now())
+        ON CONFLICT (tour_execution_id, keypoint_id) DO NOTHING
+    `
+    
+    _, err := r.DB.Exec(ctx, query, executionID, keypointID)
+    return err
+}

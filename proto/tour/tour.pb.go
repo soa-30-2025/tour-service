@@ -2094,6 +2094,94 @@ func (x *DeleteKeypointResponse) GetOk() bool {
 	return false
 }
 
+type CheckKeypointProximityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExecutionId   string                 `protobuf:"bytes,1,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckKeypointProximityRequest) Reset() {
+	*x = CheckKeypointProximityRequest{}
+	mi := &file_proto_tour_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckKeypointProximityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckKeypointProximityRequest) ProtoMessage() {}
+
+func (x *CheckKeypointProximityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckKeypointProximityRequest.ProtoReflect.Descriptor instead.
+func (*CheckKeypointProximityRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *CheckKeypointProximityRequest) GetExecutionId() string {
+	if x != nil {
+		return x.ExecutionId
+	}
+	return ""
+}
+
+type CheckKeypointProximityResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	IsNearKeypoint bool                   `protobuf:"varint,1,opt,name=is_near_keypoint,json=isNearKeypoint,proto3" json:"is_near_keypoint,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CheckKeypointProximityResponse) Reset() {
+	*x = CheckKeypointProximityResponse{}
+	mi := &file_proto_tour_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckKeypointProximityResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckKeypointProximityResponse) ProtoMessage() {}
+
+func (x *CheckKeypointProximityResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckKeypointProximityResponse.ProtoReflect.Descriptor instead.
+func (*CheckKeypointProximityResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *CheckKeypointProximityResponse) GetIsNearKeypoint() bool {
+	if x != nil {
+		return x.IsNearKeypoint
+	}
+	return false
+}
+
 var File_proto_tour_proto protoreflect.FileDescriptor
 
 const file_proto_tour_proto_rawDesc = "" +
@@ -2280,7 +2368,11 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\vkeypoint_id\x18\x01 \x01(\tR\n" +
 	"keypointId\"(\n" +
 	"\x16DeleteKeypointResponse\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok2\x8a\b\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\"B\n" +
+	"\x1dCheckKeypointProximityRequest\x12!\n" +
+	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\"J\n" +
+	"\x1eCheckKeypointProximityResponse\x12(\n" +
+	"\x10is_near_keypoint\x18\x01 \x01(\bR\x0eisNearKeypoint2\xef\b\n" +
 	"\vTourService\x12?\n" +
 	"\n" +
 	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponse\x12Q\n" +
@@ -2297,7 +2389,8 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x0eUpdateKeypoint\x12\x1b.tour.UpdateKeypointRequest\x1a\x1c.tour.UpdateKeypointResponse\x12K\n" +
 	"\x0eDeleteKeypoint\x12\x1b.tour.DeleteKeypointRequest\x1a\x1c.tour.DeleteKeypointResponse\x12<\n" +
 	"\tStartTour\x12\x16.tour.StartTourRequest\x1a\x17.tour.StartTourResponse\x12Z\n" +
-	"\x13UpdateTourExecution\x12 .tour.UpdateTourExecutionRequest\x1a!.tour.UpdateTourExecutionResponseB\fZ\n" +
+	"\x13UpdateTourExecution\x12 .tour.UpdateTourExecutionRequest\x1a!.tour.UpdateTourExecutionResponse\x12c\n" +
+	"\x16CheckKeypointProximity\x12#.tour.CheckKeypointProximityRequest\x1a$.tour.CheckKeypointProximityResponseB\fZ\n" +
 	"proto/tourb\x06proto3"
 
 var (
@@ -2312,69 +2405,71 @@ func file_proto_tour_proto_rawDescGZIP() []byte {
 	return file_proto_tour_proto_rawDescData
 }
 
-var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_proto_tour_proto_goTypes = []any{
-	(*Tour)(nil),                        // 0: tour.Tour
-	(*Keypoint)(nil),                    // 1: tour.Keypoint
-	(*Review)(nil),                      // 2: tour.Review
-	(*TourExecution)(nil),               // 3: tour.TourExecution
-	(*CompletedKeyPoint)(nil),           // 4: tour.CompletedKeyPoint
-	(*StartTourRequest)(nil),            // 5: tour.StartTourRequest
-	(*StartTourResponse)(nil),           // 6: tour.StartTourResponse
-	(*UpdateTourExecutionRequest)(nil),  // 7: tour.UpdateTourExecutionRequest
-	(*UpdateTourExecutionResponse)(nil), // 8: tour.UpdateTourExecutionResponse
-	(*CreateTourRequest)(nil),           // 9: tour.CreateTourRequest
-	(*CreateTourResponse)(nil),          // 10: tour.CreateTourResponse
-	(*GetToursByAuthorRequest)(nil),     // 11: tour.GetToursByAuthorRequest
-	(*GetToursByAuthorResponse)(nil),    // 12: tour.GetToursByAuthorResponse
-	(*GetTourRequest)(nil),              // 13: tour.GetTourRequest
-	(*GetTourResponse)(nil),             // 14: tour.GetTourResponse
-	(*GetAllToursRequest)(nil),          // 15: tour.GetAllToursRequest
-	(*GetAllToursResponse)(nil),         // 16: tour.GetAllToursResponse
-	(*UpdateTourRequest)(nil),           // 17: tour.UpdateTourRequest
-	(*UpdateTourResponse)(nil),          // 18: tour.UpdateTourResponse
-	(*AddKeypointRequest)(nil),          // 19: tour.AddKeypointRequest
-	(*AddKeypointResponse)(nil),         // 20: tour.AddKeypointResponse
-	(*GetKeypointImageRequest)(nil),     // 21: tour.GetKeypointImageRequest
-	(*ImageChunk)(nil),                  // 22: tour.ImageChunk
-	(*CreateReviewRequest)(nil),         // 23: tour.CreateReviewRequest
-	(*Image)(nil),                       // 24: tour.Image
-	(*CreateReviewResponse)(nil),        // 25: tour.CreateReviewResponse
-	(*GetReviewsByTourRequest)(nil),     // 26: tour.GetReviewsByTourRequest
-	(*GetReviewsByTourResponse)(nil),    // 27: tour.GetReviewsByTourResponse
-	(*ReorderKeypointsRequest)(nil),     // 28: tour.ReorderKeypointsRequest
-	(*ReorderKeypointsResponse)(nil),    // 29: tour.ReorderKeypointsResponse
-	(*UpdateKeypointRequest)(nil),       // 30: tour.UpdateKeypointRequest
-	(*UpdateKeypointResponse)(nil),      // 31: tour.UpdateKeypointResponse
-	(*DeleteKeypointRequest)(nil),       // 32: tour.DeleteKeypointRequest
-	(*DeleteKeypointResponse)(nil),      // 33: tour.DeleteKeypointResponse
-	nil,                                 // 34: tour.Tour.TravelTimesEntry
-	nil,                                 // 35: tour.CreateTourRequest.TravelTimesEntry
-	nil,                                 // 36: tour.UpdateTourRequest.TravelTimesEntry
-	(*timestamppb.Timestamp)(nil),       // 37: google.protobuf.Timestamp
+	(*Tour)(nil),                           // 0: tour.Tour
+	(*Keypoint)(nil),                       // 1: tour.Keypoint
+	(*Review)(nil),                         // 2: tour.Review
+	(*TourExecution)(nil),                  // 3: tour.TourExecution
+	(*CompletedKeyPoint)(nil),              // 4: tour.CompletedKeyPoint
+	(*StartTourRequest)(nil),               // 5: tour.StartTourRequest
+	(*StartTourResponse)(nil),              // 6: tour.StartTourResponse
+	(*UpdateTourExecutionRequest)(nil),     // 7: tour.UpdateTourExecutionRequest
+	(*UpdateTourExecutionResponse)(nil),    // 8: tour.UpdateTourExecutionResponse
+	(*CreateTourRequest)(nil),              // 9: tour.CreateTourRequest
+	(*CreateTourResponse)(nil),             // 10: tour.CreateTourResponse
+	(*GetToursByAuthorRequest)(nil),        // 11: tour.GetToursByAuthorRequest
+	(*GetToursByAuthorResponse)(nil),       // 12: tour.GetToursByAuthorResponse
+	(*GetTourRequest)(nil),                 // 13: tour.GetTourRequest
+	(*GetTourResponse)(nil),                // 14: tour.GetTourResponse
+	(*GetAllToursRequest)(nil),             // 15: tour.GetAllToursRequest
+	(*GetAllToursResponse)(nil),            // 16: tour.GetAllToursResponse
+	(*UpdateTourRequest)(nil),              // 17: tour.UpdateTourRequest
+	(*UpdateTourResponse)(nil),             // 18: tour.UpdateTourResponse
+	(*AddKeypointRequest)(nil),             // 19: tour.AddKeypointRequest
+	(*AddKeypointResponse)(nil),            // 20: tour.AddKeypointResponse
+	(*GetKeypointImageRequest)(nil),        // 21: tour.GetKeypointImageRequest
+	(*ImageChunk)(nil),                     // 22: tour.ImageChunk
+	(*CreateReviewRequest)(nil),            // 23: tour.CreateReviewRequest
+	(*Image)(nil),                          // 24: tour.Image
+	(*CreateReviewResponse)(nil),           // 25: tour.CreateReviewResponse
+	(*GetReviewsByTourRequest)(nil),        // 26: tour.GetReviewsByTourRequest
+	(*GetReviewsByTourResponse)(nil),       // 27: tour.GetReviewsByTourResponse
+	(*ReorderKeypointsRequest)(nil),        // 28: tour.ReorderKeypointsRequest
+	(*ReorderKeypointsResponse)(nil),       // 29: tour.ReorderKeypointsResponse
+	(*UpdateKeypointRequest)(nil),          // 30: tour.UpdateKeypointRequest
+	(*UpdateKeypointResponse)(nil),         // 31: tour.UpdateKeypointResponse
+	(*DeleteKeypointRequest)(nil),          // 32: tour.DeleteKeypointRequest
+	(*DeleteKeypointResponse)(nil),         // 33: tour.DeleteKeypointResponse
+	(*CheckKeypointProximityRequest)(nil),  // 34: tour.CheckKeypointProximityRequest
+	(*CheckKeypointProximityResponse)(nil), // 35: tour.CheckKeypointProximityResponse
+	nil,                                    // 36: tour.Tour.TravelTimesEntry
+	nil,                                    // 37: tour.CreateTourRequest.TravelTimesEntry
+	nil,                                    // 38: tour.UpdateTourRequest.TravelTimesEntry
+	(*timestamppb.Timestamp)(nil),          // 39: google.protobuf.Timestamp
 }
 var file_proto_tour_proto_depIdxs = []int32{
-	34, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
-	37, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
-	37, // 2: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
-	37, // 3: tour.Review.created_at:type_name -> google.protobuf.Timestamp
+	36, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
+	39, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
+	39, // 2: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
+	39, // 3: tour.Review.created_at:type_name -> google.protobuf.Timestamp
 	4,  // 4: tour.TourExecution.completed_key_points:type_name -> tour.CompletedKeyPoint
-	37, // 5: tour.TourExecution.start_time:type_name -> google.protobuf.Timestamp
-	37, // 6: tour.TourExecution.end_time:type_name -> google.protobuf.Timestamp
-	37, // 7: tour.TourExecution.last_activity:type_name -> google.protobuf.Timestamp
-	37, // 8: tour.CompletedKeyPoint.completed_time:type_name -> google.protobuf.Timestamp
+	39, // 5: tour.TourExecution.start_time:type_name -> google.protobuf.Timestamp
+	39, // 6: tour.TourExecution.end_time:type_name -> google.protobuf.Timestamp
+	39, // 7: tour.TourExecution.last_activity:type_name -> google.protobuf.Timestamp
+	39, // 8: tour.CompletedKeyPoint.completed_time:type_name -> google.protobuf.Timestamp
 	3,  // 9: tour.StartTourResponse.execution:type_name -> tour.TourExecution
 	3,  // 10: tour.UpdateTourExecutionResponse.execution:type_name -> tour.TourExecution
-	35, // 11: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
+	37, // 11: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
 	0,  // 12: tour.CreateTourResponse.tour:type_name -> tour.Tour
 	0,  // 13: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
 	0,  // 14: tour.GetTourResponse.tour:type_name -> tour.Tour
 	1,  // 15: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
 	0,  // 16: tour.GetAllToursResponse.tours:type_name -> tour.Tour
-	36, // 17: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
+	38, // 17: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
 	0,  // 18: tour.UpdateTourResponse.tour:type_name -> tour.Tour
 	1,  // 19: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
-	37, // 20: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
+	39, // 20: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
 	24, // 21: tour.CreateReviewRequest.images:type_name -> tour.Image
 	2,  // 22: tour.CreateReviewResponse.review:type_name -> tour.Review
 	2,  // 23: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
@@ -2393,22 +2488,24 @@ var file_proto_tour_proto_depIdxs = []int32{
 	32, // 36: tour.TourService.DeleteKeypoint:input_type -> tour.DeleteKeypointRequest
 	5,  // 37: tour.TourService.StartTour:input_type -> tour.StartTourRequest
 	7,  // 38: tour.TourService.UpdateTourExecution:input_type -> tour.UpdateTourExecutionRequest
-	10, // 39: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	12, // 40: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
-	14, // 41: tour.TourService.GetTour:output_type -> tour.GetTourResponse
-	16, // 42: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
-	18, // 43: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
-	20, // 44: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
-	22, // 45: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
-	25, // 46: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
-	27, // 47: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
-	29, // 48: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
-	31, // 49: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
-	33, // 50: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
-	6,  // 51: tour.TourService.StartTour:output_type -> tour.StartTourResponse
-	8,  // 52: tour.TourService.UpdateTourExecution:output_type -> tour.UpdateTourExecutionResponse
-	39, // [39:53] is the sub-list for method output_type
-	25, // [25:39] is the sub-list for method input_type
+	34, // 39: tour.TourService.CheckKeypointProximity:input_type -> tour.CheckKeypointProximityRequest
+	10, // 40: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	12, // 41: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	14, // 42: tour.TourService.GetTour:output_type -> tour.GetTourResponse
+	16, // 43: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
+	18, // 44: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
+	20, // 45: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
+	22, // 46: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
+	25, // 47: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
+	27, // 48: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
+	29, // 49: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
+	31, // 50: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
+	33, // 51: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
+	6,  // 52: tour.TourService.StartTour:output_type -> tour.StartTourResponse
+	8,  // 53: tour.TourService.UpdateTourExecution:output_type -> tour.UpdateTourExecutionResponse
+	35, // 54: tour.TourService.CheckKeypointProximity:output_type -> tour.CheckKeypointProximityResponse
+	40, // [40:55] is the sub-list for method output_type
+	25, // [25:40] is the sub-list for method input_type
 	25, // [25:25] is the sub-list for extension type_name
 	25, // [25:25] is the sub-list for extension extendee
 	0,  // [0:25] is the sub-list for field type_name
@@ -2425,7 +2522,7 @@ func file_proto_tour_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tour_proto_rawDesc), len(file_proto_tour_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

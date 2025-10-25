@@ -400,3 +400,17 @@ func (h *TourHandler) UpdateTourExecution(ctx context.Context, req *tourpb.Updat
         Execution: execution,
     }, nil
 }
+
+func (h *TourHandler) CheckKeypointProximity(ctx context.Context, req *tourpb.CheckKeypointProximityRequest) (*tourpb.CheckKeypointProximityResponse, error) {
+    // Extract tourist ID from metadata (za sada hardcode)
+    touristID := "60cd7ce9-2d1b-44af-a186-5c27b5a3f15f"
+    
+    result, err := h.ExecutionService.CheckKeypointProximity(ctx, touristID, req.GetExecutionId())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to check keypoint proximity: %v", err)
+    }
+
+    return &tourpb.CheckKeypointProximityResponse{
+        IsNearKeypoint: result,
+    }, nil
+}

@@ -193,6 +193,14 @@ message DeleteKeypointResponse {
   bool ok = 1;
 }
 
+message CheckKeypointProximityRequest {
+  string execution_id = 1;
+}
+
+message CheckKeypointProximityResponse {
+  bool is_near_keypoint = 1;
+}
+
 service TourService {
     rpc CreateTour(CreateTourRequest) returns (CreateTourResponse);
     rpc GetToursByAuthor (GetToursByAuthorRequest) returns (GetToursByAuthorResponse);
@@ -208,4 +216,5 @@ service TourService {
     rpc DeleteKeypoint(DeleteKeypointRequest) returns (DeleteKeypointResponse);
     rpc StartTour(StartTourRequest) returns (StartTourResponse);
     rpc UpdateTourExecution(UpdateTourExecutionRequest) returns (UpdateTourExecutionResponse);
+    rpc CheckKeypointProximity(CheckKeypointProximityRequest) returns (CheckKeypointProximityResponse);
 }

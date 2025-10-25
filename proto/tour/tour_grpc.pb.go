@@ -19,20 +19,21 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TourService_CreateTour_FullMethodName          = "/tour.TourService/CreateTour"
-	TourService_GetToursByAuthor_FullMethodName    = "/tour.TourService/GetToursByAuthor"
-	TourService_GetTour_FullMethodName             = "/tour.TourService/GetTour"
-	TourService_GetAllTours_FullMethodName         = "/tour.TourService/GetAllTours"
-	TourService_UpdateTour_FullMethodName          = "/tour.TourService/UpdateTour"
-	TourService_AddKeypoint_FullMethodName         = "/tour.TourService/AddKeypoint"
-	TourService_GetKeypointImage_FullMethodName    = "/tour.TourService/GetKeypointImage"
-	TourService_CreateReview_FullMethodName        = "/tour.TourService/CreateReview"
-	TourService_GetReviewsByTour_FullMethodName    = "/tour.TourService/GetReviewsByTour"
-	TourService_ReorderKeypoints_FullMethodName    = "/tour.TourService/ReorderKeypoints"
-	TourService_UpdateKeypoint_FullMethodName      = "/tour.TourService/UpdateKeypoint"
-	TourService_DeleteKeypoint_FullMethodName      = "/tour.TourService/DeleteKeypoint"
-	TourService_StartTour_FullMethodName           = "/tour.TourService/StartTour"
-	TourService_UpdateTourExecution_FullMethodName = "/tour.TourService/UpdateTourExecution"
+	TourService_CreateTour_FullMethodName             = "/tour.TourService/CreateTour"
+	TourService_GetToursByAuthor_FullMethodName       = "/tour.TourService/GetToursByAuthor"
+	TourService_GetTour_FullMethodName                = "/tour.TourService/GetTour"
+	TourService_GetAllTours_FullMethodName            = "/tour.TourService/GetAllTours"
+	TourService_UpdateTour_FullMethodName             = "/tour.TourService/UpdateTour"
+	TourService_AddKeypoint_FullMethodName            = "/tour.TourService/AddKeypoint"
+	TourService_GetKeypointImage_FullMethodName       = "/tour.TourService/GetKeypointImage"
+	TourService_CreateReview_FullMethodName           = "/tour.TourService/CreateReview"
+	TourService_GetReviewsByTour_FullMethodName       = "/tour.TourService/GetReviewsByTour"
+	TourService_ReorderKeypoints_FullMethodName       = "/tour.TourService/ReorderKeypoints"
+	TourService_UpdateKeypoint_FullMethodName         = "/tour.TourService/UpdateKeypoint"
+	TourService_DeleteKeypoint_FullMethodName         = "/tour.TourService/DeleteKeypoint"
+	TourService_StartTour_FullMethodName              = "/tour.TourService/StartTour"
+	TourService_UpdateTourExecution_FullMethodName    = "/tour.TourService/UpdateTourExecution"
+	TourService_CheckKeypointProximity_FullMethodName = "/tour.TourService/CheckKeypointProximity"
 )
 
 // TourServiceClient is the client API for TourService service.
@@ -53,6 +54,7 @@ type TourServiceClient interface {
 	DeleteKeypoint(ctx context.Context, in *DeleteKeypointRequest, opts ...grpc.CallOption) (*DeleteKeypointResponse, error)
 	StartTour(ctx context.Context, in *StartTourRequest, opts ...grpc.CallOption) (*StartTourResponse, error)
 	UpdateTourExecution(ctx context.Context, in *UpdateTourExecutionRequest, opts ...grpc.CallOption) (*UpdateTourExecutionResponse, error)
+	CheckKeypointProximity(ctx context.Context, in *CheckKeypointProximityRequest, opts ...grpc.CallOption) (*CheckKeypointProximityResponse, error)
 }
 
 type tourServiceClient struct {
@@ -212,6 +214,16 @@ func (c *tourServiceClient) UpdateTourExecution(ctx context.Context, in *UpdateT
 	return out, nil
 }
 
+func (c *tourServiceClient) CheckKeypointProximity(ctx context.Context, in *CheckKeypointProximityRequest, opts ...grpc.CallOption) (*CheckKeypointProximityResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckKeypointProximityResponse)
+	err := c.cc.Invoke(ctx, TourService_CheckKeypointProximity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TourServiceServer is the server API for TourService service.
 // All implementations must embed UnimplementedTourServiceServer
 // for forward compatibility.
@@ -230,6 +242,7 @@ type TourServiceServer interface {
 	DeleteKeypoint(context.Context, *DeleteKeypointRequest) (*DeleteKeypointResponse, error)
 	StartTour(context.Context, *StartTourRequest) (*StartTourResponse, error)
 	UpdateTourExecution(context.Context, *UpdateTourExecutionRequest) (*UpdateTourExecutionResponse, error)
+	CheckKeypointProximity(context.Context, *CheckKeypointProximityRequest) (*CheckKeypointProximityResponse, error)
 	mustEmbedUnimplementedTourServiceServer()
 }
 
@@ -281,6 +294,9 @@ func (UnimplementedTourServiceServer) StartTour(context.Context, *StartTourReque
 }
 func (UnimplementedTourServiceServer) UpdateTourExecution(context.Context, *UpdateTourExecutionRequest) (*UpdateTourExecutionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateTourExecution not implemented")
+}
+func (UnimplementedTourServiceServer) CheckKeypointProximity(context.Context, *CheckKeypointProximityRequest) (*CheckKeypointProximityResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CheckKeypointProximity not implemented")
 }
 func (UnimplementedTourServiceServer) mustEmbedUnimplementedTourServiceServer() {}
 func (UnimplementedTourServiceServer) testEmbeddedByValue()                     {}
@@ -548,6 +564,24 @@ func _TourService_UpdateTourExecution_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TourService_CheckKeypointProximity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckKeypointProximityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).CheckKeypointProximity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_CheckKeypointProximity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).CheckKeypointProximity(ctx, req.(*CheckKeypointProximityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TourService_ServiceDesc is the grpc.ServiceDesc for TourService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -606,6 +640,10 @@ var TourService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateTourExecution",
 			Handler:    _TourService_UpdateTourExecution_Handler,
+		},
+		{
+			MethodName: "CheckKeypointProximity",
+			Handler:    _TourService_CheckKeypointProximity_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{
