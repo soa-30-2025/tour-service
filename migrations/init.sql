@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS tours (
   length_km DOUBLE PRECISION DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'draft',
   travel_times JSONB DEFAULT '{}'::jsonb,
+  departure_date TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now(),
   published_at TIMESTAMPTZ,
