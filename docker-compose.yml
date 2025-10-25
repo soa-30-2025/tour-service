@@ -6,6 +6,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
       POSTGRES_DB: tourdb
+    ports:
+      - "5433:5432"
     networks:
       - soa-network
     volumes:
@@ -17,22 +19,22 @@ services:
     container_name: tour-service
     depends_on:
       - postgres
-    networks:
-      - soa-network
+    ports:
+      - "50052:50052"
     environment:
-      - DB_HOST=postgres
-      - DB_USER=postgres
-      - DB_PASSWORD=password
-      - DB_NAME=tourdb
-      - DB_PORT=5432
+      - DATABASE_URL=postgres://postgres:password@postgres:5432/tourdb?sslmode=disable
+      - PORT=50052
+      - POSITION_SERVICE_URL=stakeholder:50051
     volumes:
       - shared_uploads:/app/uploads
+    networks:
+      - soa-network
 
 volumes:
   postgres_data:
   shared_uploads:  
-    external: true  
+    external: true
 
 networks:
   soa-network:
-    external: true
+    external: true  # ISPRAVKA: OVO TREBA DA BUDE VAN SERVICES

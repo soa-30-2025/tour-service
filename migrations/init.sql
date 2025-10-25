@@ -41,6 +41,38 @@ CREATE TABLE IF NOT EXISTS reviews (
     images TEXT[] DEFAULT '{}'
 );
 
+CREATE TABLE IF NOT EXISTS tour_executions (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  tour_id UUID NOT NULL REFERENCES tours(id) ON DELETE CASCADE,
+  tourist_id UUID NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active', 
+  lat DOUBLE PRECISION,
+  lng DOUBLE PRECISION,
+  start_time TIMESTAMPTZ DEFAULT now(),
+  end_time TIMESTAMPTZ,
+  last_activity TIMESTAMPTZ DEFAULT now(),
+  created_at TIMESTAMPTZ DEFAULT now(),
+  updated_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS completed_keypoints (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  tour_execution_id UUID NOT NULL REFERENCES tour_executions(id) ON DELETE CASCADE,
+  keypoint_id UUID NOT NULL REFERENCES keypoints(id) ON DELETE CASCADE,
+  completed_time TIMESTAMPTZ DEFAULT now(),
+  created_at TIMESTAMPTZ DEFAULT now(),
+  
+  UNIQUE(tour_execution_id, keypoint_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_tour_executions_tourist_id ON tour_executions(tourist_id);
+CREATE INDEX IF NOT EXISTS idx_tour_executions_tour_id ON tour_executions(tour_id);
+CREATE INDEX IF NOT EXISTS idx_tour_executions_status ON tour_executions(status);
+CREATE INDEX IF NOT EXISTS idx_tour_executions_last_activity ON tour_executions(last_activity);
+CREATE INDEX IF NOT EXISTS idx_completed_keypoints_execution_id ON completed_keypoints(tour_execution_id);
+CREATE INDEX IF NOT EXISTS idx_completed_keypoints_keypoint_id ON completed_keypoints(keypoint_id);
+CREATE INDEX IF NOT EXISTS idx_keypoints_tour_order ON keypoints (tour_id, "order");
+
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$
 BEGIN

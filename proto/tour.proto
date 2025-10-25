@@ -45,6 +45,43 @@ message Review {
   google.protobuf.Timestamp created_at = 8;
 }
 
+message TourExecution {
+  string id = 1;
+  string tour_id = 2;
+  string tourist_id = 3;
+  string status = 4; 
+  repeated CompletedKeyPoint completed_key_points = 5;
+  google.protobuf.Timestamp start_time = 6;
+  google.protobuf.Timestamp end_time = 7;
+  google.protobuf.Timestamp last_activity = 8;
+  double lat = 9;
+  double lng = 10;
+}
+
+message CompletedKeyPoint {
+  string key_point_id = 1;  
+  google.protobuf.Timestamp completed_time = 2;  
+}
+
+message StartTourRequest {
+  string tour_id = 1;
+}
+
+message StartTourResponse {
+  TourExecution execution = 1;
+}
+
+message UpdateTourExecutionRequest {
+  string execution_id = 1;
+  string status = 2; 
+  double lat = 3;
+  double lng = 4;
+}
+
+message UpdateTourExecutionResponse {
+  TourExecution execution = 1;
+}
+
 message CreateTourRequest {
     string name = 1;
     string description = 2;
@@ -169,4 +206,6 @@ service TourService {
     rpc ReorderKeypoints(ReorderKeypointsRequest) returns (ReorderKeypointsResponse);
     rpc UpdateKeypoint(UpdateKeypointRequest) returns (UpdateKeypointResponse);
     rpc DeleteKeypoint(DeleteKeypointRequest) returns (DeleteKeypointResponse);
+    rpc StartTour(StartTourRequest) returns (StartTourResponse);
+    rpc UpdateTourExecution(UpdateTourExecutionRequest) returns (UpdateTourExecutionResponse);
 }

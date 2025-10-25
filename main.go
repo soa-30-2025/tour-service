@@ -7,6 +7,7 @@ import (
 	"net"
 
 	"tour-service/handlers"
+	stakeholderpb "tour-service/proto/stakeholder"
 	pb "tour-service/proto/tour"
 	"tour-service/repository"
 	services "tour-service/service"
@@ -33,9 +34,13 @@ func main() {
 	}
 	defer pool.Close()
 
+	positionClient, positionConn, err := setupPositionClient()
+	if err != nil {
+		log.Fatalf("failed to connect to position service: %v", err)
+	}
+	defer positionConn.Close()
+
 	repo := &repository.TourRepository{DB: pool}
-
-
 
 	store := &storage.DiskStore{BaseDir: "./uploads"}
 	service := services.NewTourService(repo, store)
@@ -48,9 +53,13 @@ func main() {
         Store: diskStore, 
     }
 
+	executionRepo := &repository.TourExecutionRepo{DB: pool} // DODAJ OVO
+	executionService := services.NewTourExecutionService(executionRepo, repo, positionClient) // DODAJ OVO
+
 	handler := &handlers.TourHandler{
 		Service:       service,
 		ReviewService: reviewService, 
+		ExecutionService: executionService,
 	}
 
 	port := os.Getenv("PORT")
@@ -66,4 +75,18 @@ func main() {
 	if err := grpcServer.Serve(lis); err != nil {
 		log.Fatalf("Failed to serve: %v", err)
 	}
+}
+
+func setupPositionClient() (stakeholderpb.StakeholderClient, *grpc.ClientConn, error) {
+	address := os.Getenv("POSITION_SERVICE_URL")
+	if address == "" {
+		address = "localhost:50051" // default value
+	}
+	
+	conn, err := grpc.Dial(address, grpc.WithInsecure())
+	if err != nil {
+		return nil, nil, err
+	}
+	client := stakeholderpb.NewStakeholderClient(conn)
+	return client, conn, nil
 }

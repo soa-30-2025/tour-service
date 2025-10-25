@@ -22,11 +22,13 @@ type TourHandler struct {
 	tourpb.UnimplementedTourServiceServer
 	Service *services.TourService
 	ReviewService *services.ReviewService
+	ExecutionService *services.TourExecutionService
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
-	meta := utils.ExtractMetadata(ctx)
-	authorID := meta["x-user-id"]
+	//meta := utils.ExtractMetadata(ctx)
+	//authorID := meta["x-user-id"]
+	authorID := "2e29aff6-6535-4e3e-ac14-9ef04cb4bc80"
 
 	tour := &models.Tour{
 		Name:        req.Name,
@@ -369,4 +371,18 @@ func (h *TourHandler) DeleteKeypoint(ctx context.Context, req *tourpb.DeleteKeyp
 		return nil, status.Errorf(codes.Internal, "delete failed: %v", err)
 	}
 	return &tourpb.DeleteKeypointResponse{Ok: true}, nil
+}
+
+func (h *TourHandler) StartTour(ctx context.Context, req *tourpb.StartTourRequest) (*tourpb.StartTourResponse, error) {
+	// Extract tourist ID from metadata (za sada hardcode)
+	touristID := "60cd7ce9-2d1b-44af-a186-5c27b5a3f15f" // Kasnije ćeš ovo izvući iz metadata
+	
+	execution, err := h.ExecutionService.StartTour(ctx, touristID, req.GetTourId())
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to start tour: %v", err)
+	}
+
+	return &tourpb.StartTourResponse{
+		Execution: execution,
+	}, nil
 }
