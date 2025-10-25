@@ -30,13 +30,13 @@ func (r *TourRepository) CreateTour(ctx context.Context, tour *models.Tour) (*mo
 		return nil, err
 	}
 
-	q := `INSERT INTO tours (author_id,name,description,difficulty,tags,travel_times,price,status) 
-          VALUES ($1,$2,$3,$4,$5,$6,$7,$8) 
-          RETURNING id, author_id, name, description, difficulty, tags, travel_times, price, status, created_at, updated_at`
+	q := `INSERT INTO tours (author_id,name,description,difficulty,tags,travel_times,price,status,departure_date) 
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) 
+          RETURNING id, author_id, name, description, difficulty, tags, travel_times, price, status, created_at, updated_at, departure_date`
 
 	row := r.DB.QueryRow(ctx, q,
 		tour.AuthorID, tour.Name, tour.Description, tour.Difficulty,
-		tour.Tags, ttJson, tour.Price, tour.Status,
+		tour.Tags, ttJson, tour.Price, tour.Status, tour.DepartureDate,
 	)
 
 	createdTour := &models.Tour{}
@@ -53,6 +53,7 @@ func (r *TourRepository) CreateTour(ctx context.Context, tour *models.Tour) (*mo
 		&createdTour.Status,
 		&createdTour.CreatedAt,
 		&createdTour.UpdatedAt,
+		&createdTour.DepartureDate,
 	)
 	if err != nil {
 		return nil, err
@@ -67,7 +68,7 @@ func (r *TourRepository) CreateTour(ctx context.Context, tour *models.Tour) (*mo
 
 func (r *TourRepository) GetToursByAuthor(ctx context.Context, authorID string) ([]*models.Tour, error) {
 	query := `
-		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at
+		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at, price, departure_date
 		FROM tours
 		WHERE author_id = $1
 		ORDER BY created_at DESC
@@ -86,6 +87,7 @@ func (r *TourRepository) GetToursByAuthor(ctx context.Context, authorID string) 
 		var travelTimesBytes []byte
 		var publishedAt sql.NullTime
 		var archivedAt sql.NullTime
+		var departureDate sql.NullTime
 
 		err := rows.Scan(
 			&t.ID,
@@ -101,6 +103,8 @@ func (r *TourRepository) GetToursByAuthor(ctx context.Context, authorID string) 
 			&t.UpdatedAt,
 			&publishedAt,
 			&archivedAt,
+			&t.Price,
+			&departureDate,
 		)
 		if err != nil {
 			return nil, err
@@ -126,6 +130,10 @@ func (r *TourRepository) GetToursByAuthor(ctx context.Context, authorID string) 
 			a := archivedAt.Time
 			t.ArchivedAt = &a
 		}
+		if departureDate.Valid {
+			d := departureDate.Time
+			t.DepartureDate = d
+		}
 
 		tours = append(tours, &t)
 	}
@@ -134,7 +142,7 @@ func (r *TourRepository) GetToursByAuthor(ctx context.Context, authorID string) 
 
 func (r *TourRepository) GetTourById(ctx context.Context, id string) (*models.Tour, error) {
 	query := `
-		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at
+		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at, price, departure_date
 		FROM tours
 		WHERE id = $1
 	`
@@ -144,6 +152,7 @@ func (r *TourRepository) GetTourById(ctx context.Context, id string) (*models.To
 	var travelTimesBytes []byte
 	var publishedAt sql.NullTime
 	var archivedAt sql.NullTime
+	var departureDate sql.NullTime
 
 	err := r.DB.QueryRow(ctx, query, id).Scan(
 		&t.ID,
@@ -159,6 +168,8 @@ func (r *TourRepository) GetTourById(ctx context.Context, id string) (*models.To
 		&t.UpdatedAt,
 		&publishedAt,
 		&archivedAt,
+		&t.Price,
+		&departureDate,
 	)
 	if err != nil {
 		return nil, err
@@ -184,13 +195,17 @@ func (r *TourRepository) GetTourById(ctx context.Context, id string) (*models.To
 		a := archivedAt.Time
 		t.ArchivedAt = &a
 	}
+	if departureDate.Valid {
+		d := departureDate.Time
+		t.DepartureDate = d
+	}
 
 	return &t, nil
 }
 
 func (r *TourRepository) GetAllTours(ctx context.Context) ([]*models.Tour, error) {
 	query := `
-		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at
+		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at, price, departure_date
 		FROM tours
 		ORDER BY created_at DESC
 	`
@@ -208,6 +223,7 @@ func (r *TourRepository) GetAllTours(ctx context.Context) ([]*models.Tour, error
 		var travelTimesBytes []byte
 		var publishedAt sql.NullTime
 		var archivedAt sql.NullTime
+		var departureDate sql.NullTime
 
 		if err := rows.Scan(
 			&t.ID,
@@ -223,6 +239,8 @@ func (r *TourRepository) GetAllTours(ctx context.Context) ([]*models.Tour, error
 			&t.UpdatedAt,
 			&publishedAt,
 			&archivedAt,
+			&t.Price,
+			&departureDate,
 		); err != nil {
 			return nil, err
 		}
@@ -247,6 +265,10 @@ func (r *TourRepository) GetAllTours(ctx context.Context) ([]*models.Tour, error
 			a := archivedAt.Time
 			t.ArchivedAt = &a
 		}
+		if departureDate.Valid {
+			d := departureDate.Time
+			t.DepartureDate = d
+		}
 
 		tours = append(tours, &t)
 	}
@@ -259,12 +281,13 @@ func (r *TourRepository) GetTourWithKeypoints(ctx context.Context, id string) (*
 	var tags []string
 	var travelTimesBytes []byte
 	var publishedAt, archivedAt *time.Time
+	var departureDate sql.NullTime
 
-	q := `SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at
+	q := `SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at, price, departure_date
 	      FROM tours WHERE id=$1`
 	row := r.DB.QueryRow(ctx, q, id)
 
-	err := row.Scan(&t.ID, &t.AuthorID, &t.Name, &t.Description, &t.Difficulty, &tags, &t.LengthKm, &t.Status, &travelTimesBytes, &t.CreatedAt, &t.UpdatedAt, &publishedAt, &archivedAt)
+	err := row.Scan(&t.ID, &t.AuthorID, &t.Name, &t.Description, &t.Difficulty, &tags, &t.LengthKm, &t.Status, &travelTimesBytes, &t.CreatedAt, &t.UpdatedAt, &publishedAt, &archivedAt, &t.Price, &departureDate)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -284,6 +307,10 @@ func (r *TourRepository) GetTourWithKeypoints(ctx context.Context, id string) (*
 	}
 	if archivedAt != nil {
 		t.ArchivedAt = archivedAt
+	}
+	if departureDate.Valid {
+		d := departureDate.Time
+		t.DepartureDate = d
 	}
 
 	kpQ := `SELECT id, "order", name, description, lat, lon, image_path, created_at, updated_at
@@ -329,7 +356,7 @@ func (r *TourRepository) GetKeypointByID(ctx context.Context, id string) (string
 	return path, err
 }
 
-func (r *TourRepository) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string) (*models.Tour, error) {
+func (r *TourRepository) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string, price float64, departure_date time.Time) (*models.Tour, error) {
 	var ttJson []byte
 	var err error
 	if travelTimes != nil {
@@ -349,17 +376,20 @@ func (r *TourRepository) UpdateTour(ctx context.Context, id string, name, descri
 			travel_times = $5,
 			length_km = $6,
 			status = $7,
+			price = $8,
+			departure_date = $9,
 			updated_at = now()
-		  WHERE id = $8
-		  RETURNING id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at`
+		  WHERE id = $10
+		  RETURNING id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at, price, departure_date`
 
 	var t models.Tour
 	var tagsOut []string
 	var travelTimesBytes []byte
 	var publishedAt, archivedAt *time.Time
+	var departureDate sql.NullTime
 
-	row := r.DB.QueryRow(ctx, q, name, description, difficulty, tags, ttJson, lengthKm, status, id)
-	if err := row.Scan(&t.ID, &t.AuthorID, &t.Name, &t.Description, &t.Difficulty, &tagsOut, &t.LengthKm, &t.Status, &travelTimesBytes, &t.CreatedAt, &t.UpdatedAt, &publishedAt, &archivedAt); err != nil {
+	row := r.DB.QueryRow(ctx, q, name, description, difficulty, tags, ttJson, lengthKm, status, price, departure_date, id)
+	if err := row.Scan(&t.ID, &t.AuthorID, &t.Name, &t.Description, &t.Difficulty, &tagsOut, &t.LengthKm, &t.Status, &travelTimesBytes, &t.CreatedAt, &t.UpdatedAt, &publishedAt, &archivedAt, &t.Price, &departureDate); err != nil {
 		return nil, err
 	}
 	t.Tags = tagsOut
@@ -378,6 +408,9 @@ func (r *TourRepository) UpdateTour(ctx context.Context, id string, name, descri
 	}
 	if archivedAt != nil {
 		t.ArchivedAt = archivedAt
+	}
+	if departureDate.Valid {
+		t.DepartureDate = departureDate.Time
 	}
 	return &t, nil
 }

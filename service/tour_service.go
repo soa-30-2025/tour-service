@@ -7,6 +7,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"time"
 
 	"tour-service/models"
 	"tour-service/repository"
@@ -84,7 +85,6 @@ func (t *TourService) handleCheckoutCommand(data []byte) {
 
 func (s *TourService) CreateTour(ctx context.Context, tour *models.Tour) (*models.Tour, error) {
 	tour.Status = "draft"
-	tour.Price = 0
 	return s.Repo.CreateTour(ctx, tour)
 }
 
@@ -127,13 +127,13 @@ func (s *TourService) AddKeypoint(ctx context.Context, tourID string, order int,
 	return kp, nil
 }
 
-func (s *TourService) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string) (*models.Tour, error) {
+func (s *TourService) UpdateTour(ctx context.Context, id string, name, description, difficulty string, tags []string, travelTimes map[string]int, lengthKm float64, status string, price float64, departure_date time.Time) (*models.Tour, error) {
 	allowed := map[string]bool{"draft": true, "published": true, "archived": true}
 	if status != "" && !allowed[status] {
 		return nil, ErrInvalidStatus
 	}
 
-	return s.Repo.UpdateTour(ctx, id, name, description, difficulty, tags, travelTimes, lengthKm, status)
+	return s.Repo.UpdateTour(ctx, id, name, description, difficulty, tags, travelTimes, lengthKm, status, price, departure_date)
 }
 
 func (s *TourService) GetTourWithKeypoints(ctx context.Context, id string) (*models.Tour, []*models.Keypoint, error) {
