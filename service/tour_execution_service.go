@@ -10,6 +10,7 @@ import (
 	"tour-service/repository"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -34,7 +35,10 @@ func (s *TourExecutionService) StartTour(ctx context.Context, touristID, tourID 
 		return nil, status.Errorf(codes.FailedPrecondition, "tourist already has an active tour")
 	}
 
-	positionResp, err := s.positionClient.GetCurrentPosition(ctx, &stakeholder.GetPositionRequest{})
+	md := metadata.Pairs("x-user-id", touristID)
+	ctxWithMetadata := metadata.NewOutgoingContext(ctx, md)
+
+	positionResp, err := s.positionClient.GetCurrentPosition(ctxWithMetadata, &stakeholder.GetPositionRequest{})
 	if err != nil {
 		return nil, status.Errorf(codes.FailedPrecondition, "tourist must set position first using position simulator: %v", err)
 	}
@@ -112,7 +116,10 @@ func (s *TourExecutionService) UpdateTourExecution(ctx context.Context, touristI
 func (s *TourExecutionService) CheckKeypointProximity(ctx context.Context, touristID, executionID string) (bool, error) {
     execution, err := s.executionRepo.GetByID(ctx, executionID)
 
-    positionResp, err := s.positionClient.GetCurrentPosition(ctx, &stakeholder.GetPositionRequest{})
+	md := metadata.Pairs("x-user-id", touristID)
+    ctxWithMetadata := metadata.NewOutgoingContext(ctx, md)
+
+    positionResp, err := s.positionClient.GetCurrentPosition(ctxWithMetadata, &stakeholder.GetPositionRequest{})
     if err != nil {
         return false, status.Errorf(codes.Internal, "failed to get tourist position: %v", err)
     }

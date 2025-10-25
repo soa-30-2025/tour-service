@@ -26,9 +26,8 @@ type TourHandler struct {
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
-	//meta := utils.ExtractMetadata(ctx)
-	//authorID := meta["x-user-id"]
-	authorID := "2e29aff6-6535-4e3e-ac14-9ef04cb4bc80"
+	meta := utils.ExtractMetadata(ctx)
+	authorID := meta["x-user-id"]
 
 	tour := &models.Tour{
 		Name:        req.Name,
@@ -374,8 +373,8 @@ func (h *TourHandler) DeleteKeypoint(ctx context.Context, req *tourpb.DeleteKeyp
 }
 
 func (h *TourHandler) StartTour(ctx context.Context, req *tourpb.StartTourRequest) (*tourpb.StartTourResponse, error) {
-	// Extract tourist ID from metadata (za sada hardcode)
-	touristID := "60cd7ce9-2d1b-44af-a186-5c27b5a3f15f" // Kasnije ćeš ovo izvući iz metadata
+	meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
 	
 	execution, err := h.ExecutionService.StartTour(ctx, touristID, req.GetTourId())
 	if err != nil {
@@ -388,8 +387,8 @@ func (h *TourHandler) StartTour(ctx context.Context, req *tourpb.StartTourReques
 }
 
 func (h *TourHandler) UpdateTourExecution(ctx context.Context, req *tourpb.UpdateTourExecutionRequest) (*tourpb.UpdateTourExecutionResponse, error) {
-    // Extract tourist ID from metadata (za sada hardcode)
-    touristID := "60cd7ce9-2d1b-44af-a186-5c27b5a3f15f"
+	meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
     
     execution, err := h.ExecutionService.UpdateTourExecution(ctx, touristID, req.GetExecutionId(), req.GetStatus(), req.GetLat(), req.GetLng())
     if err != nil {
@@ -402,8 +401,8 @@ func (h *TourHandler) UpdateTourExecution(ctx context.Context, req *tourpb.Updat
 }
 
 func (h *TourHandler) CheckKeypointProximity(ctx context.Context, req *tourpb.CheckKeypointProximityRequest) (*tourpb.CheckKeypointProximityResponse, error) {
-    // Extract tourist ID from metadata (za sada hardcode)
-    touristID := "60cd7ce9-2d1b-44af-a186-5c27b5a3f15f"
+    meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
     
     result, err := h.ExecutionService.CheckKeypointProximity(ctx, touristID, req.GetExecutionId())
     if err != nil {
