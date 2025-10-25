@@ -11,6 +11,7 @@ import (
 	services "tour-service/service"
 	"tour-service/utils"
 
+	"go.opentelemetry.io/otel"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -104,11 +105,14 @@ func (h *TourHandler) GetTour(ctx context.Context, req *tourpb.GetTourRequest) (
 	return &tourpb.GetTourResponse{Tour: pbTour, Keypoints: pbKps}, nil
 }
 
-// ListAllTours handler
 func (h *TourHandler) GetAllTours(ctx context.Context, req *tourpb.GetAllToursRequest) (*tourpb.GetAllToursResponse, error) {
-	// req može imati filtere (status, limit, offset). Ovaj primer ignorise filter i vraća sve.
+	tracer := otel.Tracer("tour-service")
+	ctx, span := tracer.Start(ctx, "GetAllTours")
+	defer span.End()
+
 	tours, err := h.Service.GetAllTours(ctx)
 	if err != nil {
+		span.RecordError(err)
 		return nil, status.Errorf(codes.Internal, "get all tours: %v", err)
 	}
 	var pbTours []*tourpb.Tour

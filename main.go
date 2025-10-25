@@ -12,6 +12,7 @@ import (
 	"tour-service/saga"
 	services "tour-service/service"
 	"tour-service/storage"
+	"tour-service/utils"
 
 	"os"
 
@@ -36,6 +37,9 @@ func main() {
 	}
 	defer pool.Close()
 
+	shutdown := utils.InitTracer()
+	defer shutdown(context.Background())
+
 	repo := &repository.TourRepository{DB: pool}
 	store := &storage.DiskStore{BaseDir: "./uploads"}
 	nc, _ := nats.Connect(natsURL)
@@ -45,16 +49,15 @@ func main() {
 	diskStore := storage.NewDiskStore("./uploads")
 
 	reviewRepo := &repository.ReviewRepository{DB: pool}
-	    reviewService := &services.ReviewService{
-        Repo:  reviewRepo,
-        Store: diskStore, 
-    }
+	reviewService := &services.ReviewService{
+		Repo:  reviewRepo,
+		Store: diskStore,
+	}
 
 	handler := &handlers.TourHandler{
 		Service:       service,
-		ReviewService: reviewService, 
+		ReviewService: reviewService,
 	}
-
 
 	port := os.Getenv("PORT")
 	lis, err := net.Listen("tcp", ":"+port)
