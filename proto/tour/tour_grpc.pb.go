@@ -34,6 +34,7 @@ const (
 	TourService_StartTour_FullMethodName              = "/tour.TourService/StartTour"
 	TourService_UpdateTourExecution_FullMethodName    = "/tour.TourService/UpdateTourExecution"
 	TourService_CheckKeypointProximity_FullMethodName = "/tour.TourService/CheckKeypointProximity"
+	TourService_GetCompletionStatus_FullMethodName    = "/tour.TourService/GetCompletionStatus"
 )
 
 // TourServiceClient is the client API for TourService service.
@@ -55,6 +56,7 @@ type TourServiceClient interface {
 	StartTour(ctx context.Context, in *StartTourRequest, opts ...grpc.CallOption) (*StartTourResponse, error)
 	UpdateTourExecution(ctx context.Context, in *UpdateTourExecutionRequest, opts ...grpc.CallOption) (*UpdateTourExecutionResponse, error)
 	CheckKeypointProximity(ctx context.Context, in *CheckKeypointProximityRequest, opts ...grpc.CallOption) (*CheckKeypointProximityResponse, error)
+	GetCompletionStatus(ctx context.Context, in *GetCompletionStatusRequest, opts ...grpc.CallOption) (*GetCompletionStatusResponse, error)
 }
 
 type tourServiceClient struct {
@@ -224,6 +226,16 @@ func (c *tourServiceClient) CheckKeypointProximity(ctx context.Context, in *Chec
 	return out, nil
 }
 
+func (c *tourServiceClient) GetCompletionStatus(ctx context.Context, in *GetCompletionStatusRequest, opts ...grpc.CallOption) (*GetCompletionStatusResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCompletionStatusResponse)
+	err := c.cc.Invoke(ctx, TourService_GetCompletionStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TourServiceServer is the server API for TourService service.
 // All implementations must embed UnimplementedTourServiceServer
 // for forward compatibility.
@@ -243,6 +255,7 @@ type TourServiceServer interface {
 	StartTour(context.Context, *StartTourRequest) (*StartTourResponse, error)
 	UpdateTourExecution(context.Context, *UpdateTourExecutionRequest) (*UpdateTourExecutionResponse, error)
 	CheckKeypointProximity(context.Context, *CheckKeypointProximityRequest) (*CheckKeypointProximityResponse, error)
+	GetCompletionStatus(context.Context, *GetCompletionStatusRequest) (*GetCompletionStatusResponse, error)
 	mustEmbedUnimplementedTourServiceServer()
 }
 
@@ -297,6 +310,9 @@ func (UnimplementedTourServiceServer) UpdateTourExecution(context.Context, *Upda
 }
 func (UnimplementedTourServiceServer) CheckKeypointProximity(context.Context, *CheckKeypointProximityRequest) (*CheckKeypointProximityResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CheckKeypointProximity not implemented")
+}
+func (UnimplementedTourServiceServer) GetCompletionStatus(context.Context, *GetCompletionStatusRequest) (*GetCompletionStatusResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCompletionStatus not implemented")
 }
 func (UnimplementedTourServiceServer) mustEmbedUnimplementedTourServiceServer() {}
 func (UnimplementedTourServiceServer) testEmbeddedByValue()                     {}
@@ -582,6 +598,24 @@ func _TourService_CheckKeypointProximity_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TourService_GetCompletionStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCompletionStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TourServiceServer).GetCompletionStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TourService_GetCompletionStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TourServiceServer).GetCompletionStatus(ctx, req.(*GetCompletionStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TourService_ServiceDesc is the grpc.ServiceDesc for TourService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -644,6 +678,10 @@ var TourService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CheckKeypointProximity",
 			Handler:    _TourService_CheckKeypointProximity_Handler,
+		},
+		{
+			MethodName: "GetCompletionStatus",
+			Handler:    _TourService_GetCompletionStatus_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

@@ -191,3 +191,35 @@ func (r *TourExecutionRepo) CompleteKeypoint(ctx context.Context, executionID, k
     _, err := r.DB.Exec(ctx, query, executionID, keypointID)
     return err
 }
+
+func (r *TourExecutionRepo) GetCompletedKeypointsCount(ctx context.Context, executionID string) (int, int, error) {
+    var totalKeypoints int
+    var completedKeypoints int
+    var tourID string
+    
+    err := r.DB.QueryRow(ctx, 
+        "SELECT tour_id FROM tour_executions WHERE id = $1", 
+        executionID,
+    ).Scan(&tourID)
+    if err != nil {
+        return 0, 0, fmt.Errorf("failed to get tour execution: %w", err)
+    }
+    
+    err = r.DB.QueryRow(ctx,
+        "SELECT COUNT(*) FROM keypoints WHERE tour_id = $1",
+        tourID,
+    ).Scan(&totalKeypoints)
+    if err != nil {
+        return 0, 0, fmt.Errorf("failed to get total keypoints count: %w", err)
+    }
+    
+    err = r.DB.QueryRow(ctx,
+        "SELECT COUNT(*) FROM completed_keypoints WHERE tour_execution_id = $1",
+        executionID,
+    ).Scan(&completedKeypoints)
+    if err != nil {
+        return 0, 0, fmt.Errorf("failed to get completed keypoints count: %w", err)
+    }
+    
+    return completedKeypoints, totalKeypoints, nil
+}

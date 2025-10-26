@@ -419,3 +419,17 @@ func (h *TourHandler) CheckKeypointProximity(ctx context.Context, req *tourpb.Ch
         IsNearKeypoint: result,
     }, nil
 }
+
+func (h *TourHandler) GetCompletionStatus(ctx context.Context, req *tourpb.GetCompletionStatusRequest) (*tourpb.GetCompletionStatusResponse, error) {
+    completionStatus, err := h.ExecutionService.GetCompletionStatus(ctx, req.GetExecutionId())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to get completion status: %v", err)
+    }
+    
+    return &tourpb.GetCompletionStatusResponse{
+        CompletedKeypoints: int32(completionStatus["completed_keypoints"].(int)),
+        TotalKeypoints:     int32(completionStatus["total_keypoints"].(int)),
+        AllCompleted:       completionStatus["all_completed"].(bool),
+        Progress:           completionStatus["progress"].(string),
+    }, nil
+}
