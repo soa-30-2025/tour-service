@@ -2308,7 +2308,7 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x03lat\x18\x03 \x01(\x01R\x03lat\x12\x10\n" +
 	"\x03lng\x18\x04 \x01(\x01R\x03lng\"P\n" +
 	"\x1bUpdateTourExecutionResponse\x121\n" +
-	"\texecution\x18\x01 \x01(\v2\x13.tour.TourExecutionR\texecution\"\x8a\x02\n" +
+	"\texecution\x18\x01 \x01(\v2\x13.tour.TourExecutionR\texecution\"\xe3\x02\n" +
 	"\x11CreateTourRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1e\n" +
@@ -2497,64 +2497,67 @@ var file_proto_tour_proto_goTypes = []any{
 var file_proto_tour_proto_depIdxs = []int32{
 	36, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
 	39, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
-	39, // 2: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
-	39, // 3: tour.Review.created_at:type_name -> google.protobuf.Timestamp
-	4,  // 4: tour.TourExecution.completed_key_points:type_name -> tour.CompletedKeyPoint
-	39, // 5: tour.TourExecution.start_time:type_name -> google.protobuf.Timestamp
-	39, // 6: tour.TourExecution.end_time:type_name -> google.protobuf.Timestamp
-	39, // 7: tour.TourExecution.last_activity:type_name -> google.protobuf.Timestamp
-	39, // 8: tour.CompletedKeyPoint.completed_time:type_name -> google.protobuf.Timestamp
-	3,  // 9: tour.StartTourResponse.execution:type_name -> tour.TourExecution
-	3,  // 10: tour.UpdateTourExecutionResponse.execution:type_name -> tour.TourExecution
-	37, // 11: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
-	0,  // 12: tour.CreateTourResponse.tour:type_name -> tour.Tour
-	0,  // 13: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
-	0,  // 14: tour.GetTourResponse.tour:type_name -> tour.Tour
-	1,  // 15: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
-	0,  // 16: tour.GetAllToursResponse.tours:type_name -> tour.Tour
-	38, // 17: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
-	0,  // 18: tour.UpdateTourResponse.tour:type_name -> tour.Tour
-	1,  // 19: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
-	39, // 20: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
-	24, // 21: tour.CreateReviewRequest.images:type_name -> tour.Image
-	2,  // 22: tour.CreateReviewResponse.review:type_name -> tour.Review
-	2,  // 23: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
-	1,  // 24: tour.UpdateKeypointResponse.keypoint:type_name -> tour.Keypoint
-	9,  // 25: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
-	11, // 26: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
-	13, // 27: tour.TourService.GetTour:input_type -> tour.GetTourRequest
-	15, // 28: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
-	17, // 29: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
-	19, // 30: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
-	21, // 31: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
-	23, // 32: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
-	26, // 33: tour.TourService.GetReviewsByTour:input_type -> tour.GetReviewsByTourRequest
-	28, // 34: tour.TourService.ReorderKeypoints:input_type -> tour.ReorderKeypointsRequest
-	30, // 35: tour.TourService.UpdateKeypoint:input_type -> tour.UpdateKeypointRequest
-	32, // 36: tour.TourService.DeleteKeypoint:input_type -> tour.DeleteKeypointRequest
-	5,  // 37: tour.TourService.StartTour:input_type -> tour.StartTourRequest
-	7,  // 38: tour.TourService.UpdateTourExecution:input_type -> tour.UpdateTourExecutionRequest
-	34, // 39: tour.TourService.CheckKeypointProximity:input_type -> tour.CheckKeypointProximityRequest
-	10, // 40: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	12, // 41: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
-	14, // 42: tour.TourService.GetTour:output_type -> tour.GetTourResponse
-	16, // 43: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
-	18, // 44: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
-	20, // 45: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
-	22, // 46: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
-	25, // 47: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
-	27, // 48: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
-	29, // 49: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
-	31, // 50: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
-	33, // 51: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
-	6,  // 52: tour.TourService.StartTour:output_type -> tour.StartTourResponse
-	8,  // 53: tour.TourService.UpdateTourExecution:output_type -> tour.UpdateTourExecutionResponse
-	35, // 54: tour.TourService.CheckKeypointProximity:output_type -> tour.CheckKeypointProximityResponse
-	40, // [40:55] is the sub-list for method output_type
-	25, // [25:40] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	39, // 2: tour.Tour.departure_date:type_name -> google.protobuf.Timestamp
+	39, // 3: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
+	39, // 4: tour.Review.created_at:type_name -> google.protobuf.Timestamp
+	4,  // 5: tour.TourExecution.completed_key_points:type_name -> tour.CompletedKeyPoint
+	39, // 6: tour.TourExecution.start_time:type_name -> google.protobuf.Timestamp
+	39, // 7: tour.TourExecution.end_time:type_name -> google.protobuf.Timestamp
+	39, // 8: tour.TourExecution.last_activity:type_name -> google.protobuf.Timestamp
+	39, // 9: tour.CompletedKeyPoint.completed_time:type_name -> google.protobuf.Timestamp
+	3,  // 10: tour.StartTourResponse.execution:type_name -> tour.TourExecution
+	3,  // 11: tour.UpdateTourExecutionResponse.execution:type_name -> tour.TourExecution
+	37, // 12: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
+	39, // 13: tour.CreateTourRequest.departure_date:type_name -> google.protobuf.Timestamp
+	0,  // 14: tour.CreateTourResponse.tour:type_name -> tour.Tour
+	0,  // 15: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
+	0,  // 16: tour.GetTourResponse.tour:type_name -> tour.Tour
+	1,  // 17: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
+	0,  // 18: tour.GetAllToursResponse.tours:type_name -> tour.Tour
+	38, // 19: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
+	39, // 20: tour.UpdateTourRequest.departure_date:type_name -> google.protobuf.Timestamp
+	0,  // 21: tour.UpdateTourResponse.tour:type_name -> tour.Tour
+	1,  // 22: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
+	39, // 23: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
+	24, // 24: tour.CreateReviewRequest.images:type_name -> tour.Image
+	2,  // 25: tour.CreateReviewResponse.review:type_name -> tour.Review
+	2,  // 26: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
+	1,  // 27: tour.UpdateKeypointResponse.keypoint:type_name -> tour.Keypoint
+	9,  // 28: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
+	11, // 29: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
+	13, // 30: tour.TourService.GetTour:input_type -> tour.GetTourRequest
+	15, // 31: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
+	17, // 32: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
+	19, // 33: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
+	21, // 34: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
+	23, // 35: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
+	26, // 36: tour.TourService.GetReviewsByTour:input_type -> tour.GetReviewsByTourRequest
+	28, // 37: tour.TourService.ReorderKeypoints:input_type -> tour.ReorderKeypointsRequest
+	30, // 38: tour.TourService.UpdateKeypoint:input_type -> tour.UpdateKeypointRequest
+	32, // 39: tour.TourService.DeleteKeypoint:input_type -> tour.DeleteKeypointRequest
+	5,  // 40: tour.TourService.StartTour:input_type -> tour.StartTourRequest
+	7,  // 41: tour.TourService.UpdateTourExecution:input_type -> tour.UpdateTourExecutionRequest
+	34, // 42: tour.TourService.CheckKeypointProximity:input_type -> tour.CheckKeypointProximityRequest
+	10, // 43: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	12, // 44: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	14, // 45: tour.TourService.GetTour:output_type -> tour.GetTourResponse
+	16, // 46: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
+	18, // 47: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
+	20, // 48: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
+	22, // 49: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
+	25, // 50: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
+	27, // 51: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
+	29, // 52: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
+	31, // 53: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
+	33, // 54: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
+	6,  // 55: tour.TourService.StartTour:output_type -> tour.StartTourResponse
+	8,  // 56: tour.TourService.UpdateTourExecution:output_type -> tour.UpdateTourExecutionResponse
+	35, // 57: tour.TourService.CheckKeypointProximity:output_type -> tour.CheckKeypointProximityResponse
+	43, // [43:58] is the sub-list for method output_type
+	28, // [28:43] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_proto_tour_proto_init() }
