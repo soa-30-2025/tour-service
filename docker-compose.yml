@@ -19,6 +19,7 @@ services:
       - postgres
     networks:
       - soa-network
+      - monitoring
     environment:
       - DB_HOST=postgres
       - DB_USER=postgres
@@ -37,4 +38,6 @@ volumes:
 
 networks:
   soa-network:
-    external: true  
+    external: true
+  monitoring:
+    external: true
