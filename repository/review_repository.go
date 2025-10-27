@@ -5,6 +5,7 @@ import (
 	"log"
 	"tour-service/models"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -75,4 +76,25 @@ func (r *ReviewRepository) GetReviewsByTour(ctx context.Context, tourID string) 
 	}
 	
 	return reviews, nil
+}
+
+// CheckIfReviewExists proverava da li turista već ima review za turu
+func (r *ReviewRepository) CheckIfReviewExists(ctx context.Context, tourID, touristID string) (bool, string, error) {
+    var reviewID string
+    
+    query := `
+        SELECT id FROM reviews 
+        WHERE tour_id = $1 AND tourist_id = $2
+        LIMIT 1
+    `
+    
+    err := r.DB.QueryRow(ctx, query, tourID, touristID).Scan(&reviewID)
+    if err != nil {
+        if err == pgx.ErrNoRows {
+            return false, "", nil
+        }
+        return false, "", err
+    }
+    
+    return true, reviewID, nil
 }

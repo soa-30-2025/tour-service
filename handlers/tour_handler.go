@@ -105,9 +105,7 @@ func (h *TourHandler) GetTour(ctx context.Context, req *tourpb.GetTourRequest) (
 	return &tourpb.GetTourResponse{Tour: pbTour, Keypoints: pbKps}, nil
 }
 
-// ListAllTours handler
 func (h *TourHandler) GetAllTours(ctx context.Context, req *tourpb.GetAllToursRequest) (*tourpb.GetAllToursResponse, error) {
-	// req može imati filtere (status, limit, offset). Ovaj primer ignorise filter i vraća sve.
 	tours, err := h.Service.GetAllTours(ctx)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "get all tours: %v", err)
@@ -431,5 +429,51 @@ func (h *TourHandler) GetCompletionStatus(ctx context.Context, req *tourpb.GetCo
         TotalKeypoints:     int32(completionStatus["total_keypoints"].(int)),
         AllCompleted:       completionStatus["all_completed"].(bool),
         Progress:           completionStatus["progress"].(string),
+    }, nil
+}
+
+func (h *TourHandler) GetTourExecutionByUserAndTour(
+	ctx context.Context,
+	req *tourpb.GetTourExecutionByUserAndTourRequest,
+) (*tourpb.GetTourExecutionByUserAndTourResponse, error) {
+
+	execution, err := h.ExecutionService.GetTourExecutionByTourAndTourist(ctx, req.TourId, req.TouristId)
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, "tour execution not found or not completed/abandoned: %v", err)
+	}
+
+	startTime := timestamppb.New(execution.StartTime)
+	lastActivity := timestamppb.New(execution.LastActivity)
+	var endTime *timestamppb.Timestamp
+	if execution.EndTime != nil {
+		endTime = timestamppb.New(*execution.EndTime)
+	}
+
+	pbExecution := &tourpb.TourExecution{
+		Id:           execution.ID,
+		TourId:       execution.TourID,
+		TouristId:    execution.TouristID,
+		Status:       execution.Status,
+		Lat:          execution.Lat,
+		Lng:          execution.Lng,
+		StartTime:    startTime,
+		EndTime:      endTime,
+		LastActivity: lastActivity,
+	}
+
+	return &tourpb.GetTourExecutionByUserAndTourResponse{
+		Execution: pbExecution,
+	}, nil
+}
+
+func (h *TourHandler) CheckReviewExists(ctx context.Context, req *tourpb.CheckReviewExistsRequest) (*tourpb.CheckReviewExistsResponse, error) {
+    exists, reviewID, err := h.ReviewService.CheckIfReviewExists(ctx, req.GetTourId(), req.GetTouristId())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to check review existence: %v", err)
+    }
+    
+    return &tourpb.CheckReviewExistsResponse{
+        Exists:   exists,
+        ReviewId: reviewID,
     }, nil
 }
