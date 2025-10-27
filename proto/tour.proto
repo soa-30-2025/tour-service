@@ -206,6 +206,17 @@ message CheckKeypointProximityResponse {
   bool is_near_keypoint = 1;
 }
 
+message GetCompletionStatusRequest {
+    string execution_id = 1;
+}
+
+message GetCompletionStatusResponse {
+    int32 completed_keypoints = 1;
+    int32 total_keypoints = 2;
+    bool all_completed = 3;
+    string progress = 4;
+}
+
 service TourService {
     rpc CreateTour(CreateTourRequest) returns (CreateTourResponse);
     rpc GetToursByAuthor (GetToursByAuthorRequest) returns (GetToursByAuthorResponse);
@@ -222,4 +233,5 @@ service TourService {
     rpc StartTour(StartTourRequest) returns (StartTourResponse);
     rpc UpdateTourExecution(UpdateTourExecutionRequest) returns (UpdateTourExecutionResponse);
     rpc CheckKeypointProximity(CheckKeypointProximityRequest) returns (CheckKeypointProximityResponse);
+    rpc GetCompletionStatus(GetCompletionStatusRequest) returns (GetCompletionStatusResponse);
 }

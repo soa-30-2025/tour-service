@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"fmt"
 	"math"
 	"time"
 	"tour-service/models"
@@ -200,5 +201,21 @@ func calculateDistance(lat1, lon1, lat2, lon2 float64) float64 {
     c := 2 * math.Atan2(math.Sqrt(a), math.Sqrt(1-a))
     
     return R * c
+}
+
+func (s *TourExecutionService) GetCompletionStatus(ctx context.Context, executionID string) (map[string]interface{}, error) {
+    completedCount, totalCount, err := s.executionRepo.GetCompletedKeypointsCount(ctx, executionID)
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to get completion status: %v", err)
+    }
+    
+    allCompleted := completedCount >= totalCount && totalCount > 0
+    
+    return map[string]interface{}{
+        "completed_keypoints": completedCount,
+        "total_keypoints":     totalCount,
+        "all_completed":       allCompleted,
+        "progress":            fmt.Sprintf("%d/%d", completedCount, totalCount),
+    }, nil
 }
 

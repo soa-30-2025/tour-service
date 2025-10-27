@@ -2222,6 +2222,118 @@ func (x *CheckKeypointProximityResponse) GetIsNearKeypoint() bool {
 	return false
 }
 
+type GetCompletionStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ExecutionId   string                 `protobuf:"bytes,1,opt,name=execution_id,json=executionId,proto3" json:"execution_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCompletionStatusRequest) Reset() {
+	*x = GetCompletionStatusRequest{}
+	mi := &file_proto_tour_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCompletionStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCompletionStatusRequest) ProtoMessage() {}
+
+func (x *GetCompletionStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCompletionStatusRequest.ProtoReflect.Descriptor instead.
+func (*GetCompletionStatusRequest) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *GetCompletionStatusRequest) GetExecutionId() string {
+	if x != nil {
+		return x.ExecutionId
+	}
+	return ""
+}
+
+type GetCompletionStatusResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	CompletedKeypoints int32                  `protobuf:"varint,1,opt,name=completed_keypoints,json=completedKeypoints,proto3" json:"completed_keypoints,omitempty"`
+	TotalKeypoints     int32                  `protobuf:"varint,2,opt,name=total_keypoints,json=totalKeypoints,proto3" json:"total_keypoints,omitempty"`
+	AllCompleted       bool                   `protobuf:"varint,3,opt,name=all_completed,json=allCompleted,proto3" json:"all_completed,omitempty"`
+	Progress           string                 `protobuf:"bytes,4,opt,name=progress,proto3" json:"progress,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *GetCompletionStatusResponse) Reset() {
+	*x = GetCompletionStatusResponse{}
+	mi := &file_proto_tour_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCompletionStatusResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCompletionStatusResponse) ProtoMessage() {}
+
+func (x *GetCompletionStatusResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_tour_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCompletionStatusResponse.ProtoReflect.Descriptor instead.
+func (*GetCompletionStatusResponse) Descriptor() ([]byte, []int) {
+	return file_proto_tour_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *GetCompletionStatusResponse) GetCompletedKeypoints() int32 {
+	if x != nil {
+		return x.CompletedKeypoints
+	}
+	return 0
+}
+
+func (x *GetCompletionStatusResponse) GetTotalKeypoints() int32 {
+	if x != nil {
+		return x.TotalKeypoints
+	}
+	return 0
+}
+
+func (x *GetCompletionStatusResponse) GetAllCompleted() bool {
+	if x != nil {
+		return x.AllCompleted
+	}
+	return false
+}
+
+func (x *GetCompletionStatusResponse) GetProgress() string {
+	if x != nil {
+		return x.Progress
+	}
+	return ""
+}
+
 var File_proto_tour_proto protoreflect.FileDescriptor
 
 const file_proto_tour_proto_rawDesc = "" +
@@ -2308,7 +2420,7 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x03lat\x18\x03 \x01(\x01R\x03lat\x12\x10\n" +
 	"\x03lng\x18\x04 \x01(\x01R\x03lng\"P\n" +
 	"\x1bUpdateTourExecutionResponse\x121\n" +
-	"\texecution\x18\x01 \x01(\v2\x13.tour.TourExecutionR\texecution\"\x8a\x02\n" +
+	"\texecution\x18\x01 \x01(\v2\x13.tour.TourExecutionR\texecution\"\xe3\x02\n" +
 	"\x11CreateTourRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1e\n" +
@@ -2418,7 +2530,14 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x1dCheckKeypointProximityRequest\x12!\n" +
 	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\"J\n" +
 	"\x1eCheckKeypointProximityResponse\x12(\n" +
-	"\x10is_near_keypoint\x18\x01 \x01(\bR\x0eisNearKeypoint2\xef\b\n" +
+	"\x10is_near_keypoint\x18\x01 \x01(\bR\x0eisNearKeypoint\"?\n" +
+	"\x1aGetCompletionStatusRequest\x12!\n" +
+	"\fexecution_id\x18\x01 \x01(\tR\vexecutionId\"\xb8\x01\n" +
+	"\x1bGetCompletionStatusResponse\x12/\n" +
+	"\x13completed_keypoints\x18\x01 \x01(\x05R\x12completedKeypoints\x12'\n" +
+	"\x0ftotal_keypoints\x18\x02 \x01(\x05R\x0etotalKeypoints\x12#\n" +
+	"\rall_completed\x18\x03 \x01(\bR\fallCompleted\x12\x1a\n" +
+	"\bprogress\x18\x04 \x01(\tR\bprogress2\xcb\t\n" +
 	"\vTourService\x12?\n" +
 	"\n" +
 	"CreateTour\x12\x17.tour.CreateTourRequest\x1a\x18.tour.CreateTourResponse\x12Q\n" +
@@ -2436,7 +2555,8 @@ const file_proto_tour_proto_rawDesc = "" +
 	"\x0eDeleteKeypoint\x12\x1b.tour.DeleteKeypointRequest\x1a\x1c.tour.DeleteKeypointResponse\x12<\n" +
 	"\tStartTour\x12\x16.tour.StartTourRequest\x1a\x17.tour.StartTourResponse\x12Z\n" +
 	"\x13UpdateTourExecution\x12 .tour.UpdateTourExecutionRequest\x1a!.tour.UpdateTourExecutionResponse\x12c\n" +
-	"\x16CheckKeypointProximity\x12#.tour.CheckKeypointProximityRequest\x1a$.tour.CheckKeypointProximityResponseB\fZ\n" +
+	"\x16CheckKeypointProximity\x12#.tour.CheckKeypointProximityRequest\x1a$.tour.CheckKeypointProximityResponse\x12Z\n" +
+	"\x13GetCompletionStatus\x12 .tour.GetCompletionStatusRequest\x1a!.tour.GetCompletionStatusResponseB\fZ\n" +
 	"proto/tourb\x06proto3"
 
 var (
@@ -2451,7 +2571,7 @@ func file_proto_tour_proto_rawDescGZIP() []byte {
 	return file_proto_tour_proto_rawDescData
 }
 
-var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_proto_tour_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
 var file_proto_tour_proto_goTypes = []any{
 	(*Tour)(nil),                           // 0: tour.Tour
 	(*Keypoint)(nil),                       // 1: tour.Keypoint
@@ -2489,72 +2609,79 @@ var file_proto_tour_proto_goTypes = []any{
 	(*DeleteKeypointResponse)(nil),         // 33: tour.DeleteKeypointResponse
 	(*CheckKeypointProximityRequest)(nil),  // 34: tour.CheckKeypointProximityRequest
 	(*CheckKeypointProximityResponse)(nil), // 35: tour.CheckKeypointProximityResponse
-	nil,                                    // 36: tour.Tour.TravelTimesEntry
-	nil,                                    // 37: tour.CreateTourRequest.TravelTimesEntry
-	nil,                                    // 38: tour.UpdateTourRequest.TravelTimesEntry
-	(*timestamppb.Timestamp)(nil),          // 39: google.protobuf.Timestamp
+	(*GetCompletionStatusRequest)(nil),     // 36: tour.GetCompletionStatusRequest
+	(*GetCompletionStatusResponse)(nil),    // 37: tour.GetCompletionStatusResponse
+	nil,                                    // 38: tour.Tour.TravelTimesEntry
+	nil,                                    // 39: tour.CreateTourRequest.TravelTimesEntry
+	nil,                                    // 40: tour.UpdateTourRequest.TravelTimesEntry
+	(*timestamppb.Timestamp)(nil),          // 41: google.protobuf.Timestamp
 }
 var file_proto_tour_proto_depIdxs = []int32{
-	36, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
-	39, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
-	39, // 2: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
-	39, // 3: tour.Review.created_at:type_name -> google.protobuf.Timestamp
-	4,  // 4: tour.TourExecution.completed_key_points:type_name -> tour.CompletedKeyPoint
-	39, // 5: tour.TourExecution.start_time:type_name -> google.protobuf.Timestamp
-	39, // 6: tour.TourExecution.end_time:type_name -> google.protobuf.Timestamp
-	39, // 7: tour.TourExecution.last_activity:type_name -> google.protobuf.Timestamp
-	39, // 8: tour.CompletedKeyPoint.completed_time:type_name -> google.protobuf.Timestamp
-	3,  // 9: tour.StartTourResponse.execution:type_name -> tour.TourExecution
-	3,  // 10: tour.UpdateTourExecutionResponse.execution:type_name -> tour.TourExecution
-	37, // 11: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
-	0,  // 12: tour.CreateTourResponse.tour:type_name -> tour.Tour
-	0,  // 13: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
-	0,  // 14: tour.GetTourResponse.tour:type_name -> tour.Tour
-	1,  // 15: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
-	0,  // 16: tour.GetAllToursResponse.tours:type_name -> tour.Tour
-	38, // 17: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
-	0,  // 18: tour.UpdateTourResponse.tour:type_name -> tour.Tour
-	1,  // 19: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
-	39, // 20: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
-	24, // 21: tour.CreateReviewRequest.images:type_name -> tour.Image
-	2,  // 22: tour.CreateReviewResponse.review:type_name -> tour.Review
-	2,  // 23: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
-	1,  // 24: tour.UpdateKeypointResponse.keypoint:type_name -> tour.Keypoint
-	9,  // 25: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
-	11, // 26: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
-	13, // 27: tour.TourService.GetTour:input_type -> tour.GetTourRequest
-	15, // 28: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
-	17, // 29: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
-	19, // 30: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
-	21, // 31: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
-	23, // 32: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
-	26, // 33: tour.TourService.GetReviewsByTour:input_type -> tour.GetReviewsByTourRequest
-	28, // 34: tour.TourService.ReorderKeypoints:input_type -> tour.ReorderKeypointsRequest
-	30, // 35: tour.TourService.UpdateKeypoint:input_type -> tour.UpdateKeypointRequest
-	32, // 36: tour.TourService.DeleteKeypoint:input_type -> tour.DeleteKeypointRequest
-	5,  // 37: tour.TourService.StartTour:input_type -> tour.StartTourRequest
-	7,  // 38: tour.TourService.UpdateTourExecution:input_type -> tour.UpdateTourExecutionRequest
-	34, // 39: tour.TourService.CheckKeypointProximity:input_type -> tour.CheckKeypointProximityRequest
-	10, // 40: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
-	12, // 41: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
-	14, // 42: tour.TourService.GetTour:output_type -> tour.GetTourResponse
-	16, // 43: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
-	18, // 44: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
-	20, // 45: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
-	22, // 46: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
-	25, // 47: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
-	27, // 48: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
-	29, // 49: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
-	31, // 50: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
-	33, // 51: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
-	6,  // 52: tour.TourService.StartTour:output_type -> tour.StartTourResponse
-	8,  // 53: tour.TourService.UpdateTourExecution:output_type -> tour.UpdateTourExecutionResponse
-	35, // 54: tour.TourService.CheckKeypointProximity:output_type -> tour.CheckKeypointProximityResponse
-	40, // [40:55] is the sub-list for method output_type
-	25, // [25:40] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	38, // 0: tour.Tour.travel_times:type_name -> tour.Tour.TravelTimesEntry
+	41, // 1: tour.Tour.created_at:type_name -> google.protobuf.Timestamp
+	41, // 2: tour.Tour.departure_date:type_name -> google.protobuf.Timestamp
+	41, // 3: tour.Review.visit_date:type_name -> google.protobuf.Timestamp
+	41, // 4: tour.Review.created_at:type_name -> google.protobuf.Timestamp
+	4,  // 5: tour.TourExecution.completed_key_points:type_name -> tour.CompletedKeyPoint
+	41, // 6: tour.TourExecution.start_time:type_name -> google.protobuf.Timestamp
+	41, // 7: tour.TourExecution.end_time:type_name -> google.protobuf.Timestamp
+	41, // 8: tour.TourExecution.last_activity:type_name -> google.protobuf.Timestamp
+	41, // 9: tour.CompletedKeyPoint.completed_time:type_name -> google.protobuf.Timestamp
+	3,  // 10: tour.StartTourResponse.execution:type_name -> tour.TourExecution
+	3,  // 11: tour.UpdateTourExecutionResponse.execution:type_name -> tour.TourExecution
+	39, // 12: tour.CreateTourRequest.travel_times:type_name -> tour.CreateTourRequest.TravelTimesEntry
+	41, // 13: tour.CreateTourRequest.departure_date:type_name -> google.protobuf.Timestamp
+	0,  // 14: tour.CreateTourResponse.tour:type_name -> tour.Tour
+	0,  // 15: tour.GetToursByAuthorResponse.tours:type_name -> tour.Tour
+	0,  // 16: tour.GetTourResponse.tour:type_name -> tour.Tour
+	1,  // 17: tour.GetTourResponse.keypoints:type_name -> tour.Keypoint
+	0,  // 18: tour.GetAllToursResponse.tours:type_name -> tour.Tour
+	40, // 19: tour.UpdateTourRequest.travel_times:type_name -> tour.UpdateTourRequest.TravelTimesEntry
+	41, // 20: tour.UpdateTourRequest.departure_date:type_name -> google.protobuf.Timestamp
+	0,  // 21: tour.UpdateTourResponse.tour:type_name -> tour.Tour
+	1,  // 22: tour.AddKeypointResponse.keypoint:type_name -> tour.Keypoint
+	41, // 23: tour.CreateReviewRequest.visit_date:type_name -> google.protobuf.Timestamp
+	24, // 24: tour.CreateReviewRequest.images:type_name -> tour.Image
+	2,  // 25: tour.CreateReviewResponse.review:type_name -> tour.Review
+	2,  // 26: tour.GetReviewsByTourResponse.reviews:type_name -> tour.Review
+	1,  // 27: tour.UpdateKeypointResponse.keypoint:type_name -> tour.Keypoint
+	9,  // 28: tour.TourService.CreateTour:input_type -> tour.CreateTourRequest
+	11, // 29: tour.TourService.GetToursByAuthor:input_type -> tour.GetToursByAuthorRequest
+	13, // 30: tour.TourService.GetTour:input_type -> tour.GetTourRequest
+	15, // 31: tour.TourService.GetAllTours:input_type -> tour.GetAllToursRequest
+	17, // 32: tour.TourService.UpdateTour:input_type -> tour.UpdateTourRequest
+	19, // 33: tour.TourService.AddKeypoint:input_type -> tour.AddKeypointRequest
+	21, // 34: tour.TourService.GetKeypointImage:input_type -> tour.GetKeypointImageRequest
+	23, // 35: tour.TourService.CreateReview:input_type -> tour.CreateReviewRequest
+	26, // 36: tour.TourService.GetReviewsByTour:input_type -> tour.GetReviewsByTourRequest
+	28, // 37: tour.TourService.ReorderKeypoints:input_type -> tour.ReorderKeypointsRequest
+	30, // 38: tour.TourService.UpdateKeypoint:input_type -> tour.UpdateKeypointRequest
+	32, // 39: tour.TourService.DeleteKeypoint:input_type -> tour.DeleteKeypointRequest
+	5,  // 40: tour.TourService.StartTour:input_type -> tour.StartTourRequest
+	7,  // 41: tour.TourService.UpdateTourExecution:input_type -> tour.UpdateTourExecutionRequest
+	34, // 42: tour.TourService.CheckKeypointProximity:input_type -> tour.CheckKeypointProximityRequest
+	36, // 43: tour.TourService.GetCompletionStatus:input_type -> tour.GetCompletionStatusRequest
+	10, // 44: tour.TourService.CreateTour:output_type -> tour.CreateTourResponse
+	12, // 45: tour.TourService.GetToursByAuthor:output_type -> tour.GetToursByAuthorResponse
+	14, // 46: tour.TourService.GetTour:output_type -> tour.GetTourResponse
+	16, // 47: tour.TourService.GetAllTours:output_type -> tour.GetAllToursResponse
+	18, // 48: tour.TourService.UpdateTour:output_type -> tour.UpdateTourResponse
+	20, // 49: tour.TourService.AddKeypoint:output_type -> tour.AddKeypointResponse
+	22, // 50: tour.TourService.GetKeypointImage:output_type -> tour.ImageChunk
+	25, // 51: tour.TourService.CreateReview:output_type -> tour.CreateReviewResponse
+	27, // 52: tour.TourService.GetReviewsByTour:output_type -> tour.GetReviewsByTourResponse
+	29, // 53: tour.TourService.ReorderKeypoints:output_type -> tour.ReorderKeypointsResponse
+	31, // 54: tour.TourService.UpdateKeypoint:output_type -> tour.UpdateKeypointResponse
+	33, // 55: tour.TourService.DeleteKeypoint:output_type -> tour.DeleteKeypointResponse
+	6,  // 56: tour.TourService.StartTour:output_type -> tour.StartTourResponse
+	8,  // 57: tour.TourService.UpdateTourExecution:output_type -> tour.UpdateTourExecutionResponse
+	35, // 58: tour.TourService.CheckKeypointProximity:output_type -> tour.CheckKeypointProximityResponse
+	37, // 59: tour.TourService.GetCompletionStatus:output_type -> tour.GetCompletionStatusResponse
+	44, // [44:60] is the sub-list for method output_type
+	28, // [28:44] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_proto_tour_proto_init() }
@@ -2568,7 +2695,7 @@ func file_proto_tour_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_tour_proto_rawDesc), len(file_proto_tour_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   39,
+			NumMessages:   41,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
