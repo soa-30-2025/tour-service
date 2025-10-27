@@ -14,6 +14,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"go.opentelemetry.io/otel"
+	semconv "go.opentelemetry.io/otel/semconv/v1.21.0"
 )
 
 type TourRepository struct {
@@ -204,14 +206,26 @@ func (r *TourRepository) GetTourById(ctx context.Context, id string) (*models.To
 }
 
 func (r *TourRepository) GetAllTours(ctx context.Context) ([]*models.Tour, error) {
+	tracer := otel.Tracer("tour-service.repository")
+
+	ctx, span := tracer.Start(ctx, "TourRepository.GetAllTours")
+	defer span.End()
+
 	query := `
 		SELECT id, author_id, name, description, difficulty, tags, length_km, status, travel_times, created_at, updated_at, published_at, archived_at, price, departure_date
 		FROM tours
 		ORDER BY created_at DESC
 	`
 
+	span.SetAttributes(
+		semconv.DBSystemPostgreSQL,
+		semconv.DBStatementKey.String(query),
+		semconv.DBOperationKey.String("SELECT"),
+	)
+
 	rows, err := r.DB.Query(ctx, query)
 	if err != nil {
+		span.RecordError(err)
 		return nil, err
 	}
 	defer rows.Close()

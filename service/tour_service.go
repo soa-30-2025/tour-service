@@ -13,6 +13,8 @@ import (
 	"tour-service/repository"
 	"tour-service/saga"
 	"tour-service/storage"
+
+	"go.opentelemetry.io/otel"
 )
 
 type TourService struct {
@@ -97,7 +99,15 @@ func (s *TourService) GetTourById(ctx context.Context, id string) (*models.Tour,
 }
 
 func (s *TourService) GetAllTours(ctx context.Context) ([]*models.Tour, error) {
-	return s.Repo.GetAllTours(ctx)
+	tracer := otel.Tracer("tour-service.service")
+	ctx, span := tracer.Start(ctx, "TourService.GetAllTours")
+	defer span.End()
+
+	tours, err := s.Repo.GetAllTours(ctx)
+	if err != nil {
+		span.RecordError(err)
+	}
+	return tours, err
 }
 
 func (s *TourService) AddKeypoint(ctx context.Context, tourID string, order int, name, desc string, lat, lon float64, imageBytes []byte, filename string) (*models.Keypoint, error) {

@@ -13,6 +13,7 @@ import (
 	"tour-service/saga"
 	services "tour-service/service"
 	"tour-service/storage"
+	"tour-service/utils"
 
 	"os"
 
@@ -37,6 +38,9 @@ func main() {
 	}
 	defer pool.Close()
 
+	shutdown := utils.InitTracer()
+	defer shutdown(context.Background())
+  
 	positionClient, positionConn, err := setupPositionClient()
 	if err != nil {
 		log.Fatalf("failed to connect to position service: %v", err)
@@ -53,20 +57,19 @@ func main() {
 	diskStore := storage.NewDiskStore("./uploads")
 
 	reviewRepo := &repository.ReviewRepository{DB: pool}
-	    reviewService := &services.ReviewService{
-        Repo:  reviewRepo,
-        Store: diskStore, 
-    }
+	reviewService := &services.ReviewService{
+		Repo:  reviewRepo,
+		Store: diskStore,
+	}
 
-	executionRepo := &repository.TourExecutionRepo{DB: pool} // DODAJ OVO
-	executionService := services.NewTourExecutionService(executionRepo, repo, positionClient) // DODAJ OVO
+	executionRepo := &repository.TourExecutionRepo{DB: pool}
+	executionService := services.NewTourExecutionService(executionRepo, repo, positionClient)
 
 	handler := &handlers.TourHandler{
 		Service:       service,
 		ReviewService: reviewService, 
 		ExecutionService: executionService,
 	}
-
 
 	port := os.Getenv("PORT")
 	lis, err := net.Listen("tcp", ":"+port)
