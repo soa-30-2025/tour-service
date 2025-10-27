@@ -30,10 +30,11 @@ services:
     volumes:
       - shared_uploads:/app/uploads
 
+
 volumes:
   postgres_data:
   shared_uploads:  
-    external: true  
+    external: true
 
 networks:
   soa-network:

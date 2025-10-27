@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package stakeholder;
+
+option go_package = "proto/stakeholder";
+
+import "google/protobuf/timestamp.proto";
+
+service Stakeholder {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc GetByID(GetUserRequest) returns (GetUserResponse);
+  rpc GetByUsername(GetUserByUsername) returns (GetUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  rpc GetAll(GetAllRequest) returns (GetAllResponse);
+  rpc BlockUser(BlockUserRequest) returns (BlockUserResponse);
+  rpc SetCurrentPosition(SetPositionRequest) returns (PositionResponse);
+  rpc GetCurrentPosition(GetPositionRequest) returns (PositionResponse);
+  rpc DeleteCurrentPosition(DeletePositionRequest) returns (DeletePositionResponse);
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string email = 3;
+  string role = 4;
+  bool blocked = 5;
+  string first_name = 6;
+  string last_name = 7;
+  string profile_image = 8;
+  string bio = 9;
+  string motto = 10;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string email = 2;
+  string password = 3;
+  string role = 4;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserByUsername {
+  string username = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+    string id = 1;
+    string first_name = 2;
+    string last_name = 3;
+    string profile_image = 4;
+    string bio = 5;
+    string motto = 6;
+}
+
+message UpdateUserResponse {
+    User user = 1;
+}
+
+message BlockUserRequest {
+  string id = 1;
+  bool block = 2; // true = block, false = unblock
+}
+message BlockUserResponse {
+  User user = 1;
+}
+
+message GetAllRequest {}
+
+message GetAllResponse {
+  repeated User users = 1;
+}
+
+message Position {
+  string tourist_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp last_updated = 5;
+}
+
+message SetPositionRequest {
+  double latitude = 1;
+  double longitude = 2;
+}
+
+message GetPositionRequest {}
+
+message DeletePositionRequest {}
+
+message PositionResponse {
+  Position position = 1;
+}
+
+message DeletePositionResponse {
+  bool success = 1;
+  string message = 2;
+}

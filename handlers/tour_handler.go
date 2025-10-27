@@ -23,6 +23,7 @@ type TourHandler struct {
 	tourpb.UnimplementedTourServiceServer
 	Service       *services.TourService
 	ReviewService *services.ReviewService
+	ExecutionService *services.TourExecutionService
 }
 
 func (h *TourHandler) CreateTour(ctx context.Context, req *tourpb.CreateTourRequest) (*tourpb.CreateTourResponse, error) {
@@ -379,4 +380,46 @@ func (h *TourHandler) DeleteKeypoint(ctx context.Context, req *tourpb.DeleteKeyp
 		return nil, status.Errorf(codes.Internal, "delete failed: %v", err)
 	}
 	return &tourpb.DeleteKeypointResponse{Ok: true}, nil
+}
+
+func (h *TourHandler) StartTour(ctx context.Context, req *tourpb.StartTourRequest) (*tourpb.StartTourResponse, error) {
+	meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
+	
+	execution, err := h.ExecutionService.StartTour(ctx, touristID, req.GetTourId())
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to start tour: %v", err)
+	}
+
+	return &tourpb.StartTourResponse{
+		Execution: execution,
+	}, nil
+}
+
+func (h *TourHandler) UpdateTourExecution(ctx context.Context, req *tourpb.UpdateTourExecutionRequest) (*tourpb.UpdateTourExecutionResponse, error) {
+	meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
+    
+    execution, err := h.ExecutionService.UpdateTourExecution(ctx, touristID, req.GetExecutionId(), req.GetStatus(), req.GetLat(), req.GetLng())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to update tour execution: %v", err)
+    }
+
+    return &tourpb.UpdateTourExecutionResponse{
+        Execution: execution,
+    }, nil
+}
+
+func (h *TourHandler) CheckKeypointProximity(ctx context.Context, req *tourpb.CheckKeypointProximityRequest) (*tourpb.CheckKeypointProximityResponse, error) {
+    meta := utils.ExtractMetadata(ctx)
+    touristID := meta["x-user-id"]
+    
+    result, err := h.ExecutionService.CheckKeypointProximity(ctx, touristID, req.GetExecutionId())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to check keypoint proximity: %v", err)
+    }
+
+    return &tourpb.CheckKeypointProximityResponse{
+        IsNearKeypoint: result,
+    }, nil
 }
