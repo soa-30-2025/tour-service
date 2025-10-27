@@ -48,3 +48,7 @@ func (s *ReviewService) CreateReview(ctx context.Context, review *models.Review,
 func (s *ReviewService) GetReviewsByTour(ctx context.Context, tourID string) ([]*models.Review, error) {
     return s.Repo.GetReviewsByTour(ctx, tourID)
 }
+
+func (s *ReviewService) CheckIfReviewExists(ctx context.Context, tourID, touristID string) (bool, string, error) {
+    return s.Repo.CheckIfReviewExists(ctx, tourID, touristID)
+}

@@ -217,6 +217,25 @@ message GetCompletionStatusResponse {
     string progress = 4;
 }
 
+message GetTourExecutionByUserAndTourRequest {
+  string tourist_id = 1;
+  string tour_id = 2;
+}
+
+message GetTourExecutionByUserAndTourResponse {
+  TourExecution execution = 1;
+}
+
+message CheckReviewExistsRequest {
+  string tour_id = 1;
+  string tourist_id = 2;
+}
+
+message CheckReviewExistsResponse {
+  bool exists = 1;
+  string review_id = 2; 
+}
+
 service TourService {
     rpc CreateTour(CreateTourRequest) returns (CreateTourResponse);
     rpc GetToursByAuthor (GetToursByAuthorRequest) returns (GetToursByAuthorResponse);
@@ -234,4 +253,6 @@ service TourService {
     rpc UpdateTourExecution(UpdateTourExecutionRequest) returns (UpdateTourExecutionResponse);
     rpc CheckKeypointProximity(CheckKeypointProximityRequest) returns (CheckKeypointProximityResponse);
     rpc GetCompletionStatus(GetCompletionStatusRequest) returns (GetCompletionStatusResponse);
+    rpc GetTourExecutionByUserAndTour(GetTourExecutionByUserAndTourRequest) returns (GetTourExecutionByUserAndTourResponse);
+    rpc CheckReviewExists(CheckReviewExistsRequest) returns (CheckReviewExistsResponse);
 }

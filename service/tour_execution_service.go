@@ -219,3 +219,8 @@ func (s *TourExecutionService) GetCompletionStatus(ctx context.Context, executio
     }, nil
 }
 
+func (s *TourExecutionService) GetTourExecutionByTourAndTourist(ctx context.Context, tourID, touristID string) (*models.TourExecution, error) {
+    return s.executionRepo.FindByTourAndTourist(ctx, tourID, touristID)
+}
+
+

@@ -437,3 +437,49 @@ func (h *TourHandler) GetCompletionStatus(ctx context.Context, req *tourpb.GetCo
         Progress:           completionStatus["progress"].(string),
     }, nil
 }
+
+func (h *TourHandler) GetTourExecutionByUserAndTour(
+	ctx context.Context,
+	req *tourpb.GetTourExecutionByUserAndTourRequest,
+) (*tourpb.GetTourExecutionByUserAndTourResponse, error) {
+
+	execution, err := h.ExecutionService.GetTourExecutionByTourAndTourist(ctx, req.TourId, req.TouristId)
+	if err != nil {
+		return nil, status.Errorf(codes.NotFound, "tour execution not found or not completed/abandoned: %v", err)
+	}
+
+	startTime := timestamppb.New(execution.StartTime)
+	lastActivity := timestamppb.New(execution.LastActivity)
+	var endTime *timestamppb.Timestamp
+	if execution.EndTime != nil {
+		endTime = timestamppb.New(*execution.EndTime)
+	}
+
+	pbExecution := &tourpb.TourExecution{
+		Id:           execution.ID,
+		TourId:       execution.TourID,
+		TouristId:    execution.TouristID,
+		Status:       execution.Status,
+		Lat:          execution.Lat,
+		Lng:          execution.Lng,
+		StartTime:    startTime,
+		EndTime:      endTime,
+		LastActivity: lastActivity,
+	}
+
+	return &tourpb.GetTourExecutionByUserAndTourResponse{
+		Execution: pbExecution,
+	}, nil
+}
+
+func (h *TourHandler) CheckReviewExists(ctx context.Context, req *tourpb.CheckReviewExistsRequest) (*tourpb.CheckReviewExistsResponse, error) {
+    exists, reviewID, err := h.ReviewService.CheckIfReviewExists(ctx, req.GetTourId(), req.GetTouristId())
+    if err != nil {
+        return nil, status.Errorf(codes.Internal, "failed to check review existence: %v", err)
+    }
+    
+    return &tourpb.CheckReviewExistsResponse{
+        Exists:   exists,
+        ReviewId: reviewID,
+    }, nil
+}

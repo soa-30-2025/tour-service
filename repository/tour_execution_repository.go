@@ -223,3 +223,33 @@ func (r *TourExecutionRepo) GetCompletedKeypointsCount(ctx context.Context, exec
     
     return completedKeypoints, totalKeypoints, nil
 }
+
+func (r *TourExecutionRepo) FindByTourAndTourist(ctx context.Context, tourID, touristID string) (*models.TourExecution, error) {
+    var execution models.TourExecution
+
+    query := `
+        SELECT id, tour_id, tourist_id, status, lat, lng, start_time, end_time, last_activity
+        FROM tour_executions
+        WHERE tour_id = $1 AND tourist_id = $2 AND (status = 'completed' OR status = 'abandoned')
+        LIMIT 1
+    `
+
+    row := r.DB.QueryRow(ctx, query, tourID, touristID)
+    err := row.Scan(
+        &execution.ID,
+        &execution.TourID,
+        &execution.TouristID,
+        &execution.Status,
+        &execution.Lat,
+        &execution.Lng,
+        &execution.StartTime,
+        &execution.EndTime,
+        &execution.LastActivity,
+    )
+
+    if err != nil {
+        return nil, err
+    }
+
+    return &execution, nil
+}
